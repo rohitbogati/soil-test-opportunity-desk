@@ -107,7 +107,7 @@
       "market": "KEN",
       "agency": "State Department for Housing and Urban Development tenders",
       "url": "https://housingandurban.go.ke/tenders",
-      "method": "listing",
+      "method": "kenya_housing",
       "language": "en"
     },
     {

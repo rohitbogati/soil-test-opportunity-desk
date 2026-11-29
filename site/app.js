@@ -160,6 +160,7 @@ function detail(record) {
     link("Download TOR", record.tor, "button") + link("View parent project", record.projectUrl, "button") +
     link("Additional official evidence", record.additional, "button") +
     link("Review linked EOI", record.linkedNotice, "button") +
+    (record.amendmentCandidates ?? []).map(([url, deadline]) => link("Review addendum · " + deadline, url, "button")).join("") +
     (record.submission ? '<a class="button" href="#record/' + e(record.id) + '/submit">How to submit</a>' : '') +
     '</div><hr><dl>' + notes.filter(([, value]) => value).map(([label, value]) =>
       '<dt' + (label === "How to submit" ? ' id="submission"' : '') + '>' + e(label) + '</dt><dd>' + e(value) + '</dd>').join("") +

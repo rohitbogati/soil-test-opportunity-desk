@@ -260,6 +260,63 @@ def bppa_listing(source, today):
     return "checked", list(results.values()), note
 
 
+def kenya_housing_listing(payload, url, source, today):
+    soup = BeautifulSoup(payload, "html.parser")
+    cards = soup.select(".tender-item")
+    if not cards:
+        raise ValueError("No tender cards found on the official housing department listing.")
+    packages = {}
+    for card in cards:
+        heading = card.find("h4")
+        metadata = card.select_one(".tender-meta")
+        attachment = card.find("a", href=True)
+        if not (heading and metadata and attachment):
+            continue
+        title = clean(heading.get_text(" ", strip=True))
+        meta = clean(metadata.get_text(" ", strip=True))
+        reference = re.search(r"\bKE-[A-Z0-9-]+-\d+-CS-[A-Z]+\b", meta, re.I)
+        closing = re.search(r"Deadline:\s*(\d{1,2}\s+[A-Za-z]+\s+\d{4})\b", meta)
+        amended = bool(re.search(r"addendum|corrigendum|extension of clos", title, re.I))
+        if not reference or not closing:
+            continue
+        if not amended and not re.search(r"Category:\s*Consulting Services\b", meta, re.I):
+            continue
+        try:
+            closing_date = datetime.strptime(closing[1], "%d %B %Y").date()
+        except ValueError:
+            continue
+        if closing_date < today - timedelta(days=28):
+            continue
+        target = urljoin(url, attachment["href"])
+        if urlsplit(target).scheme != "https" or urlsplit(target).netloc != urlsplit(url).netloc:
+            continue
+        description = card.select_one(".tender-body p")
+        clean_title = clean(description.get_text(" ", strip=True)) if description else title
+        packages.setdefault(reference[0].upper(), []).append(
+            (amended, title, clean_title, target, closing_date.isoformat()))
+    candidates = []
+    for reference, entries in packages.items():
+        notices = [item for item in entries if not item[0]]
+        if not notices:
+            continue
+        notice = max(notices, key=lambda item: "tender advert" in item[1].casefold())
+        _, _, title, target, deadline = notice
+        sectors = classify(title)
+        if not sectors or INDIVIDUAL.search(title):
+            continue
+        amendments = sorted([(item[3], item[4]) for item in entries if item[0]])
+        dates = sorted({item[4] for item in entries})
+        candidates.append(lead(
+            source, source["market"], title, target, sectors, identity=reference, reference=reference,
+            stage="Expression of interest · consulting services",
+            reportedDeadline=deadline, corroboratingDates=dates, amendmentCandidates=amendments,
+            scope="Official department tender listing. Confirm the governing deadline in the latest signed notice.",
+            manual=f"Find {reference} in the department listing. Compare the tender advertisement, TOR and any addenda.",
+            evidenceDigest=fingerprint(json.dumps(sorted(entries), ensure_ascii=False)),
+        ))
+    return "checked", candidates, f"{len(cards)} tender cards screened for active firm packages and amendments."
+
+
 def read_feed(payload, source):
     root = ElementTree.fromstring(payload)
     if root.tag not in {"rss", "{http://www.w3.org/2005/Atom}feed"}:
@@ -293,8 +350,12 @@ def check(task, countries, now):
         else:
             payload, final_url = get(source["url"])
             row["resolvedUrl"] = final_url
-            status, matches, note = (read_feed(payload, source) if source["method"] == "feed"
-                                      else html_listing(payload, final_url, source))
+            if source["method"] == "feed":
+                status, matches, note = read_feed(payload, source)
+            elif source["method"] == "kenya_housing":
+                status, matches, note = kenya_housing_listing(payload, final_url, source, now.date())
+            else:
+                status, matches, note = html_listing(payload, final_url, source)
     except requests.HTTPError as exc:
         code = exc.response.status_code
         status = "blocked" if code in {401, 403, 429} else "failed"
@@ -384,11 +445,13 @@ def describe(source):
     source["access"] = {
         "worldbank": "Public JSON API", "listing": "Public listing HTTP request",
         "bppa": "Public BPPA listing and notice details",
+        "kenya_housing": "Public department tender cards and document links",
         "portal": "Portal access probe", "agency": "Agency access probe",
         "discovery": "Discovery only", "feed": "Public RSS or Atom",
     }[source["method"]]
     source["pagination"] = {"worldbank": "50 per page by country; up to six pages", "bppa": "Up to four pages",
-                            "feed": "Current feed payload", "listing": "First page only"}.get(source["method"], "Manual or unconfirmed")
+                            "feed": "Current feed payload", "listing": "First page only",
+                            "kenya_housing": "Tender cards in the current public listing"}.get(source["method"], "Manual or unconfirmed")
     source["attachments"] = "Verify documents in exact notice or procurement portal."
     source["amendments"] = "Look up package reference on the buyer's listing and designated donor portal."
     return source
@@ -487,11 +550,19 @@ def main():
             item["status"] = active_status(item, started)
             if item.get("additional") and item.get("deadline"):
                 corroboration = next((record for record in candidates.values()
-                                      if record.get("notice") == item["additional"] and not record.get("stale")), None)
+                                      if (record.get("notice") == item["additional"] or
+                                          (record.get("market") == item["market"] and record.get("corroboratingDates") and
+                                           normalized(record.get("reference", "")) == normalized(item.get("reference", ""))))
+                                      and not record.get("stale")), None)
                 if corroboration:
                     item["corroboratingDigest"] = corroboration["evidenceDigest"]
-                    if corroboration["reportedDeadline"] != item["deadline"][:10]:
+                    dates = corroboration.get("corroboratingDates", [corroboration["reportedDeadline"]])
+                    if corroboration.get("amendmentCandidates"):
+                        item["amendmentCandidates"] = corroboration["amendmentCandidates"]
+                    if any(date != item["deadline"][:10] for date in dates):
                         alert = "A second official publication shows a closing date that differs from the reviewed REOI."
+                    elif corroboration.get("amendmentCandidates"):
+                        alert = alert or "The department listing includes an amendment for this reference. Check the signed document."
                     elif old.get("corroboratingDigest") and old["corroboratingDigest"] != item["corroboratingDigest"]:
                         alert = alert or "The second official publication changed. Check its corrigendum section."
                 elif old.get("corroboratingDigest"):
@@ -508,9 +579,11 @@ def main():
                 item["sourceAlert"] = alert
                 if item["status"] == "OPEN" and ("differs" in alert or "missing" in alert):
                     item["status"] = "UNVERIFIED LEAD"
+    today = (started + timedelta(hours=5, minutes=45)).date().isoformat()
     records = curated + [item for item in candidates.values()
                          if (item["market"], normalized(item.get("reference", ""))) not in candidate_matches
-                         and slug_url(item["notice"]) not in candidate_urls]
+                         and slug_url(item["notice"]) not in candidate_urls
+                         and (not item.get("reportedDeadline") or item["reportedDeadline"] >= today)]
     records.sort(key=lambda item: (item["status"], item.get("deadline") or "9999", item["title"].casefold()))
     changes = compare(previous.get("records", []), records)
     counts = summarize(coverage, sources)

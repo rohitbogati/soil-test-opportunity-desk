@@ -8,6 +8,28 @@ import collect
 
 
 class MonitoringRegressionTests(unittest.TestCase):
+    def test_kenya_housing_keeps_conflicting_amendment_dates_on_one_package(self):
+        source = {"id": "sample", "market": "KEN", "agency": "Housing department"}
+        listing = """<div class="tender-item">
+            <h4>Tender Advert – Road Design Consultancy</h4>
+            <div class="tender-meta">Ref: KE-MOTI-573511-CS-QCBS Category: Consulting Services Deadline: 02 December 2026</div>
+            <a href="/notice.pdf">View Details</a></div>
+            <div class="tender-item">
+            <h4>Terms of Reference – Road Design Consultancy</h4>
+            <div class="tender-meta">Ref: KE-MOTI-573511-CS-QCBS Category: Consulting Services Deadline: 02 December 2026</div>
+            <a href="/tor.pdf">View Details</a></div>
+            <div class="tender-item">
+            <h4>Addendum 1 – Road Design Consultancy</h4>
+            <div class="tender-meta">Ref: KE-MOTI-573511-CS-QCBS Deadline: 09 December 2026</div>
+            <a href="/addendum.pdf">View Details</a></div>"""
+        status, records, _ = collect.kenya_housing_listing(
+            listing, "https://example.test/tenders", source, datetime(2026, 11, 29).date())
+        self.assertEqual(status, "checked")
+        [record] = records
+        self.assertEqual(record["notice"], "https://example.test/notice.pdf")
+        self.assertEqual(record["corroboratingDates"], ["2026-12-02", "2026-12-09"])
+        self.assertEqual(record["amendmentCandidates"], [("https://example.test/addendum.pdf", "2026-12-09")])
+
     def test_bppa_follows_pagination_and_reads_firm_detail(self):
         source = {"id": "sample", "method": "bppa", "market": "BGD", "agency": "BPPA",
                   "url": "https://example.test/list"}
