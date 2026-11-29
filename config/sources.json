@@ -15,6 +15,14 @@
   },
   "sources": [
     {
+      "id": "s82",
+      "market": "BGD",
+      "agency": "New Development Bank Dhaka Water Supply Project procurement",
+      "url": "https://www.ndb.int/procurement/dhaka-water-supply-project/",
+      "method": "listing",
+      "language": "en"
+    },
+    {
       "id": "s1",
       "market": "BGD",
       "agency": "BPPA consulting advertisements",

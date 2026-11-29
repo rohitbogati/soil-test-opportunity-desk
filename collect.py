@@ -400,10 +400,7 @@ def write_json(path, data):
     temp.replace(path)
 
 
-def export_csv(path, records, labels):
-    fields = ("id", "market", "title", "project", "reference", "scope", "buyer", "funding", "status",
-              "publication", "deadline", "localDeadline", "reportedDeadline", "eligibility", "priority",
-              "notice", "tor", "projectUrl", "searchTerms", "manual", "verifiedAt")
+def export_csv(path, records, labels, fields):
     with path.open("w", newline="", encoding="utf-8-sig") as file:
         writer = csv.writer(file)
         writer.writerow(fields)
@@ -524,7 +521,13 @@ def main():
               "exclusions": exclusions,
               "history": [run, *previous.get("history", [])[:29]]}
     write_json(previous_path, report)
-    export_csv(output / "opportunities.csv", records, countries)
+    export_csv(output / "opportunities.csv", records, countries,
+               ("id", "market", "title", "project", "reference", "scope", "buyer", "funding", "status",
+                "publication", "deadline", "localDeadline", "reportedDeadline", "eligibility", "priority",
+                "notice", "tor", "projectUrl", "searchTerms", "manual", "verifiedAt"))
+    export_csv(output / "coverage.csv", coverage, {**countries, "ALL": "Shared sources"},
+               ("market", "agency", "url", "access", "language", "pagination", "attachments", "amendments",
+                "lastAttempted", "lastSuccessful", "result", "matched", "limitation"))
     print(counts, flush=True)
 
 

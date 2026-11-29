@@ -1,6 +1,34 @@
 {
   "records": [
     {
+      "id": "bgd-edwsrp-cs3-ngo",
+      "market": "BGD",
+      "title": "NGO Services for Social Safeguards, Community Mobilization, and Resettlement Management under the Expanded Dhaka Water Supply Resilience Project (EDWSRP)",
+      "reference": "46.113.638.00.00.115.2026/EDWSRP/ CS-3/ICB-03.4(d)/EOI-2",
+      "project": "Expanded Dhaka Water Supply Resilience Project",
+      "projectId": "EDWSRP",
+      "buyer": "Dhaka Water Supply and Sewerage Authority",
+      "funding": "New Development Bank",
+      "sectors": [
+        "Drinking water"
+      ],
+      "status": "UNVERIFIED LEAD",
+      "stage": "International QCBS · NGO services",
+      "publication": "2026-11-24",
+      "reportedDeadline": "2026-12-28",
+      "localDeadline": "28 Dec 2026, 15:00 as shown in BPPA",
+      "notice": "https://www.bppa.gov.bd/advertisement-services/details-10735.html",
+      "projectUrl": "https://www.ndb.int/project/dhaka-water-supply-project/",
+      "scope": "Social safeguards, community mobilization and resettlement on a drinking-water distribution project. Assess fit with an NGO partner.",
+      "eligibility": "Unclear",
+      "eligibilityEvidence": "BPPA Information for Applicant says association with foreign firms is encouraged. Check the buyer’s TOR for NGO eligibility and eligible association roles.",
+      "torStatus": "Buyer refers applicants to Dhaka WASA for the EOI and TOR. The exact file is pending verification.",
+      "routes": [],
+      "verifiedAt": "2026-11-29",
+      "searchTerms": "EDWSRP CS-3 ICB-03.4(d) EOI-2 Dhaka WASA NGO TOR",
+      "manual": "Open the BPPA advertisement, confirm the reference and closing time, then search the same package in Dhaka WASA and New Development Bank procurement."
+    },
+    {
       "market": "BGD",
       "project": "Construction of Five Climate Resilient Bridges in Mymensingh Division, Bangladesh",
       "projectId": "BGD1096",

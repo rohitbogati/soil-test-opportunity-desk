@@ -175,7 +175,7 @@ function coverage(mode) {
   main.innerHTML = hero("Source audit", "Coverage", "Check which sources were searched, where access failed, and where a manual check is still needed.") +
     '<div class="stats">' + metric(counts.domains, "Unique domains", "#coverage") + metric(counts.registered, "Registered listings and entry points", "#coverage") +
     metric(counts.checked, "Distinct sources checked", "#coverage/checked") + metric(counts.failures, "Failed or blocked attempts", "#coverage/failed") +
-    '</div><section class="panel"><p><strong>' + counts.attempted + ' attempts</strong> in the latest run. ' + counts.checkedRuns +
+    '</div><section class="panel"><div class="tools"><h2>Source register</h2><a class="button" href="data/coverage.csv" download>Export source coverage</a></div><p><strong>' + counts.attempted + ' attempts</strong> in the latest run. ' + counts.checkedRuns +
     ' checks completed, including country runs against shared sources. ' + counts.manual + ' attempts reached a portal or discovery entry point that still needs review.</p>' +
     '<form class="controls"><label>Country<select name="market">' + options("All", Object.entries(data.countries).concat([["ALL", "Shared sources"]])) +
     '</select></label><label>Result<select name="result">' + options("All", [["problem", "Failed or blocked"]].concat(statuses.map(value => [value, value])), mode === "failed" ? "problem" : mode) +
