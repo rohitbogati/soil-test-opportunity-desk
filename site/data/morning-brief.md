@@ -1,6 +1,6 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 29 Nov 2026 at 12:08 Nepal time.
+Latest collection completed 29 Nov 2026 at 12:13 Nepal time.
 
 **Coverage** · 94 checks attempted across 83 registered listings and entry points. 10 distinct sources yielded searchable material, and 41 checks failed or were blocked.
 
@@ -70,6 +70,14 @@ Independent design review, civil works supervision and contract management for t
 
 
 ## Upcoming packages and project pipeline
+
+### Indonesia · Karian Dam – Serpong Water Conveyance System Stage II Project
+
+**PROJECT PIPELINE** · Date not verified
+
+Expand raw-water transmission capacity for Jakarta, West Java and Banten. The project summary anticipates Phase 2 surveys, feasibility and detailed design, along with construction supervision, monitoring and project management.
+
+[Official notice](<https://www.aiib.org/en/projects/details/2026/_download/Indonesia/2026-06-03-PSI-P001121-Indonesia-Water-Conveyance.pdf>) · [Parent project](<https://www.aiib.org/en/projects/details/2026/proposed/indonesia-karian-dam-serpong-water-conveyance-system-stage-ii-project.html>)
 
 ### Uzbekistan · M37 Corridor Improvement Project (Bukhara–Navoiy)
 
@@ -141,4 +149,4 @@ Engineering, project monitoring, supervision, and contract management for a wate
 
 ## Changes since the previous collection
 
-No changes recorded.
+- Added · Karian Dam – Serpong Water Conveyance System Stage II Project [PROJECT PIPELINE]
