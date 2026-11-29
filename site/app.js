@@ -145,6 +145,7 @@ function detail(record) {
     ["Planned milestone", record.forecast],
     ["Firm eligibility", record.eligibility], ["Participation routes", record.routes?.join(", ")],
     ["Eligibility evidence", record.eligibilityEvidence], ["TOR access", record.torStatus],
+    ["Verification method", record.verificationMethod],
     ["Official outcome published", record.officialOutcome?.publication],
     ["Exact package index check", record.packageIndexResult],
     ["Last successful package index check", record.packageIndexCheckedAt ? date(record.packageIndexCheckedAt) : null],

@@ -8,6 +8,24 @@ import collect
 
 
 class MonitoringRegressionTests(unittest.TestCase):
+    def test_live_bhutan_firm_notice_is_verified_and_loses_open_status_without_reconfirmation(self):
+        now = datetime(2026, 11, 29, 7, 30, tzinfo=UTC)
+        closing = datetime(2026, 12, 4, 9, 30)
+        fields = {"tender status": "Live", "procurement type": "ICB", "association with foreign firm": "Yes",
+                  "eligibility of consultant": "Registered consulting firms",
+                  "publication date and time": "25-Nov-2026 10:30"}
+        record = collect.bhutan_verified_open(fields, closing, "RFP 123", now)
+        self.assertEqual(record["status"], "OPEN")
+        self.assertEqual(record["deadline"], "2026-12-04T09:30+06:00")
+        self.assertEqual(collect.carry_candidate(record, now)["status"], "UNVERIFIED LEAD")
+        after_close = datetime(2026, 12, 4, 3, 30, tzinfo=UTC)
+        self.assertEqual(collect.carry_candidate(record, after_close)["status"], "CLOSED")
+        self.assertEqual(collect.bhutan_verified_open(fields, closing, "RFP 123", after_close), {})
+        self.assertEqual(collect.bhutan_verified_open({**fields, "tender status": "Amendment/Corrigendum issued : 1"},
+                                                     closing, "RFP 123", now), {})
+        self.assertEqual(collect.bhutan_verified_open({**fields, "association with foreign firm": "No"},
+                                                     closing, "RFP 123", now), {})
+
     def test_bhutan_service_search_follows_notice_and_excludes_domestic_only_firm(self):
         source = {"id": "bhutan", "market": "BTN", "agency": "Bhutan e-GP",
                   "url": "https://example.test/resources/common/AllTenders.jsp"}
@@ -23,7 +41,7 @@ class MonitoringRegressionTests(unittest.TestCase):
         <tr><td>Association with foreign firm :</td><td>No</td></tr></table>"""
         with patch("collect.get", side_effect=[(b'<table id="resultTable"></table>', source["url"]),
                                               (entry, source["url"]), (notice, source["url"])]) as fetch:
-            status, records, note = collect.bhutan_listing(source, datetime(2026, 11, 29).date())
+            status, records, note = collect.bhutan_listing(source, datetime(2026, 11, 29, tzinfo=UTC))
         self.assertEqual(status, "checked")
         self.assertEqual(records, [])
         self.assertIn("1 nationally restricted", note)

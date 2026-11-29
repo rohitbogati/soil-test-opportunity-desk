@@ -9,7 +9,7 @@ import re
 import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlsplit
@@ -22,6 +22,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "site" / "data"
 ZONE_NAMES = {"LAO": "Lao People's Democratic Republic", "VNM": "Viet Nam"}
+BHUTAN_TIME = timezone(timedelta(hours=6))
 MAX_BYTES = 8 * 1024 * 1024
 SECTORS = {
     "Roads": r"\b(roads?|highways?|pavements?|motorways?|transport corridors?)\b|jalan|đường bộ|дорожн|автодорог|сড়ক|도로",
@@ -600,7 +601,42 @@ def bhutan_date(value):
         return None
 
 
-def bhutan_listing(source, today):
+def bhutan_verified_open(fields, closing, reference, now):
+    if (fields.get("tender status", "").casefold() != "live"
+            or fields.get("procurement type", "").casefold() not in {"icb", "international competitive bidding"}
+            or fields.get("association with foreign firm", "").casefold() != "yes"
+            or not reference or not fields.get("eligibility of consultant")):
+        return {}
+    publication = bhutan_date(fields.get("publication date and time", ""))
+    if not publication:
+        return {}
+    opened = publication.replace(tzinfo=BHUTAN_TIME)
+    deadline = closing.replace(tzinfo=BHUTAN_TIME)
+    if not opened <= now < deadline:
+        return {}
+    return {"status": "OPEN", "deadline": deadline.isoformat(timespec="minutes"),
+            "publication": opened.date().isoformat(), "eligibility": "Potentially eligible",
+            "verifiedAt": now.isoformat(timespec="seconds"),
+            "verificationMethod": "Automatic check of original Bhutan e-GP firm notice",
+            "submission": "Follow the buyer’s instructions in Bhutan e-GP and check for revisions before submitting."}
+
+
+def carry_candidate(record, now):
+    if not record.get("verificationMethod"):
+        return {**record, "stale": True}
+    copy = {**record}
+    if record.get("deadline") and datetime.fromisoformat(record["deadline"]) <= now:
+        copy["status"] = "CLOSED"
+        copy.pop("sourceAlert", None)
+        copy.pop("stale", None)
+    else:
+        copy.update(status="UNVERIFIED LEAD", stale=True,
+                    sourceAlert="The latest collection did not reconfirm the official portal listing.")
+    return copy
+
+
+def bhutan_listing(source, now=None):
+    now = now or datetime.now(UTC)
     params = dict.fromkeys(("departmentId", "office", "procType", "tenderId", "refNo", "pubDtFrm", "pubDtTo",
                             "closeDtFrm", "closeDtTo", "cpvCategory", "h", "thana"), "")
     params.update(funName="AllTenders", viewType="Live", procNature="3", procMethod="0", size="20", district="0")
@@ -650,7 +686,7 @@ def bhutan_listing(source, today):
                 if not firm:
                     continue
                 closing = next((bhutan_date(value) for name, value in fields.items() if "closing date and time" in name), None)
-                if not closing or closing.date() < today:
+                if not closing or closing.replace(tzinfo=BHUTAN_TIME) <= now:
                     continue
                 foreign = fields.get("association with foreign firm", "").casefold()
                 procurement_type = fields.get("procurement type", "")
@@ -659,6 +695,7 @@ def bhutan_listing(source, today):
                     continue
                 title = fields.get("package no. and description", brief)
                 reference = next((value for key, value in fields.items() if key in {"rfp no.", "reoi no."}), "")
+                verified = bhutan_verified_open(fields, closing, reference, now)
                 notices.append(lead(
                     source, source["market"], title[:350], target, sectors,
                     reference=reference, stage="Bhutan e-GP firm notice",
@@ -668,6 +705,7 @@ def bhutan_listing(source, today):
                     eligibilityEvidence=fields.get("eligibility of consultant", "")[:500],
                     manual="Open the e-GP notice and check its Documents and Amendment / Corrigendum Detail before relying on the deadline or eligibility.",
                     evidenceDigest=fingerprint(json.dumps(fields, sort_keys=True, ensure_ascii=False)),
+                    **verified,
                 ))
             if page >= int(page_count["value"]):
                 break
@@ -710,7 +748,7 @@ def check(task, countries, now):
         elif source["method"] == "ppra_epms":
             status, matches, note = ppra_listing(source, now.date())
         elif source["method"] == "bhutan_egp":
-            status, matches, note = bhutan_listing(source, now.date())
+            status, matches, note = bhutan_listing(source)
         else:
             payload, final_url = get(source["url"])
             row["resolvedUrl"] = final_url
@@ -971,8 +1009,10 @@ def main():
             age = started - datetime.fromisoformat(record["lastSeen"])
             if record.get("officialOutcome"):
                 candidates[record["id"]] = record
+            elif record.get("verificationMethod") and record.get("deadline") and datetime.fromisoformat(record["deadline"]) <= started:
+                candidates[record["id"]] = carry_candidate(record, started)
             elif age < timedelta(days=14) and record["sourceId"] in {source["id"] for source in sources}:
-                candidates[record["id"]] = {**record, "stale": True}
+                candidates[record["id"]] = carry_candidate(record, started)
     curated = research.get("records", [])
     exclusions = research.get("exclusions", [])
     suppress = curated + exclusions
@@ -1068,7 +1108,7 @@ def main():
     records = curated + [item for item in candidates.values()
                          if (item["market"], normalized(item.get("reference", ""))) not in candidate_matches
                          and slug_url(item["notice"]) not in candidate_urls
-                         and (item.get("officialOutcome") or package_key(item) in outcomes
+                         and (item.get("officialOutcome") or item["status"] == "CLOSED" or package_key(item) in outcomes
                               or not item.get("reportedDeadline") or item["reportedDeadline"] >= today)]
     records = [apply_outcome(item, old_records.get(item["id"], {}), outcomes) for item in records]
     records.sort(key=lambda item: (item["status"], item.get("deadline") or "9999", item["title"].casefold()))
