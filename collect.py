@@ -277,11 +277,23 @@ def check_document(url):
 def check_notice(record, current_candidates):
     if record.get("apiNoticeId"):
         candidate = next((item for item in current_candidates if item["notice"] == record["notice"]), None)
-        if not candidate:
-            return None, "Official API record did not appear in this run."
-        if candidate.get("reportedDeadline") != record.get("deadline", "")[:10]:
-            return candidate["evidenceDigest"], "The indexed closing date differs from the reviewed REOI. Check the current notice."
-        return candidate["evidenceDigest"], None
+        try:
+            payload, _ = get(record["additional"])
+            rows = json.loads(payload).get("procnotices") or []
+            row = next((row for row in rows if row["id"] == record["apiNoticeId"]), None)
+            if not row:
+                return None, "Official API record did not appear in this run."
+            contents = display_text(row.get("notice_text"))
+            digest = fingerprint(contents)
+            if row.get("notice_status") != "Published":
+                return digest, "The indexed publication status differs from the reviewed notice."
+            if record["marker"].casefold() not in contents.casefold():
+                return digest, "The reviewed closing text is missing from the current notice. Check for a revision."
+            if candidate and candidate.get("reportedDeadline") != record.get("deadline", "")[:10]:
+                return digest, "The indexed closing date differs from the reviewed REOI. Check the current notice."
+            return digest, None
+        except (requests.RequestException, ValueError):
+            return None, "The scheduled collector could not recheck the official API record."
     if not record.get("marker"):
         return check_document(record["notice"]), None
     try:

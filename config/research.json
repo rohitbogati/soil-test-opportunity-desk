@@ -129,7 +129,7 @@
       "deadline": "2026-12-10T16:45:00+05:45",
       "localDeadline": "10 Dec 2026, 16:00 Tashkent time",
       "notice": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483617",
-      "additional": "https://search.worldbank.org/api/v2/procnotices?format=json&rows=10&project_ctry_name=Uzbekistan",
+      "additional": "https://search.worldbank.org/api/v2/procnotices?format=json&rows=1&id=OP00483617",
       "apiNoticeId": "OP00483617",
       "marker": "16:00 (Tashkent time) on December 10, 2026",
       "torStatus": "Separate TOR link not verified",
