@@ -145,6 +145,7 @@ function detail(record) {
     ["Planned milestone", record.forecast],
     ["Firm eligibility", record.eligibility], ["Participation routes", record.routes?.join(", ")],
     ["Eligibility evidence", record.eligibilityEvidence], ["TOR access", record.torStatus],
+    ["Submission evidence from the notice", record.submissionEvidence],
     ["How to submit", record.submission], ["Priority", record.priority],
     ["Manual verification", record.manual], ["Search terms", record.searchTerms],
     ["Last evidence review", record.verifiedAt], ["Last scheduled notice check", record.noticeCheckedAt ? date(record.noticeCheckedAt) : null]
@@ -158,6 +159,7 @@ function detail(record) {
     (record.stale ? '<p class="callout">Carried forward from a previous run. Check the source before relying on it.</p>' : '') +
     '<div class="actions">' + link(record.status === "UPCOMING PACKAGE" ? "Open plan or GPN" : "Open official notice", record.notice, "button primary") +
     link("Download TOR", record.tor, "button") + link("View parent project", record.projectUrl, "button") +
+    link("Review TOR link from notice", record.torCandidate, "button") +
     link("Additional official evidence", record.additional, "button") +
     link("Review linked EOI", record.linkedNotice, "button") +
     (record.amendmentCandidates ?? []).map(([url, deadline]) => link("Review addendum · " + deadline, url, "button")).join("") +

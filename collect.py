@@ -38,7 +38,8 @@ CONSULT = re.compile(
     r"jasa konsultansi|tư vấn|консульт|технадзор|পরামর্শ|ທີ່ປຶກສາ|ប្រឹក្សា", re.I
 )
 INDIVIDUAL = re.compile(r"individual consultant|individual expert|sélection de consultant individuel|"
-                        r"konsultan individu|tư vấn cá nhân", re.I)
+                        r"konsultan individu|tư vấn cá nhân|\bfor senior [a-z -]{1,35} consultant\b|"
+                        r"\bhiring of an? [a-z -]{1,35} consultant\b", re.I)
 PIPE = re.compile(r"procurement plan|general procurement notice|rencana umum pengadaan|план закупок", re.I)
 PAGE_SIGNALS = re.compile(r"tender|procurement|consult|tawaran|pengadaan|đấu thầu|закуп|tendering|দরপত্র", re.I)
 
@@ -97,6 +98,38 @@ def lead(source, market, title, url, sectors, **fields):
             "eligibility": "Unclear", "torStatus": "Not verified", **fields}
 
 
+def worldbank_evidence(document, record_id):
+    soup = BeautifulSoup(document or "", "html.parser")
+    text = clean(soup.get_text(" ", strip=True))
+    blocks = [clean(element.get_text(" ", strip=True))
+              for element in soup.find_all(["p", "li"]) if not element.find(["p", "li"])]
+    evidence = {"additional": f"https://search.worldbank.org/api/v2/procnotices?format=json&rows=1&id={record_id}"}
+    for field, pattern in (
+        ("scope", r"services? (?:include|comprise|cover|consist|will include)|scope of (?:the )?services"),
+        ("eligibilityEvidence", r"consultants? may associate|shortlisting criteria|criteria for shortlisting|"
+                                r"consulting firms? to indicate|foreign (?:firms|consultants)"),
+        ("submissionEvidence", r"(?:expressions? of interest|\bEOIs?)\b.{0,120}\b(?:must|should|shall)\b.{0,90}"
+                               r"\b(?:submitted|delivered|received)\b"),
+    ):
+        excerpt = next((block for block in blocks if 30 <= len(block) <= 480 and re.search(pattern, block, re.I)), None)
+        if excerpt:
+            evidence[field] = excerpt
+    for anchor in soup.find_all("a", href=True):
+        label = clean(anchor.get_text(" ", strip=True))
+        if label.casefold() != "tor" and not re.search(r"\bterms of reference\b", label, re.I):
+            continue
+        url = anchor["href"].strip()
+        try:
+            target = urlsplit(url)
+        except ValueError:
+            continue
+        if target.scheme == "https" and target.hostname and not target.username:
+            evidence["torCandidate"] = url
+            evidence["torStatus"] = "The official notice links a TOR. Access and package match still require review."
+            break
+    return text, evidence
+
+
 def worldbank(source, market, market_name, today):
     matches, excluded, seen = [], 0, 0
     cutoff = today - timedelta(days=58)
@@ -134,7 +167,10 @@ def worldbank(source, market, market_name, today):
             kind = clean(row.get("notice_type"))
             if row.get("procurement_group") != "CS" and not PIPE.search(kind):
                 continue
-            description = display_text(row.get("notice_text"))
+            record_id = row.get("id", "")
+            if not re.fullmatch(r"OP\d+", record_id):
+                continue
+            description, evidence = worldbank_evidence(row.get("notice_text"), record_id)
             sectors = classify(f"{title} {description}")
             if not sectors or not title or INDIVIDUAL.search(title) or row.get("procurement_method_code") in {"INDV", "IC"}:
                 excluded += 1
@@ -142,20 +178,17 @@ def worldbank(source, market, market_name, today):
             if re.search(r"award|cancellation|shortlist", kind, re.I):
                 excluded += 1
                 continue
-            record_id = row.get("id", "")
-            if not re.fullmatch(r"OP\d+", record_id):
-                continue
             project = clean(row.get("project_id"))
             reference = clean(row.get("bid_reference_no"))
             project_link = f"https://projects.worldbank.org/en/projects-operations/project-detail/{project}" if re.fullmatch(r"P\d+", project) else ""
+            evidence.setdefault("scope", "Candidate from the official World Bank index. Review scope and participation against the published notice.")
             matches.append(lead(source, market, title, f"https://projects.worldbank.org/en/projects-operations/procurement-detail/{record_id}",
                                 sectors, identity=normalized(project + ":" + reference) if project and reference else record_id,
                                 project=clean(row.get("project_name")), projectId=project, projectUrl=project_link,
                                 reference=reference, funding="World Bank", publication=published,
                                 stage=kind, reportedDeadline=deadline, buyer=clean(row.get("contact_organization")) or "See official notice",
-                                scope="Candidate from the official World Bank index. Procurement scope, applicable amendments, local closing time and participation requirements require notice review.",
-                                manual=f"Open the notice and search for {reference or record_id}. Check the implementing agency's listing for amendments and TOR.",
-                                evidenceDigest=fingerprint(description)))
+                                manual=f"Open the notice or its official API record for {reference or record_id}. Check the implementing agency's listing for amendments, the local closing time and the TOR.",
+                                evidenceDigest=fingerprint(description), **evidence))
         if len(rows) < limit or old:
             return matches, f"{seen} API notices examined; {excluded} screening exclusions. Latest pages, stopping at the 58-day lookback boundary."
     return matches, f"{seen} API notices examined; {excluded} exclusions. Six-page limit reached; older rows not examined."
@@ -512,7 +545,8 @@ def main():
                     candidates[record["id"]] = record
             print(f"{row['market']:3} {row['result']:9} {row['agency']} ({len(matches)})", flush=True)
     for record in previous.get("records", []):
-        if record["id"].startswith("lead-") and record["id"] not in candidates and record.get("lastSeen"):
+        if (record["id"].startswith("lead-") and record["id"] not in candidates and record.get("lastSeen")
+                and not INDIVIDUAL.search(record["title"])):
             age = started - datetime.fromisoformat(record["lastSeen"])
             if age < timedelta(days=14) and record["sourceId"] in {source["id"] for source in sources}:
                 candidates[record["id"]] = {**record, "stale": True}

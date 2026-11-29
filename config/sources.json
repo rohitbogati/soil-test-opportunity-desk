@@ -15,6 +15,14 @@
   },
   "sources": [
     {
+      "id": "s83",
+      "market": "LKA",
+      "agency": "Ministry of Transport, Highways and Urban Development procurement",
+      "url": "https://www.transport.gov.lk/web/index.php?Itemid=248&catid=2&id=412%3Aprocurement&lang=en&option=com_content&view=article",
+      "method": "listing",
+      "language": "en"
+    },
+    {
       "id": "s82",
       "market": "BGD",
       "agency": "New Development Bank Dhaka Water Supply Project procurement",

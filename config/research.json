@@ -1,6 +1,45 @@
 {
   "records": [
     {
+      "id": "lk-revive-rdp",
+      "market": "LKA",
+      "title": "Consultancy Services for Preparation of Comprehensive Regional Development Plans for the Northern and Eastern Provinces",
+      "reference": "LK-REVIVE-PMU-573669-CS-QCBS",
+      "project": "Regional Empowerment through Vibrant, Inclusive, and Viable Economies (REVIVE)",
+      "projectId": "P511605",
+      "buyer": "Sri Lanka Ministry of Transport, Highways and Urban Development",
+      "funding": "World Bank / IDA",
+      "sectors": [
+        "Roads",
+        "Drinking water",
+        "Drainage",
+        "Irrigation",
+        "Water resources"
+      ],
+      "status": "OPEN",
+      "stage": "Firm QCBS",
+      "publication": "2026-11-20",
+      "deadline": "2026-12-11T14:00:00+05:30",
+      "localDeadline": "11 Dec 2026, 14:00 Sri Lanka time",
+      "notice": "https://www.transport.gov.lk/web/images/2026/REOI_-_RDP.pdf",
+      "additional": "https://search.worldbank.org/api/v2/procnotices?format=json&rows=1&id=OP00482290",
+      "projectUrl": "https://projects.worldbank.org/en/projects-operations/project-detail/P511605",
+      "tor": "https://www.transport.gov.lk/web/images/2026/RDP_revised_TOR_Final.pdf",
+      "torStatus": "Official revised TOR, matched by package reference.",
+      "scope": "Prepare separate development plans for the Northern and Eastern Provinces. TOR §§4.2.4–4.2.6 cover road and connectivity assessments, water supply, drainage, groundwater and irrigation, within a wider regional planning assignment.",
+      "eligibility": "Eligible subject to conditions",
+      "eligibilityEvidence": "REOI §§5–6. Lead capabilities include 15 years of legal operation, 10 years in integrated planning, and three comparable assignments including one with investment identification and programming. JV and subconsultancy are expressly allowed. Several TOR specialists need Sri Lanka experience.",
+      "routes": [
+        "Joint venture",
+        "Specialist subconsultant"
+      ],
+      "submission": "Deliver the EOI in writing to the Project Director, REVIVE Project, Urban Development Division, 13th Floor, Sethsiripaya Stage II, Battaramulla, Sri Lanka. REOI §10 lists the submission address and contact details.",
+      "priority": "Specialist teaming opportunity in transport, water and drainage. Review with a lead firm that meets the regional planning requirements.",
+      "verifiedAt": "2026-11-29",
+      "searchTerms": "LK-REVIVE-PMU-573669-CS-QCBS REVIVE regional development plans addendum",
+      "manual": "Match the package reference on the signed ministry REOI and revised TOR. Check the ministry Procurement listing for a newer document; confirm the closing time in REOI §10."
+    },
+    {
       "id": "bgd-edwsrp-cs3-ngo",
       "market": "BGD",
       "title": "NGO Services for Social Safeguards, Community Mobilization, and Resettlement Management under the Expanded Dhaka Water Supply Resilience Project (EDWSRP)",

@@ -8,6 +8,22 @@ import collect
 
 
 class MonitoringRegressionTests(unittest.TestCase):
+    def test_worldbank_extracts_notice_evidence_without_promoting_a_lead(self):
+        document = """<p>The services include a drinking water feasibility study.</p>
+        <p>Consultants may associate with other firms to enhance their qualifications.</p>
+        <p>Expressions of interest must be submitted to the project office.</p>
+        <a href="javascript:void(0)">Terms of reference</a>
+        <a href="https://example.test/terms.pdf">Terms of reference</a>"""
+        _, evidence = collect.worldbank_evidence(document, "OP00483617")
+        self.assertIn("drinking water", evidence["scope"])
+        self.assertIn("may associate", evidence["eligibilityEvidence"])
+        self.assertIn("project office", evidence["submissionEvidence"])
+        self.assertEqual(evidence["torCandidate"], "https://example.test/terms.pdf")
+        lead = collect.lead({"id": "sample", "agency": "World Bank"}, "UZB", "Feasibility",
+                            "https://example.test/notice", ["Drinking water"], **evidence)
+        self.assertEqual(lead["status"], "UNVERIFIED LEAD")
+        self.assertNotIn("tor", lead)
+
     def test_kenya_housing_keeps_conflicting_amendment_dates_on_one_package(self):
         source = {"id": "sample", "market": "KEN", "agency": "Housing department"}
         listing = """<div class="tender-item">
