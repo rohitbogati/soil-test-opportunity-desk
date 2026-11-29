@@ -8,6 +8,20 @@ import collect
 
 
 class MonitoringRegressionTests(unittest.TestCase):
+    def test_worldbank_outcome_requires_matching_country_project_reference_and_date(self):
+        event = collect.worldbank_outcome({"procurement_group": "CS", "notice_status": "Published"},
+                                          "KEN", "Contract Award", "OP00483932", "P180935",
+                                          "KE-SDD-547911-CS-CQS", "2026-11-26")
+        record = {"market": "KEN", "projectId": "P180935", "reference": "KE-SDD-547911-CS-CQS",
+                  "publication": "2026-11-04", "status": "OPEN"}
+        outcomes = {collect.package_key(event): event}
+        archived = collect.apply_outcome(record, {}, outcomes)
+        self.assertEqual(archived["status"], "AWARDED")
+        self.assertEqual(archived["officialOutcome"], event)
+        self.assertEqual(collect.apply_outcome(record, archived, {}), archived)
+        self.assertEqual(collect.apply_outcome({**record, "projectId": "P180936"}, archived, outcomes)["status"], "OPEN")
+        self.assertEqual(collect.apply_outcome({**record, "publication": "2026-11-27"}, archived, outcomes)["status"], "OPEN")
+
     def test_worldbank_extracts_notice_evidence_without_promoting_a_lead(self):
         document = """<p>The services include a drinking water feasibility study.</p>
         <p>Consultants may associate with other firms to enhance their qualifications.</p>

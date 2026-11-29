@@ -131,7 +131,7 @@ def worldbank_evidence(document, record_id):
 
 
 def worldbank(source, market, market_name, today):
-    matches, excluded, seen = [], 0, 0
+    matches, excluded, seen, outcomes = [], 0, 0, 0
     cutoff = today - timedelta(days=58)
     limit = 50
     for offset in range(0, 300, limit):
@@ -159,15 +159,22 @@ def worldbank(source, market, market_name, today):
                 old = True
             if published > today.isoformat():
                 continue
+            kind = clean(row.get("notice_type"))
+            record_id = clean(row.get("id"))
+            project = clean(row.get("project_id"))
+            reference = clean(row.get("bid_reference_no"))
+            outcome = worldbank_outcome(row, market, kind, record_id, project, reference, published)
+            if outcome and published >= cutoff.isoformat():
+                matches.append(outcome)
+                outcomes += 1
+                continue
             if deadline and deadline < today.isoformat():
                 continue
             if not deadline and published < cutoff.isoformat():
                 continue
             title = clean(row.get("bid_description"))
-            kind = clean(row.get("notice_type"))
             if row.get("procurement_group") != "CS" and not PIPE.search(kind):
                 continue
-            record_id = row.get("id", "")
             if not re.fullmatch(r"OP\d+", record_id):
                 continue
             description, evidence = worldbank_evidence(row.get("notice_text"), record_id)
@@ -178,8 +185,6 @@ def worldbank(source, market, market_name, today):
             if re.search(r"award|cancellation|shortlist", kind, re.I):
                 excluded += 1
                 continue
-            project = clean(row.get("project_id"))
-            reference = clean(row.get("bid_reference_no"))
             project_link = f"https://projects.worldbank.org/en/projects-operations/project-detail/{project}" if re.fullmatch(r"P\d+", project) else ""
             evidence.setdefault("scope", "Candidate from the official World Bank index. Review scope and participation against the published notice.")
             matches.append(lead(source, market, title, f"https://projects.worldbank.org/en/projects-operations/procurement-detail/{record_id}",
@@ -190,8 +195,40 @@ def worldbank(source, market, market_name, today):
                                 manual=f"Open the notice or its official API record for {reference or record_id}. Check the implementing agency's listing for amendments, the local closing time and the TOR.",
                                 evidenceDigest=fingerprint(description), **evidence))
         if len(rows) < limit or old:
-            return matches, f"{seen} API notices examined; {excluded} screening exclusions. Latest pages, stopping at the 58-day lookback boundary."
-    return matches, f"{seen} API notices examined; {excluded} exclusions. Six-page limit reached; older rows not examined."
+            return matches, f"{seen} API notices examined; {excluded} exclusions and {outcomes} recent package updates indexed. 58-day lookback."
+    return matches, f"{seen} API notices examined; {excluded} exclusions and {outcomes} recent package updates indexed. Six-page cap."
+
+
+def worldbank_outcome(row, market, kind, record_id, project, reference, published):
+    if (row.get("procurement_group") != "CS" or row.get("notice_status") != "Published"
+            or not re.fullmatch(r"OP\d+", record_id) or not re.fullmatch(r"P\d+", project)
+            or not reference or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", published)):
+        return None
+    kind = kind.casefold()
+    if kind == "contract award":
+        state = "AWARDED"
+    elif re.fullmatch(r"cancellation(?: notice| of (?:procurement|tender|contract))?|notice of cancellation", kind):
+        state = "CANCELLED"
+    else:
+        return None
+    return {"event": state, "market": market, "projectId": project, "reference": reference,
+            "publication": published, "notice": f"https://projects.worldbank.org/en/projects-operations/procurement-detail/{record_id}",
+            "evidence": f"https://search.worldbank.org/api/v2/procnotices?format=json&rows=1&id={record_id}"}
+
+
+def package_key(record):
+    return (record["market"], normalized(record.get("projectId", "")), normalized(record.get("reference", "")))
+
+
+def apply_outcome(record, previous, current):
+    match = current.get(package_key(record))
+    remembered = previous.get("officialOutcome")
+    latest = max((event for event in (match, remembered) if event),
+                 key=lambda event: (event["publication"], event["notice"]), default=None)
+    if (latest and latest["publication"] > (record.get("publication") or "")
+            and package_key(latest) == package_key(record)):
+        return {**record, "status": latest["event"], "officialOutcome": latest}
+    return record
 
 
 def html_listing(payload, url, source):
@@ -399,7 +436,7 @@ def check(task, countries, now):
         status, matches, note = "failed", [], "Network connection failed or timed out."
     except (requests.RequestException, ValueError, ElementTree.ParseError) as exc:
         status, matches, note = "failed", [], clean(exc)[:220]
-    row.update(result=status, limitation=note, matched=len(matches))
+    row.update(result=status, limitation=note, matched=sum("event" not in record for record in matches))
     return row, matches
 
 
@@ -414,7 +451,7 @@ def compare(previous, records):
     old = {record["id"]: record for record in previous}
     changes = []
     fields = ("status", "deadline", "reportedDeadline", "notice", "tor", "documentDigest",
-              "noticeDigest", "evidenceDigest", "sourceAlert", "linkedNotice", "corroboratingDigest")
+              "noticeDigest", "evidenceDigest", "sourceAlert", "linkedNotice", "corroboratingDigest", "officialOutcome")
     for record in records:
         before = old.get(record["id"])
         if before is None:
@@ -531,7 +568,7 @@ def main():
     tasks = [(source, market) for source in sources for market in
              (countries if source["method"] == "worldbank" else [source["market"]])]
     old_coverage = {row["key"]: row for row in previous.get("coverage", [])}
-    coverage, candidates = [], {}
+    coverage, candidates, outcomes = [], {}, {}
     with ThreadPoolExecutor(max_workers=12) as executor:
         jobs = executor.map(lambda task: check(task, countries, started + timedelta(hours=5, minutes=45)), tasks)
         for row, matches in jobs:
@@ -539,16 +576,25 @@ def main():
             row["lastSuccessful"] = row["lastAttempted"] if row["result"] == "checked" else prior.get("lastSuccessful")
             coverage.append(row)
             for record in matches:
+                if "event" in record:
+                    key = package_key(record)
+                    previous_outcome = outcomes.get(key)
+                    if not previous_outcome or (record["publication"], record["notice"]) > (
+                            previous_outcome["publication"], previous_outcome["notice"]):
+                        outcomes[key] = record
+                    continue
                 record["lastSeen"] = row["lastAttempted"]
                 old_candidate = candidates.get(record["id"], {})
                 if record.get("publication", "") >= old_candidate.get("publication", ""):
                     candidates[record["id"]] = record
-            print(f"{row['market']:3} {row['result']:9} {row['agency']} ({len(matches)})", flush=True)
+            print(f"{row['market']:3} {row['result']:9} {row['agency']} ({row['matched']})", flush=True)
     for record in previous.get("records", []):
         if (record["id"].startswith("lead-") and record["id"] not in candidates and record.get("lastSeen")
                 and not INDIVIDUAL.search(record["title"])):
             age = started - datetime.fromisoformat(record["lastSeen"])
-            if age < timedelta(days=14) and record["sourceId"] in {source["id"] for source in sources}:
+            if record.get("officialOutcome"):
+                candidates[record["id"]] = record
+            elif age < timedelta(days=14) and record["sourceId"] in {source["id"] for source in sources}:
                 candidates[record["id"]] = {**record, "stale": True}
     curated = research.get("records", [])
     exclusions = research.get("exclusions", [])
@@ -617,7 +663,9 @@ def main():
     records = curated + [item for item in candidates.values()
                          if (item["market"], normalized(item.get("reference", ""))) not in candidate_matches
                          and slug_url(item["notice"]) not in candidate_urls
-                         and (not item.get("reportedDeadline") or item["reportedDeadline"] >= today)]
+                         and (item.get("officialOutcome") or package_key(item) in outcomes
+                              or not item.get("reportedDeadline") or item["reportedDeadline"] >= today)]
+    records = [apply_outcome(item, old_records.get(item["id"], {}), outcomes) for item in records]
     records.sort(key=lambda item: (item["status"], item.get("deadline") or "9999", item["title"].casefold()))
     changes = compare(previous.get("records", []), records)
     counts = summarize(coverage, sources)

@@ -145,6 +145,7 @@ function detail(record) {
     ["Planned milestone", record.forecast],
     ["Firm eligibility", record.eligibility], ["Participation routes", record.routes?.join(", ")],
     ["Eligibility evidence", record.eligibilityEvidence], ["TOR access", record.torStatus],
+    ["Official outcome published", record.officialOutcome?.publication],
     ["Submission evidence from the notice", record.submissionEvidence],
     ["How to submit", record.submission], ["Priority", record.priority],
     ["Manual verification", record.manual], ["Search terms", record.searchTerms],
@@ -161,6 +162,7 @@ function detail(record) {
     link("Download TOR", record.tor, "button") + link("View parent project", record.projectUrl, "button") +
     link("Review TOR link from notice", record.torCandidate, "button") +
     link("Additional official evidence", record.additional, "button") +
+    link("Open award or cancellation notice", record.officialOutcome?.evidence, "button") +
     link("Review linked EOI", record.linkedNotice, "button") +
     (record.amendmentCandidates ?? []).map(([url, deadline]) => link("Review addendum · " + deadline, url, "button")).join("") +
     (record.submission ? '<a class="button" href="#record/' + e(record.id) + '/submit">How to submit</a>' : '') +
@@ -203,13 +205,15 @@ function coverage(mode) {
 
 function changes() {
   const fieldNames = {status: "Status", deadline: "Deadline", reportedDeadline: "Reported deadline", notice: "Notice link",
-    tor: "TOR link", documentDigest: "TOR contents", noticeDigest: "Notice contents", evidenceDigest: "Indexed notice text", sourceAlert: "Source alert", linkedNotice: "Linked EOI", corroboratingDigest: "Second official publication"};
+    tor: "TOR link", documentDigest: "TOR contents", noticeDigest: "Notice contents", evidenceDigest: "Indexed notice text", sourceAlert: "Source alert", linkedNotice: "Linked EOI", corroboratingDigest: "Second official publication", officialOutcome: "Official award or cancellation notice"};
   main.innerHTML = hero("Monitoring log", "Changes since the previous check", "Changes are based on saved runs and official documents where accessible.") +
     '<section class="panel coverage"><h2>Latest changes</h2>' +
     (data.changes.length ? '<ul class="history">' + data.changes.map(change =>
       '<li><a href="#record/' + e(change.id) + '">' + e(change.title) + '</a> · ' + e(change.kind) +
       (change.fields.length ? '<ul>' + change.fields.map(field => '<li>' + e(fieldNames[field.field] ?? field.field) +
-        (field.field.endsWith("Digest") ? " updated" : " · " + e(field.before ?? "Not recorded") + " → " + e(field.after ?? "Not recorded")) + '</li>').join("") + '</ul>' : '') + '</li>').join("") + '</ul>' : '<p>No recorded changes since the previous run.</p>') +
+        (field.field.endsWith("Digest") ? " updated" : field.field === "officialOutcome" ?
+          " · " + e(field.after?.event ?? "No longer recorded") + " " + link("Open official evidence", field.after?.evidence) :
+          " · " + e(field.before ?? "Not recorded") + " → " + e(field.after ?? "Not recorded")) + '</li>').join("") + '</ul>' : '') + '</li>').join("") + '</ul>' : '<p>No recorded changes since the previous run.</p>') +
     '</section><section class="panel"><h2>Run history</h2><ol class="history">' + data.history.map(run =>
       '<li>' + e(date(run.finished)) + ' · ' + run.counts.checkedRuns + ' checks completed · ' + run.counts.failures + ' failed or blocked · ' + run.changes + ' changes</li>').join("") +
     '</ol></section><section class="panel"><h2>Screening exclusions</h2><ul class="history">' +
