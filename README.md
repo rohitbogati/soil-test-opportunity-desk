@@ -1,6 +1,6 @@
 # Soil Test Opportunity Desk
 
-A public register of international engineering consultancy opportunities for Soil Test. The collector queries procurement sources and updates a static, filterable dashboard. GitHub Actions runs independently at approximately 06:17 Nepal time each day after deployment.
+A public register of international engineering consultancy opportunities for Soil Test. The collector queries procurement sources and updates a static, filterable dashboard. The default branch configures GitHub Actions to run independently each day at approximately 06:17 Nepal time and save refreshed data in `site/data`.
 
 ## Run locally
 
@@ -15,7 +15,7 @@ Open http://localhost:8080. The site displays a dated snapshot. The CSV contains
 
 ## Deploy to GitHub Pages
 
-Use a public repository in a GitHub organization with no organization-wide Pages custom domain. Set Pages' publishing source to GitHub Actions and allow Actions to write to the default branch. Push this branch's code to the new repository's default branch. Run **Check procurement sources** manually to confirm the initial deployment. The same workflow uploads the dashboard, archives the public data to the repository and publishes the Pages artifact on scheduled runs. The existing personal-domain organization is excluded from the deploy steps.
+Use a public repository in a GitHub organization with no organization-wide Pages custom domain. Set Pages' publishing source to GitHub Actions and allow Actions to write to the default branch. Push this branch's code to the new repository's default branch. Run **Check procurement sources** manually to confirm the initial deployment. The workflow archives public data on the default branch and publishes the dashboard from the organization repository. The original repository runs the collector with Pages publication disabled.
 
 ## Operate the desk
 
