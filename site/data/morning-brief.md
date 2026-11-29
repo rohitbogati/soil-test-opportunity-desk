@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 29 Nov 2026 at 12:13 Nepal time.
+Latest collection completed 29 Nov 2026 at 12:19 Nepal time.
 
-**Coverage** · 94 checks attempted across 83 registered listings and entry points. 10 distinct sources yielded searchable material, and 41 checks failed or were blocked.
+**Coverage** · 95 checks attempted across 84 registered listings and entry points. 11 distinct sources yielded searchable material, and 41 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -149,4 +149,4 @@ Engineering, project monitoring, supervision, and contract management for a wate
 
 ## Changes since the previous collection
 
-- Added · Karian Dam – Serpong Water Conveyance System Stage II Project [PROJECT PIPELINE]
+No changes recorded.
