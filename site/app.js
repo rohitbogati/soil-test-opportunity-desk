@@ -200,7 +200,7 @@ function coverage(mode) {
 
 function changes() {
   const fieldNames = {status: "Status", deadline: "Deadline", reportedDeadline: "Reported deadline", notice: "Notice link",
-    tor: "TOR link", documentDigest: "TOR contents", noticeDigest: "Notice contents", evidenceDigest: "Indexed notice text", sourceAlert: "Source alert", linkedNotice: "Linked EOI"};
+    tor: "TOR link", documentDigest: "TOR contents", noticeDigest: "Notice contents", evidenceDigest: "Indexed notice text", sourceAlert: "Source alert", linkedNotice: "Linked EOI", corroboratingDigest: "Second official publication"};
   main.innerHTML = hero("Monitoring log", "Changes since the previous check", "Changes are based on saved runs and official documents where accessible.") +
     '<section class="panel coverage"><h2>Latest changes</h2>' +
     (data.changes.length ? '<ul class="history">' + data.changes.map(change =>

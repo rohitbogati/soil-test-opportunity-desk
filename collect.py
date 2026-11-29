@@ -193,6 +193,73 @@ def html_listing(payload, url, source):
     return "checked", list(matches.values()), f"First listing page parsed, {len(links)} links examined. Pagination and generic attachment labels require manual review."
 
 
+def bppa_listing(source, today):
+    results = {}
+    visited = set()
+    failed = 0
+    checked = 0
+    for page in range(4):
+        payload, url = get(source["url"], {"page": page})
+        soup = BeautifulSoup(payload, "html.parser")
+        entries = [(clean(link.get_text(" ", strip=True)), urljoin(url, link["href"]))
+                   for link in soup.select('a[href^="/advertisement-services/details-"]')]
+        if not entries:
+            if not page:
+                raise ValueError("No BPPA consulting advertisement rows found.")
+            break
+        if all(target in visited for _, target in entries):
+            raise ValueError("BPPA pagination returned an already processed page.")
+        for title, target in entries:
+            if target in visited:
+                continue
+            visited.add(target)
+            if not classify(title) or INDIVIDUAL.search(title):
+                continue
+            try:
+                content, _ = get(target)
+            except (requests.RequestException, ValueError):
+                failed += 1
+                continue
+            detail = BeautifulSoup(content, "html.parser")
+            fields = {}
+            for row in detail.select("tr"):
+                cells = [clean(cell.get_text(" ", strip=True)) for cell in row.find_all(["th", "td"], recursive=False)]
+                if len(cells) == 3 and cells[1] == ":":
+                    fields[cells[0].casefold()] = cells[2]
+            exact_title = fields.get("title of service")
+            selection = fields.get("expression of interest for selection of", "")
+            if not exact_title:
+                failed += 1
+                continue
+            if "firm" not in selection.casefold():
+                continue
+            closing = fields.get("eoi closing date and time", "")
+            match = re.search(r"\b(\d{1,2}/\d{1,2}/\d{4})\b", closing)
+            if not match:
+                continue
+            try:
+                closing_date = datetime.strptime(match[1], "%d/%m/%Y").date()
+            except ValueError:
+                continue
+            if closing_date < today:
+                continue
+            reference = fields.get("eoi ref. no.", "")
+            results[target] = lead(
+                source, source["market"], exact_title, target, classify(exact_title) or classify(title),
+                reference=reference, stage=f"Expression of interest · {selection}",
+                buyer=fields.get("agency") or source["agency"],
+                reportedDeadline=closing_date.isoformat(),
+                scope="Official BPPA firm listing. Confirm the consulting scope, participation terms, local closing time and corrigenda in the published notice.",
+                manual=f"Open the official notice for {reference or exact_title}. Check Advertisement Corrigendum(s) and the buyer’s TOR access instructions.",
+                evidenceDigest=fingerprint(detail.get_text(" ", strip=True)),
+            )
+        checked += 1
+        if not soup.find("a", string=re.compile(r"^Next$")):
+            break
+    note = f"{len(visited)} advertisements across {checked} pages; {failed} detail pages failed. Four-page cap."
+    return "checked", list(results.values()), note
+
+
 def read_feed(payload, source):
     root = ElementTree.fromstring(payload)
     if root.tag not in {"rss", "{http://www.w3.org/2005/Atom}feed"}:
@@ -221,6 +288,8 @@ def check(task, countries, now):
         if source["method"] == "worldbank":
             matches, note = worldbank(source, market, countries[market], now.date())
             status = "checked"
+        elif source["method"] == "bppa":
+            status, matches, note = bppa_listing(source, now.date())
         else:
             payload, final_url = get(source["url"])
             row["resolvedUrl"] = final_url
@@ -251,7 +320,7 @@ def compare(previous, records):
     old = {record["id"]: record for record in previous}
     changes = []
     fields = ("status", "deadline", "reportedDeadline", "notice", "tor", "documentDigest",
-              "noticeDigest", "evidenceDigest", "sourceAlert", "linkedNotice")
+              "noticeDigest", "evidenceDigest", "sourceAlert", "linkedNotice", "corroboratingDigest")
     for record in records:
         before = old.get(record["id"])
         if before is None:
@@ -314,10 +383,11 @@ def check_notice(record, current_candidates):
 def describe(source):
     source["access"] = {
         "worldbank": "Public JSON API", "listing": "Public listing HTTP request",
+        "bppa": "Public BPPA listing and notice details",
         "portal": "Portal access probe", "agency": "Agency access probe",
         "discovery": "Discovery only", "feed": "Public RSS or Atom",
     }[source["method"]]
-    source["pagination"] = {"worldbank": "50 per page by country; up to six pages",
+    source["pagination"] = {"worldbank": "50 per page by country; up to six pages", "bppa": "Up to four pages",
                             "feed": "Current feed payload", "listing": "First page only"}.get(source["method"], "Manual or unconfirmed")
     source["attachments"] = "Verify documents in exact notice or procurement portal."
     source["amendments"] = "Look up package reference on the buyer's listing and designated donor portal."
@@ -418,6 +488,17 @@ def main():
                 item["torCheckedAt"] = started.isoformat(timespec="seconds") if digest else old.get("torCheckedAt")
                 item["torReachable"] = digest is not None
             item["status"] = active_status(item, started)
+            if item.get("additional") and item.get("deadline"):
+                corroboration = next((record for record in candidates.values()
+                                      if record.get("notice") == item["additional"] and not record.get("stale")), None)
+                if corroboration:
+                    item["corroboratingDigest"] = corroboration["evidenceDigest"]
+                    if corroboration["reportedDeadline"] != item["deadline"][:10]:
+                        alert = "A second official publication shows a closing date that differs from the reviewed REOI."
+                    elif old.get("corroboratingDigest") and old["corroboratingDigest"] != item["corroboratingDigest"]:
+                        alert = alert or "The second official publication changed. Check its corrigendum section."
+                elif old.get("corroboratingDigest"):
+                    item["corroboratingDigest"] = old["corroboratingDigest"]
             if item["status"] in {"UPCOMING PACKAGE", "PROJECT PIPELINE"} and item.get("reference"):
                 related = next((record for record in candidates.values()
                                 if record["market"] == item["market"] and record.get("reference")
