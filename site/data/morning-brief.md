@@ -1,6 +1,6 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 29 Nov 2026 at 12:28 Nepal time.
+Latest collection completed 29 Nov 2026 at 12:32 Nepal time.
 
 **Coverage** · 95 checks attempted across 84 registered listings and entry points. 12 distinct sources yielded searchable material, and 41 checks failed or were blocked.
 
@@ -165,5 +165,4 @@ Engineering, project monitoring, supervision, and contract management for a wate
 
 ## Changes since the previous collection
 
-- Added · Connectivity and Resilience Enhancement for National Road 8 Project (CORE-8) [PROJECT PIPELINE]
-- Added · Capacity building consultant [UPCOMING PACKAGE]
+No changes recorded.
