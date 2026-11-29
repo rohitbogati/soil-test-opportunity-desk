@@ -8,6 +8,27 @@ import collect
 
 
 class MonitoringRegressionTests(unittest.TestCase):
+    def test_bhutan_service_search_follows_notice_and_excludes_domestic_only_firm(self):
+        source = {"id": "bhutan", "market": "BTN", "agency": "Bhutan e-GP",
+                  "url": "https://example.test/resources/common/AllTenders.jsp"}
+        entry = b"""<tr><td>1</td><td>29336, RFP1</td><td>Services (SRFP)
+        <a onclick="popupCenter('/resources/common/ViewNotice.jsp?id=29336&amp;h=', 'Tender Notice');">
+        Design and cost estimation for a riverfront project</a></td>
+        <td>Buyer</td><td>NCB, QCBS</td><td>04-Dec-2026 09:30</td></tr>
+        <input id="totalPages" value="1">"""
+        notice = b"""<table><tr><td>Procurement Category :</td><td>Services</td>
+        <td>Procurement Type :</td><td>NCB</td></tr>
+        <tr><td>RFP for selection of</td><td>Consulting firm</td></tr>
+        <tr><td>Closing Date and Time :</td><td>04-Dec-2026 09:30</td></tr>
+        <tr><td>Association with foreign firm :</td><td>No</td></tr></table>"""
+        with patch("collect.get", side_effect=[(b'<table id="resultTable"></table>', source["url"]),
+                                              (entry, source["url"]), (notice, source["url"])]) as fetch:
+            status, records, note = collect.bhutan_listing(source, datetime(2026, 11, 29).date())
+        self.assertEqual(status, "checked")
+        self.assertEqual(records, [])
+        self.assertIn("1 nationally restricted", note)
+        self.assertEqual(fetch.call_args_list[1].kwargs["form"]["procNature"], "3")
+
     def test_ppra_restricted_notice_and_epads_share_federal_reference(self):
         source = {"id": "ppra", "market": "PAK", "agency": "PPRA", "url": "https://epms.ppra.gov.pk/"}
         page = b"""<table><tbody><tr class="cb-rt-main">

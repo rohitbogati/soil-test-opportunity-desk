@@ -448,6 +448,13 @@
   ],
   "exclusions": [
     {
+      "market": "BTN",
+      "title": "Dungsam Chhu Riverfront Development – detailed design",
+      "reference": "SJT/Pro04/2026-2027/SRP002",
+      "reason": "The current Bhutan e-GP notice requires a Bhutan-registered licensed firm and expressly rules out foreign association. Corrigendum 1 changed the submission route to e-GP only.",
+      "url": "https://www.egp.gov.bt/resources/common/ViewNotice.jsp?h=t&id=29336"
+    },
+    {
       "market": "BGD",
       "title": "Mahadev, Ganeshwari and Nitai bridges W3",
       "reason": "Design-build contractor prequalification. The C2 supervision consultancy is tracked separately.",

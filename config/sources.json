@@ -274,8 +274,8 @@
       "id": "s30",
       "market": "BTN",
       "agency": "Bhutan national e-GP",
-      "url": "https://www.egp.gov.bt/",
-      "method": "portal",
+      "url": "https://www.egp.gov.bt/resources/common/AllTenders.jsp",
+      "method": "bhutan_egp",
       "language": "en"
     },
     {

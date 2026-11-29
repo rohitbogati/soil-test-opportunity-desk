@@ -29,7 +29,7 @@ SECTORS = {
     "Drinking water": r"water supply|drinking water|potable water|water treatment|groundwater|\bwash\b|air minum|cấp nước|водоснабж|পানি সরবরাহ",
     "Geotechnical": r"geotech|boreholes?|geophys|slope stabil|soil investigation|investigasi tanah|địa kỹ thuật|геотех",
     "Irrigation": r"irrigation|irigasi|tưới tiêu|орошен",
-    "Water resources": r"water resources|water resource|hydrolog|sumber daya air|водн\w+ ресурс",
+    "Water resources": r"water resources|water resource|hydrolog|riverfront|river training|flood control|sumber daya air|водн\w+ ресурс",
     "Sanitation": r"sanitation|sanitasi|vệ sinh",
     "Wastewater": r"wastewater|sewerage|sewage|air limbah|nước thải|канализац",
     "Drainage": r"drainage|stormwater|storm water|drainase|thoát nước|дренаж",
@@ -70,11 +70,16 @@ def classify(text):
     return [label for label, pattern in SECTORS.items() if re.search(pattern, text, re.I)]
 
 
-def get(url, params=None):
+def get(url, params=None, *, session=None, form=None, referer=None):
+    client = session or requests
+    headers = {"User-Agent": "SoilTestOpportunityDesk/1.0 public procurement monitor"}
+    if referer:
+        headers.update({"Referer": referer, "X-Requested-With": "XMLHttpRequest",
+                        "Origin": f"{urlsplit(referer).scheme}://{urlsplit(referer).netloc}"})
     for attempt in range(2):
         try:
-            with requests.get(url, params=params, timeout=(8, 15), stream=True,
-                              headers={"User-Agent": "SoilTestOpportunityDesk/1.0 public procurement monitor"}) as response:
+            with client.request("POST" if form is not None else "GET", url, params=params, data=form,
+                                timeout=(8, 15), stream=True, headers=headers) as response:
                 if attempt == 0 and response.status_code in {502, 503, 504}:
                     time.sleep(1)
                     continue
@@ -578,6 +583,98 @@ def ppra_listing(source, today):
     return "checked", list(results.values()), f"{inspected} consultancy notices screened across {pages} pages, including listings marked as corrigenda."
 
 
+def bhutan_fields(soup):
+    fields = {}
+    for row in soup.select("tr"):
+        values = [clean(node.get_text(" ", strip=True)) for node in row.find_all(["td", "th"], recursive=False)]
+        for label, value in zip(values[::2], values[1::2]):
+            if label and value:
+                fields[label.rstrip(": ").casefold()] = value
+    return fields
+
+
+def bhutan_date(value):
+    try:
+        return datetime.strptime(value, "%d-%b-%Y %H:%M")
+    except ValueError:
+        return None
+
+
+def bhutan_listing(source, today):
+    params = dict.fromkeys(("departmentId", "office", "procType", "tenderId", "refNo", "pubDtFrm", "pubDtTo",
+                            "closeDtFrm", "closeDtTo", "cpvCategory", "h", "thana"), "")
+    params.update(funName="AllTenders", viewType="Live", procNature="3", procMethod="0", size="20", district="0")
+    notices, visited = [], set()
+    inspected, restricted, missing, pages = 0, 0, 0, 0
+    with requests.Session() as session:
+        listing_html, listing_url = get(source["url"], session=session)
+        if not BeautifulSoup(listing_html, "html.parser").find("table", id="resultTable"):
+            raise ValueError("Bhutan e-GP search form is unavailable.")
+        endpoint = urljoin(listing_url, "/TenderDetailsServlet")
+        for page in range(1, 6):
+            payload, _ = get(endpoint, session=session, form={**params, "pageNo": str(page)}, referer=listing_url)
+            results = BeautifulSoup(payload, "html.parser")
+            if results.find(id="noRecordFound", value="noRecordFound"):
+                break
+            page_count = results.find(id="totalPages")
+            if not page_count or not page_count.get("value", "").isdigit():
+                raise ValueError("Bhutan e-GP returned no verified service search results.")
+            pages += 1
+            for result in results.select("tr"):
+                cells = result.find_all("td", recursive=False)
+                if len(cells) != 6:
+                    continue
+                inspected += 1
+                link = cells[2].find("a", onclick=True)
+                if not link or not re.search(r"\b(?:s?rfp|esreoi|reoi)\b", cells[2].get_text(" ", strip=True), re.I):
+                    continue
+                brief = clean(link.get_text(" ", strip=True))
+                sectors = classify(brief)
+                location = re.search(r"^popupCenter\('(/resources/common/ViewNotice\.jsp\?id=\d+&h=)'", link["onclick"])
+                if not sectors or INDIVIDUAL.search(brief) or not location:
+                    continue
+                target = urljoin(listing_url, location[1] + "t")
+                if target in visited:
+                    continue
+                visited.add(target)
+                try:
+                    detail, _ = get(target, session=session)
+                except (requests.RequestException, ValueError):
+                    missing += 1
+                    continue
+                fields = bhutan_fields(BeautifulSoup(detail, "html.parser"))
+                if not fields.get("procurement category"):
+                    missing += 1
+                    continue
+                firm = any("selection of" in name and value.casefold() == "consulting firm" for name, value in fields.items())
+                if not firm:
+                    continue
+                closing = next((bhutan_date(value) for name, value in fields.items() if "closing date and time" in name), None)
+                if not closing or closing.date() < today:
+                    continue
+                foreign = fields.get("association with foreign firm", "").casefold()
+                procurement_type = fields.get("procurement type", "")
+                if foreign == "no" and procurement_type.casefold() == "ncb":
+                    restricted += 1
+                    continue
+                title = fields.get("package no. and description", brief)
+                reference = next((value for key, value in fields.items() if key in {"rfp no.", "reoi no."}), "")
+                notices.append(lead(
+                    source, source["market"], title[:350], target, sectors,
+                    reference=reference, stage="Bhutan e-GP firm notice",
+                    reportedDeadline=closing.date().isoformat(),
+                    localDeadline=f"{closing:%d %b %Y, %H:%M} as published by Bhutan e-GP",
+                    scope=fields.get("brief description of the assignment", brief)[:500],
+                    eligibilityEvidence=fields.get("eligibility of consultant", "")[:500],
+                    manual="Open the e-GP notice and check its Documents and Amendment / Corrigendum Detail before relying on the deadline or eligibility.",
+                    evidenceDigest=fingerprint(json.dumps(fields, sort_keys=True, ensure_ascii=False)),
+                ))
+            if page >= int(page_count["value"]):
+                break
+    note = f"{inspected} live service rows across {pages} pages, {restricted} nationally restricted firm notices excluded, {missing} detail checks failed. Five-page cap."
+    return "checked", notices, note
+
+
 def read_feed(payload, source):
     root = ElementTree.fromstring(payload)
     if root.tag not in {"rss", "{http://www.w3.org/2005/Atom}feed"}:
@@ -612,6 +709,8 @@ def check(task, countries, now):
             status, matches, note = epads_listing(source, now.date())
         elif source["method"] == "ppra_epms":
             status, matches, note = ppra_listing(source, now.date())
+        elif source["method"] == "bhutan_egp":
+            status, matches, note = bhutan_listing(source, now.date())
         else:
             payload, final_url = get(source["url"])
             row["resolvedUrl"] = final_url
@@ -713,6 +812,7 @@ def describe(source):
         "kenya_housing": "Public department tender cards and document links",
         "epads": "Federal open procurement table filtered to consultancy",
         "ppra_epms": "Federal PPRA tender table filtered to consultancy",
+        "bhutan_egp": "Public live service search and original e-GP notices",
         "portal": "Portal access probe", "agency": "Agency access probe",
         "discovery": "Discovery only", "feed": "Public RSS or Atom",
     }[source["method"]]
@@ -720,7 +820,8 @@ def describe(source):
                             "feed": "Current feed payload", "listing": "First page only",
                             "kenya_housing": "Tender cards in the current public listing",
                             "epads": "Up to five federal consultancy listing pages",
-                            "ppra_epms": "Up to five PPRA consultancy listing pages"}.get(source["method"], "Manual or unconfirmed")
+                            "ppra_epms": "Up to five PPRA consultancy listing pages",
+                            "bhutan_egp": "Up to five pages of public live service results"}.get(source["method"], "Manual or unconfirmed")
     source["attachments"] = "Verify documents in exact notice or procurement portal."
     source["amendments"] = "Look up package reference on the buyer's listing and designated donor portal."
     return source
