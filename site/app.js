@@ -146,6 +146,8 @@ function detail(record) {
     ["Firm eligibility", record.eligibility], ["Participation routes", record.routes?.join(", ")],
     ["Eligibility evidence", record.eligibilityEvidence], ["TOR access", record.torStatus],
     ["Official outcome published", record.officialOutcome?.publication],
+    ["Exact package index check", record.packageIndexResult],
+    ["Last successful package index check", record.packageIndexCheckedAt ? date(record.packageIndexCheckedAt) : null],
     ["Submission evidence from the notice", record.submissionEvidence],
     ["How to submit", record.submission], ["Priority", record.priority],
     ["Manual verification", record.manual], ["Search terms", record.searchTerms],
@@ -162,6 +164,7 @@ function detail(record) {
     link("Download TOR", record.tor, "button") + link("View parent project", record.projectUrl, "button") +
     link("Review TOR link from notice", record.torCandidate, "button") +
     link("Additional official evidence", record.additional, "button") +
+    link("Open exact-reference index", record.packageIndexUrl, "button") +
     link("Open award or cancellation notice", record.officialOutcome?.evidence, "button") +
     link("Review linked EOI", record.linkedNotice, "button") +
     (record.amendmentCandidates ?? []).map(([url, deadline]) => link("Review addendum · " + deadline, url, "button")).join("") +

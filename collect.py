@@ -231,6 +231,46 @@ def apply_outcome(record, previous, current):
     return record
 
 
+def watch_worldbank(record, url, country_name, today):
+    """Check a known package even after the country feed's lookback expires."""
+    if ("World Bank" not in record.get("funding", "") or not re.fullmatch(r"P\d+", record.get("projectId", ""))
+            or not record.get("reference")):
+        return None
+    try:
+        payload, resolved = get(url, {"format": "json", "rows": 50, "bid_reference_no": record["reference"]})
+        data = json.loads(payload)
+        rows = data.get("procnotices", [])
+        total = int(data["total"])
+        if not isinstance(rows, list) or (total and not rows):
+            raise ValueError("Invalid procurement package response.")
+    except (requests.RequestException, ValueError, KeyError, TypeError):
+        return {"error": "The exact-reference World Bank check failed."}
+    matches, notices, events = 0, [], []
+    expected_country = normalized(ZONE_NAMES.get(record["market"], country_name))
+    for row in rows:
+        project = clean(row.get("project_id"))
+        reference = clean(row.get("bid_reference_no"))
+        if (project != record["projectId"] or normalized(reference) != normalized(record["reference"])
+                or normalized(row.get("project_ctry_name") or "") != expected_country):
+            continue
+        matches += 1
+        record_id = clean(row.get("id"))
+        published = clean(row.get("submission_date"))[:10]
+        kind = clean(row.get("notice_type"))
+        if not re.fullmatch(r"OP\d+", record_id) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", published) or published > today:
+            continue
+        event = worldbank_outcome(row, record["market"], kind, record_id, project, reference, published)
+        if event:
+            events.append(event)
+        elif (kind.casefold() == "request for expression of interest" and row.get("notice_status") == "Published"
+              and row.get("procurement_group") == "CS" and row.get("procurement_method_code") not in {"IC", "INDV"}):
+            notices.append((published, f"https://projects.worldbank.org/en/projects-operations/procurement-detail/{record_id}"))
+    note = f"{matches} official notices match this country, project and reference."
+    if total > len(rows):
+        note += f" Checked {len(rows)} of {total} returned rows."
+    return {"url": resolved, "note": note, "notice": max(notices, default=None), "outcomes": events}
+
+
 def html_listing(payload, url, source):
     soup = BeautifulSoup(payload, "html.parser")
     if soup.title and re.search(r"just a moment|access denied|verify you are human|page not found|attention required|forbidden", soup.title.get_text(" ", strip=True), re.I):
@@ -603,11 +643,30 @@ def main():
     candidate_urls = {slug_url(url) for item in suppress
                       for url in (item.get("notice") or item.get("url"), item.get("additional")) if url}
     old_records = {record["id"]: record for record in previous.get("records", [])}
+    worldbank_url = next((source["url"] for source in sources if source["method"] == "worldbank"), "")
+    today = (started + timedelta(hours=5, minutes=45)).date().isoformat()
     with ThreadPoolExecutor(max_workers=6) as executor:
         checks = executor.map(lambda record: (check_notice(record, candidates.values()),
-                                             check_document(record["tor"]) if record.get("tor") else None), curated)
-        for item, ((notice_digest, alert), digest) in zip(curated, checks, strict=True):
+                                             check_document(record["tor"]) if record.get("tor") else None,
+                                             watch_worldbank(record, worldbank_url, countries.get(record["market"], ""), today)
+                                             if worldbank_url else None), curated)
+        for item, ((notice_digest, alert), digest, index) in zip(curated, checks, strict=True):
             old = old_records.get(item["id"], {})
+            if index:
+                item["packageIndexAttemptedAt"] = started.isoformat(timespec="seconds")
+                if index.get("error"):
+                    item["packageIndexCheckedAt"] = old.get("packageIndexCheckedAt")
+                    item["packageIndexUrl"] = old.get("packageIndexUrl")
+                    item["packageIndexResult"] = index["error"]
+                else:
+                    item["packageIndexCheckedAt"] = started.isoformat(timespec="seconds")
+                    item["packageIndexUrl"] = index["url"]
+                    item["packageIndexResult"] = index["note"]
+                    for event in index["outcomes"]:
+                        key = package_key(event)
+                        prior = outcomes.get(key)
+                        if not prior or (event["publication"], event["notice"]) > (prior["publication"], prior["notice"]):
+                            outcomes[key] = event
             if notice_digest:
                 previous_digest = old.get("noticeDigest")
                 if previous_digest and notice_digest != previous_digest and not alert:
@@ -655,11 +714,20 @@ def main():
                 if related:
                     item["linkedNotice"] = related["notice"]
                     alert = "The official index found an EOI with this reference. Check it before changing the package status."
+                elif index and index.get("notice") and index["notice"][0] > (item.get("publication") or ""):
+                    item["linkedNotice"] = index["notice"][1]
+                    alert = "The official index found an EOI for this package. Check it before changing the package status."
+                elif old.get("linkedNotice"):
+                    item["linkedNotice"] = old["linkedNotice"]
+                    alert = alert or "An EOI was previously found for this package. Check its current status."
+            elif item["status"] == "OPEN" and index and index.get("notice") and index["notice"][0] > (item.get("publication") or ""):
+                item["linkedNotice"] = index["notice"][1]
+                alert = "A newer official EOI was indexed for this package. Recheck the current deadline."
+                item["status"] = "UNVERIFIED LEAD"
             if alert:
                 item["sourceAlert"] = alert
                 if item["status"] == "OPEN" and ("differs" in alert or "missing" in alert):
                     item["status"] = "UNVERIFIED LEAD"
-    today = (started + timedelta(hours=5, minutes=45)).date().isoformat()
     records = curated + [item for item in candidates.values()
                          if (item["market"], normalized(item.get("reference", ""))) not in candidate_matches
                          and slug_url(item["notice"]) not in candidate_urls

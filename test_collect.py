@@ -8,6 +8,23 @@ import collect
 
 
 class MonitoringRegressionTests(unittest.TestCase):
+    def test_exact_reference_check_finds_older_records_and_ignores_other_projects(self):
+        import json
+
+        package = {"market": "BTN", "projectId": "P181278", "reference": "ACCESS/DOST/CS-2", "funding": "World Bank"}
+        url = "https://example.test/notices"
+        official = {"id": "OP00001000", "project_id": "P181278", "project_ctry_name": "Bhutan",
+                    "bid_reference_no": "ACCESS/DOST/CS-2", "notice_type": "Request for Expression of Interest",
+                    "notice_status": "Published", "procurement_group": "CS", "submission_date": "2026-05-20T00:00:00Z"}
+        unrelated = {**official, "id": "OP00002000", "project_id": "P181279", "notice_type": "Contract Award"}
+        payload = json.dumps({"total": "2", "procnotices": [official, unrelated]}).encode()
+        with patch("collect.get", return_value=(payload, url)) as fetch:
+            result = collect.watch_worldbank(package, url, "Bhutan", "2026-11-29")
+        self.assertEqual(fetch.call_args.args[1]["bid_reference_no"], package["reference"])
+        self.assertEqual(result["notice"], ("2026-05-20", "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00001000"))
+        self.assertEqual(result["outcomes"], [])
+        self.assertTrue(result["note"].startswith("1 official notices"))
+
     def test_worldbank_outcome_requires_matching_country_project_reference_and_date(self):
         event = collect.worldbank_outcome({"procurement_group": "CS", "notice_status": "Published"},
                                           "KEN", "Contract Award", "OP00483932", "P180935",
