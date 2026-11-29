@@ -428,6 +428,156 @@ def kenya_housing_listing(payload, url, source, today):
     return "checked", candidates, f"{len(cards)} tender cards screened for active firm packages and amendments."
 
 
+def epads_date(value):
+    value = re.sub(r"^(Published|Closing) On:\s*", "", value, flags=re.I)
+    try:
+        return datetime.strptime(value, "%A, %B %d, %Y %I:%M %p")
+    except ValueError:
+        return None
+
+
+def pakistan_sectors(title):
+    if INDIVIDUAL.search(title) or re.search(r"\b(?:school|museum|state life plot|under[ -]bridge vehicle)\b", title, re.I):
+        return []
+    return classify(title)
+
+
+def pakistan_lead(source, title, url, sectors, reference, **fields):
+    candidate = lead(source, source["market"], title, url, sectors, reference=reference, **fields)
+    if re.fullmatch(r"P\d+", reference):
+        candidate["id"] = "lead-" + fingerprint(f"pakistan-federal|{reference}")[:16]
+    return candidate
+
+
+def epads_listing(source, today):
+    url = source["url"]
+    base = urlsplit(url)
+    candidates, visited = [], set()
+    inspected, consulted, excluded, pages = 0, 0, 0, 0
+    while url and pages < 5:
+        payload, current = get(url)
+        soup = BeautifulSoup(payload, "html.parser")
+        table = next((table for table in soup.find_all("table")
+                      if {"Procurement Title", "Procurement Status", "Type/Procedure"}.issubset(
+                          {clean(heading.get_text(" ", strip=True)) for heading in table.find_all("th")})), None)
+        if not table:
+            raise ValueError("Federal EPADS procurement table is unavailable.")
+        pages += 1
+        for row in table.select("tbody tr"):
+            cells = row.find_all("td", recursive=False)
+            if len(cells) != 5:
+                continue
+            inspected += 1
+            procurement_type = cells[3].find("span", class_="badge")
+            anchor = cells[1].find("a", href=re.compile(r"^/opportunities/federal/procurements/\d+$"))
+            if not anchor or not procurement_type or clean(procurement_type.get_text()) != "Consultancy Services":
+                continue
+            target = urljoin(current, anchor["href"])
+            if target in visited:
+                continue
+            visited.add(target)
+            consulted += 1
+            tooltip = anchor.find("span", title=True)
+            title = clean(tooltip["title"] if tooltip else anchor.get_text(" ", strip=True))
+            sectors = pakistan_sectors(title)
+            if not sectors:
+                excluded += 1
+                continue
+            fields = [clean(div.get_text(" ", strip=True)) for div in cells[2].select(".mb-1, .mb-0")]
+            published = next((epads_date(field) for field in fields if field.startswith("Published On:")), None)
+            deadline = next((epads_date(field) for field in fields if field.startswith("Closing On:")), None)
+            if (deadline and deadline.date() < today) or (published and published.date() > today):
+                excluded += 1
+                continue
+            buyer = cells[1].find("span", title=True, recursive=False)
+            reference = cells[1].find("span", class_="badge")
+            candidate = pakistan_lead(
+                source, title, target, sectors,
+                reference=clean(reference.get_text()) if reference else target.rsplit("/", 1)[-1],
+                buyer=clean(buyer["title"]) if buyer else source["agency"],
+                stage="Federal consultancy notice",
+                publication=published.date().isoformat() if published else "",
+                reportedDeadline=deadline.date().isoformat() if deadline else "",
+                localDeadline=f"{deadline:%d %b %Y, %H:%M} as published by EPADS" if deadline else "",
+                scope="The federal portal classifies this as consultancy services. Confirm scope and firm eligibility in the bidding document.",
+                manual="Open the exact EPADS notice, then check Bidding Document, the closing time and any corrigendum. Verify whether registration is required.",
+                evidenceDigest=fingerprint(clean(row.get_text(" ", strip=True)) if deadline else title),
+            )
+            candidates.append(candidate)
+        next_page = next((link for link in soup.select("a[href]") if clean(link.get_text()) == "»"), None)
+        url = urljoin(current, next_page["href"]) if next_page else ""
+        if url and (urlsplit(url).netloc != base.netloc or urlsplit(url).scheme != base.scheme or url == current):
+            break
+    return "checked", candidates, (f"{inspected} procurement rows across {pages} pages. "
+                                   f"{consulted} consultancy notices screened, with {excluded} exclusions.")
+
+
+def ppra_listing(source, today):
+    url = source["url"]
+    base = urlsplit(url)
+    results, visited = {}, set()
+    inspected, pages = 0, 0
+    while url and url not in visited and pages < 5:
+        visited.add(url)
+        payload, current = get(url)
+        soup = BeautifulSoup(payload, "html.parser")
+        entries = soup.select("table tbody tr.cb-rt-main")
+        if not entries:
+            raise ValueError("PPRA consultancy rows are unavailable.")
+        pages += 1
+        inspected += len(entries)
+        for entry in entries:
+            title_node = entry.select_one('td[data-label="Tender Details"] strong')
+            close_node = entry.select_one('td[data-label="Closing"] strong')
+            action = entry.find("a", href=re.compile(r"^/public/tenders/tender-details/TS[A-Z0-9]+$"))
+            status = entry.select_one('td[data-label="Status"]')
+            if not (title_node and close_node and action and status) or clean(status.get_text()) not in {"Published", "Corrigendum Issued"}:
+                continue
+            title = clean(title_node.get_text(" ", strip=True))
+            sectors = pakistan_sectors(title)
+            if not sectors:
+                continue
+            try:
+                closing = datetime.strptime(clean(close_node.get_text()), "%b %d, %Y").date()
+            except ValueError:
+                continue
+            if closing < today:
+                continue
+            target = urljoin(current, action["href"])
+            federal_reference = next((clean(node.get_text()) for node in entry.select('td[data-label="Tender Details"] small.badge')
+                                      if re.fullmatch(r"P\d+", clean(node.get_text()))), "")
+            reference = federal_reference or target.rsplit("/", 1)[-1]
+            advertised = entry.select_one('td[data-label="Advertised"]')
+            try:
+                published = datetime.strptime(clean(advertised.get_text()), "%b %d, %Y").date() if advertised else None
+            except ValueError:
+                published = None
+            if published and published > today:
+                continue
+            time_node = entry.select_one('td[data-label="Closing"] small')
+            time_label = clean(time_node.get_text()) if time_node else ""
+            extra = entry.find_next_sibling("tr", class_="cb-rt-detail")
+            facts = clean(extra.get_text(" ", strip=True)) if extra else ""
+            scope = "Federal PPRA consultancy notice. Review the exact scope and participation terms in the bidding document."
+            if re.search(r"Tender Nature Local\b", facts, re.I):
+                scope += " PPRA labels the procurement Local."
+            if "post pq tender" in entry.get_text(" ", strip=True).casefold():
+                scope += " Listed as post-prequalification. Confirm the shortlist and participation rules."
+            results[reference] = pakistan_lead(
+                source, title, target, sectors, reference=reference,
+                stage="Federal PPRA consultancy notice", reportedDeadline=closing.isoformat(),
+                publication=published.isoformat() if published else "",
+                localDeadline=f"{closing:%d %b %Y} {time_label}".strip() + " as published by PPRA",
+                scope=scope, manual="Open the PPRA notice and compare its dated amendments and bidding document with the buyer’s entry.",
+                evidenceDigest=fingerprint(clean(entry.get_text(" ", strip=True)) + facts),
+            )
+        next_page = soup.find("a", string=re.compile(r"^\s*Next\s*$"), href=True)
+        url = urljoin(current, next_page["href"]) if next_page else ""
+        if url and (urlsplit(url).netloc != base.netloc or urlsplit(url).scheme != base.scheme):
+            break
+    return "checked", list(results.values()), f"{inspected} consultancy notices screened across {pages} pages, including listings marked as corrigenda."
+
+
 def read_feed(payload, source):
     root = ElementTree.fromstring(payload)
     if root.tag not in {"rss", "{http://www.w3.org/2005/Atom}feed"}:
@@ -458,6 +608,10 @@ def check(task, countries, now):
             status = "checked"
         elif source["method"] == "bppa":
             status, matches, note = bppa_listing(source, now.date())
+        elif source["method"] == "epads":
+            status, matches, note = epads_listing(source, now.date())
+        elif source["method"] == "ppra_epms":
+            status, matches, note = ppra_listing(source, now.date())
         else:
             payload, final_url = get(source["url"])
             row["resolvedUrl"] = final_url
@@ -557,12 +711,16 @@ def describe(source):
         "worldbank": "Public JSON API", "listing": "Public listing HTTP request",
         "bppa": "Public BPPA listing and notice details",
         "kenya_housing": "Public department tender cards and document links",
+        "epads": "Federal open procurement table filtered to consultancy",
+        "ppra_epms": "Federal PPRA tender table filtered to consultancy",
         "portal": "Portal access probe", "agency": "Agency access probe",
         "discovery": "Discovery only", "feed": "Public RSS or Atom",
     }[source["method"]]
     source["pagination"] = {"worldbank": "50 per page by country; up to six pages", "bppa": "Up to four pages",
                             "feed": "Current feed payload", "listing": "First page only",
-                            "kenya_housing": "Tender cards in the current public listing"}.get(source["method"], "Manual or unconfirmed")
+                            "kenya_housing": "Tender cards in the current public listing",
+                            "epads": "Up to five federal consultancy listing pages",
+                            "ppra_epms": "Up to five PPRA consultancy listing pages"}.get(source["method"], "Manual or unconfirmed")
     source["attachments"] = "Verify documents in exact notice or procurement portal."
     source["amendments"] = "Look up package reference on the buyer's listing and designated donor portal."
     return source
@@ -701,7 +859,8 @@ def main():
                     continue
                 record["lastSeen"] = row["lastAttempted"]
                 old_candidate = candidates.get(record["id"], {})
-                if record.get("publication", "") >= old_candidate.get("publication", ""):
+                if (not old_candidate or record.get("publication", "") > old_candidate.get("publication", "")
+                        or (record.get("publication", "") == old_candidate.get("publication", "") and row["method"] != "epads")):
                     candidates[record["id"]] = record
             print(f"{row['market']:3} {row['result']:9} {row['agency']} ({row['matched']})", flush=True)
     for record in previous.get("records", []):

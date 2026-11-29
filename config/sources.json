@@ -15,6 +15,14 @@
   },
   "sources": [
     {
+      "id": "s84",
+      "market": "PAK",
+      "agency": "Federal PPRA EPMS consultancy notices",
+      "url": "https://epms.ppra.gov.pk/public/tenders/active-tenders?procurement_category=3",
+      "method": "ppra_epms",
+      "language": "en"
+    },
+    {
       "id": "s83",
       "market": "LKA",
       "agency": "Ministry of Transport, Highways and Urban Development procurement",
@@ -210,8 +218,8 @@
       "id": "s23",
       "market": "PAK",
       "agency": "Federal EPADS open opportunities",
-      "url": "https://www.epads.gov.pk/",
-      "method": "listing",
+      "url": "https://www.epads.gov.pk/?type=3",
+      "method": "epads",
       "language": "en"
     },
     {

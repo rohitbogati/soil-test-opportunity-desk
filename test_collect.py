@@ -8,6 +8,47 @@ import collect
 
 
 class MonitoringRegressionTests(unittest.TestCase):
+    def test_ppra_restricted_notice_and_epads_share_federal_reference(self):
+        source = {"id": "ppra", "market": "PAK", "agency": "PPRA", "url": "https://epms.ppra.gov.pk/"}
+        page = b"""<table><tbody><tr class="cb-rt-main">
+        <td data-label="Tender No">Post PQ Tender</td>
+        <td data-label="Tender Details"><strong>Road design consultancy</strong><small class="badge">P123</small></td>
+        <td data-label="Status">Published</td><td data-label="Advertised">Nov 27, 2026</td>
+        <td data-label="Closing"><strong>Dec 09, 2026</strong><small>11:00 AM</small></td>
+        <td data-label="Actions"><a href="/public/tenders/tender-details/TS000123E">Open</a></td></tr>
+        <tr class="cb-rt-detail"><td>Tender Nature Local</td></tr></tbody></table>"""
+        with patch("collect.get", return_value=(page, source["url"])):
+            _, (record,), _ = collect.ppra_listing(source, datetime(2026, 11, 29).date())
+        mirror = collect.pakistan_lead({**source, "id": "epads"}, record["title"], "https://example.test/P123",
+                                      ["Roads"], "P123")
+        self.assertEqual(record["id"], mirror["id"])
+        self.assertIn("Local", record["scope"])
+        self.assertIn("post-prequalification", record["scope"])
+        self.assertEqual(record["status"], "UNVERIFIED LEAD")
+
+    def test_epads_uses_full_titles_and_skips_expired_or_out_of_scope_rows(self):
+        source = {"id": "sample", "market": "PAK", "agency": "EPADS",
+                  "url": "https://www.epads.gov.pk/?type=3"}
+        rows = [
+            ("1", "Feasibility and Design of Drinking Water Supply", "Wednesday, December 9, 2026 11:00 AM"),
+            ("2", "Consultancy for construction on State Life Plot, Lackie Road", "Wednesday, December 9, 2026 11:00 AM"),
+            ("3", "Geotechnical investigations for a bridge", "Wednesday, November 18, 2026 11:00 AM"),
+        ]
+        table = "<table><thead><tr><th>Procurement Title</th><th>Procurement Status</th><th>Type/Procedure</th></tr></thead><tbody>"
+        for reference, title, closing in rows:
+            table += f"""<tr><td>{reference}</td><td><a href="/opportunities/federal/procurements/{reference}">
+            <span title="{title}">Truncated title</span></a><span title="Buyer"></span>
+            <span class="badge">P{reference}</span></td><td><div class="mb-0">Closing On: {closing}</div></td>
+            <td><span class="badge">Consultancy Services</span></td><td>Detail</td></tr>"""
+        with patch("collect.get", return_value=((table + "</tbody></table>").encode(), source["url"])):
+            status, records, note = collect.epads_listing(source, datetime(2026, 11, 29).date())
+        self.assertEqual(status, "checked")
+        [record] = records
+        self.assertEqual(record["title"], rows[0][1])
+        self.assertEqual(record["reportedDeadline"], "2026-12-09")
+        self.assertEqual(record["status"], "UNVERIFIED LEAD")
+        self.assertIn("2 exclusions", note)
+
     def test_morning_brief_keeps_links_and_statuses_distinct(self):
         counts = {"attempted": 2, "registered": 2, "checked": 1, "failures": 1}
         sample = {"run": {"counts": counts, "finished": "2026-11-29T01:00:00+00:00"},
