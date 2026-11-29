@@ -1,0 +1,439 @@
+"""Check public sources and preserve the distinction between leads and reviewed notices."""
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import re
+import time
+import unicodedata
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
+
+import requests
+from bs4 import BeautifulSoup
+
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "site" / "data"
+ZONE_NAMES = {"LAO": "Lao People's Democratic Republic", "VNM": "Viet Nam"}
+MAX_BYTES = 8 * 1024 * 1024
+SECTORS = {
+    "Roads": r"\b(roads?|highways?|pavements?|motorways?|transport corridors?)\b|jalan|đường bộ|дорожн|автодорог|сড়ক|도로",
+    "Bridges": r"\bbridges?\b|jembatan|cầu đường|мост|сেতু",
+    "Drinking water": r"water supply|drinking water|potable water|water treatment|groundwater|\bwash\b|air minum|cấp nước|водоснабж|পানি সরবরাহ",
+    "Geotechnical": r"geotech|boreholes?|geophys|slope stabil|soil investigation|investigasi tanah|địa kỹ thuật|геотех",
+    "Irrigation": r"irrigation|irigasi|tưới tiêu|орошен",
+    "Water resources": r"water resources|water resource|hydrolog|sumber daya air|водн\w+ ресурс",
+    "Sanitation": r"sanitation|sanitasi|vệ sinh",
+    "Wastewater": r"wastewater|sewerage|sewage|air limbah|nước thải|канализац",
+    "Drainage": r"drainage|stormwater|storm water|drainase|thoát nước|дренаж",
+}
+CONSULT = re.compile(
+    r"consult|expression of interest|\beoi\b|qcbs|design review|construction supervision|feasibility|"
+    r"jasa konsultansi|tư vấn|консульт|технадзор|পরামর্শ|ທີ່ປຶກສາ|ប្រឹក្សា", re.I
+)
+INDIVIDUAL = re.compile(r"individual consultant|individual expert|sélection de consultant individuel|"
+                        r"konsultan individu|tư vấn cá nhân", re.I)
+PIPE = re.compile(r"procurement plan|general procurement notice|rencana umum pengadaan|план закупок", re.I)
+PAGE_SIGNALS = re.compile(r"tender|procurement|consult|tawaran|pengadaan|đấu thầu|закуп|tendering|দরপত্র", re.I)
+
+
+def fingerprint(value):
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+def display_text(html):
+    return BeautifulSoup(html or "", "html.parser").get_text(" ", strip=True)
+
+
+def normalized(value):
+    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKC", value).lower())
+
+
+def clean(value):
+    return " ".join(str(value or "").split())
+
+
+def slug_url(url):
+    parsed = urlsplit(url)
+    return parsed.geturl().split("#")[0]
+
+
+def classify(text):
+    return [label for label, pattern in SECTORS.items() if re.search(pattern, text, re.I)]
+
+
+def get(url, params=None):
+    for attempt in range(2):
+        try:
+            with requests.get(url, params=params, timeout=(8, 15), stream=True,
+                              headers={"User-Agent": "SoilTestOpportunityDesk/1.0 public procurement monitor"}) as response:
+                if attempt == 0 and response.status_code in {502, 503, 504}:
+                    time.sleep(1)
+                    continue
+                response.raise_for_status()
+                payload = bytearray()
+                for chunk in response.iter_content(65536):
+                    payload.extend(chunk)
+                    if len(payload) > MAX_BYTES:
+                        raise ValueError("Response exceeds 8 MiB")
+                return bytes(payload), response.url
+        except (requests.Timeout, requests.ConnectionError):
+            if attempt:
+                raise
+            time.sleep(1)
+
+
+def lead(source, market, title, url, sectors, **fields):
+    identity = fields.pop("identity", url)
+    return {"id": "lead-" + fingerprint(f"{source['id']}|{market}|{identity}")[:16],
+            "market": market, "title": title, "notice": url, "sectors": sectors,
+            "status": "UNVERIFIED LEAD", "sourceId": source["id"], "buyer": source["agency"],
+            "eligibility": "Unclear", "torStatus": "Not verified", **fields}
+
+
+def worldbank(source, market, market_name, today):
+    matches, excluded, seen = [], 0, 0
+    cutoff = today - timedelta(days=58)
+    limit = 50
+    for offset in range(0, 300, limit):
+        payload, _ = get(source["url"], {"format": "json", "rows": limit, "os": offset,
+                                        "project_ctry_name": ZONE_NAMES.get(market, market_name)})
+        parsed = json.loads(payload)
+        rows = parsed.get("procnotices")
+        if rows is None:
+            if str(parsed.get("total")) == "0":
+                raise ValueError("Country filter returned zero rows; confirm the API country label")
+            raise ValueError("API response is missing procurement rows")
+        if not isinstance(rows, list):
+            raise ValueError("API returned an unexpected row type")
+        if str(parsed.get("os")) != str(offset):
+            raise ValueError("API offset could not be verified")
+        old = False
+        for row in rows:
+            name = clean(row.get("project_ctry_name"))
+            if normalized(name) not in {normalized(market_name), normalized(ZONE_NAMES.get(market, market_name))}:
+                raise ValueError(f"API country filter returned {name[:60]}")
+            seen += 1
+            published = clean(row.get("submission_date"))[:10]
+            deadline = clean(row.get("submission_deadline_date"))[:10]
+            if published and published < cutoff.isoformat():
+                old = True
+            if published > today.isoformat():
+                continue
+            if deadline and deadline < today.isoformat():
+                continue
+            if not deadline and published < cutoff.isoformat():
+                continue
+            title = clean(row.get("bid_description"))
+            kind = clean(row.get("notice_type"))
+            if row.get("procurement_group") != "CS" and not PIPE.search(kind):
+                continue
+            description = display_text(row.get("notice_text"))
+            sectors = classify(f"{title} {description}")
+            if not sectors or not title or INDIVIDUAL.search(title) or row.get("procurement_method_code") in {"INDV", "IC"}:
+                excluded += 1
+                continue
+            if re.search(r"award|cancellation|shortlist", kind, re.I):
+                excluded += 1
+                continue
+            record_id = row.get("id", "")
+            if not re.fullmatch(r"OP\d+", record_id):
+                continue
+            project = clean(row.get("project_id"))
+            reference = clean(row.get("bid_reference_no"))
+            project_link = f"https://projects.worldbank.org/en/projects-operations/project-detail/{project}" if re.fullmatch(r"P\d+", project) else ""
+            matches.append(lead(source, market, title, f"https://projects.worldbank.org/en/projects-operations/procurement-detail/{record_id}",
+                                sectors, identity=normalized(project + ":" + reference) if project and reference else record_id,
+                                project=clean(row.get("project_name")), projectId=project, projectUrl=project_link,
+                                reference=reference, funding="World Bank", publication=published,
+                                stage=kind, reportedDeadline=deadline, buyer=clean(row.get("contact_organization")) or "See official notice",
+                                scope="Candidate from the official World Bank index. Procurement scope, applicable amendments, local closing time and participation requirements require notice review.",
+                                manual=f"Open the notice and search for {reference or record_id}. Check the implementing agency's listing for amendments and TOR.",
+                                evidenceDigest=fingerprint(description)))
+        if len(rows) < limit or old:
+            return matches, f"{seen} API notices examined; {excluded} screening exclusions. Latest pages, stopping at the 58-day lookback boundary."
+    return matches, f"{seen} API notices examined; {excluded} exclusions. Six-page limit reached; older rows not examined."
+
+
+def html_listing(payload, url, source):
+    soup = BeautifulSoup(payload, "html.parser")
+    if soup.title and re.search(r"just a moment|access denied|verify you are human|page not found|attention required|forbidden", soup.title.get_text(" ", strip=True), re.I):
+        raise ValueError("Access challenge or unavailable page")
+    main = soup.find("main") or soup.find(id="content") or soup.body
+    if not main:
+        raise ValueError("No readable page content")
+    page_text = main.get_text(" ", strip=True)
+    if len(page_text) < 100:
+        return "manual", [], "Page shell returned; procurement rows need browser access."
+    if source["method"] == "discovery":
+        return "discovery", [], "Discovery entry point reached; leads require confirmation with the buyer or donor."
+    if source["method"] != "listing":
+        return "manual", [], "Portal reached. Search forms, pagination, or agency navigation need a source-specific check."
+    links = main.find_all("a", href=True)
+    if not PAGE_SIGNALS.search(page_text) or not links:
+        return "manual", [], "No recognizable procurement listing; URL or navigation needs review."
+    matches = {}
+    for link in links:
+        title = clean(link.get_text(" ", strip=True))
+        target = slug_url(urljoin(url, link["href"]))
+        if len(title) < 24 or target == slug_url(url) or urlsplit(target).scheme != "https":
+            continue
+        sectors = classify(title)
+        if not sectors or not (CONSULT.search(title) or PIPE.search(title)) or INDIVIDUAL.search(title):
+            continue
+        matches[target] = lead(source, source["market"], title, target, sectors,
+                               scope="Matched text in an official listing. Review the notice, latest amendment and firm participation before relying on it.",
+                               manual="Open the exact link and check the buyer listing for a matching reference and subsequent amendments.")
+    return "checked", list(matches.values()), f"First listing page parsed, {len(links)} links examined. Pagination and generic attachment labels require manual review."
+
+
+def read_feed(payload, source):
+    root = ElementTree.fromstring(payload)
+    if root.tag not in {"rss", "{http://www.w3.org/2005/Atom}feed"}:
+        raise ValueError("Expected procurement RSS or Atom feed")
+    matches = []
+    items = root.findall("./channel/item") + root.findall("{http://www.w3.org/2005/Atom}entry")
+    for item in items:
+        title = clean(item.findtext("title") or item.findtext("{http://www.w3.org/2005/Atom}title"))
+        description = display_text(item.findtext("description") or item.findtext("{http://www.w3.org/2005/Atom}summary"))
+        url = item.findtext("link")
+        if not url:
+            atom_link = item.find("{http://www.w3.org/2005/Atom}link")
+            url = atom_link.get("href", "") if atom_link is not None else ""
+        sectors = classify(title + " " + description)
+        if title and urlsplit(url or "").scheme == "https" and sectors and CONSULT.search(title + " " + description) and not INDIVIDUAL.search(title):
+            matches.append(lead(source, source["market"], title, url, sectors,
+                                scope="Official feed discovery. Confirm country, deadline and amendments on the notice."))
+    return "checked", matches, f"{len(items)} feed items examined; feed retention limits coverage."
+
+
+def check(task, countries, now):
+    source, market = task
+    row = {**source, "key": source["id"] + ":" + market, "market": market,
+           "lastAttempted": datetime.now(UTC).isoformat(timespec="seconds")}
+    try:
+        if source["method"] == "worldbank":
+            matches, note = worldbank(source, market, countries[market], now.date())
+            status = "checked"
+        else:
+            payload, final_url = get(source["url"])
+            row["resolvedUrl"] = final_url
+            status, matches, note = (read_feed(payload, source) if source["method"] == "feed"
+                                      else html_listing(payload, final_url, source))
+    except requests.HTTPError as exc:
+        code = exc.response.status_code
+        status = "blocked" if code in {401, 403, 429} else "failed"
+        matches, note = [], f"HTTP {code}. Official indexed or manual review may be necessary."
+    except requests.exceptions.SSLError:
+        status, matches, note = "failed", [], "TLS certificate validation failed."
+    except (requests.Timeout, requests.ConnectionError):
+        status, matches, note = "failed", [], "Network connection failed or timed out."
+    except (requests.RequestException, ValueError, ElementTree.ParseError) as exc:
+        status, matches, note = "failed", [], clean(exc)[:220]
+    row.update(result=status, limitation=note, matched=len(matches))
+    return row, matches
+
+
+def active_status(record, now):
+    if record["status"] != "OPEN":
+        return record["status"]
+    deadline = datetime.fromisoformat(record["deadline"])
+    return "CLOSED" if deadline <= now else "OPEN"
+
+
+def compare(previous, records):
+    old = {record["id"]: record for record in previous}
+    changes = []
+    fields = ("status", "deadline", "reportedDeadline", "notice", "tor", "documentDigest",
+              "noticeDigest", "evidenceDigest", "sourceAlert", "linkedNotice")
+    for record in records:
+        before = old.get(record["id"])
+        if before is None:
+            changes.append({"id": record["id"], "title": record["title"], "kind": "Added", "fields": []})
+            continue
+        changed = [{"field": field, "before": before.get(field), "after": record.get(field)}
+                   for field in fields if before.get(field) != record.get(field)]
+        if changed:
+            changes.append({"id": record["id"], "title": record["title"], "kind": "Updated", "fields": changed})
+    return changes
+
+
+def check_document(url):
+    try:
+        payload, _ = get(url)
+        if payload.startswith(b"%PDF") or payload.startswith(b"PK\x03\x04"):
+            return hashlib.sha256(payload).hexdigest()
+    except (requests.RequestException, ValueError):
+        return None
+    return None
+
+
+def check_notice(record, current_candidates):
+    if record.get("apiNoticeId"):
+        candidate = next((item for item in current_candidates if item["notice"] == record["notice"]), None)
+        if not candidate:
+            return None, "Official API record did not appear in this run."
+        if candidate.get("reportedDeadline") != record.get("deadline", "")[:10]:
+            return candidate["evidenceDigest"], "The indexed closing date differs from the reviewed REOI. Check the current notice."
+        return candidate["evidenceDigest"], None
+    if not record.get("marker"):
+        return check_document(record["notice"]), None
+    try:
+        payload, _ = get(record["notice"])
+    except (requests.RequestException, ValueError):
+        return None, "The scheduled collector could not recheck the official notice."
+    soup = BeautifulSoup(payload, "html.parser")
+    main = soup.find("main") or soup.find("article") or soup.body
+    if not main:
+        return None, "The official notice returned no readable publication content."
+    notice_text = main.get_text(" ", strip=True)
+    digest = fingerprint(notice_text)
+    if record["marker"].casefold() not in notice_text.casefold():
+        return digest, "The reviewed closing text is missing from the current notice. Check for a revision."
+    return digest, None
+
+
+def describe(source):
+    source["access"] = {
+        "worldbank": "Public JSON API", "listing": "Public listing HTTP request",
+        "portal": "Portal access probe", "agency": "Agency access probe",
+        "discovery": "Discovery only", "feed": "Public RSS or Atom",
+    }[source["method"]]
+    source["pagination"] = {"worldbank": "50 per page by country; up to six pages",
+                            "feed": "Current feed payload", "listing": "First page only"}.get(source["method"], "Manual or unconfirmed")
+    source["attachments"] = "Verify documents in exact notice or procurement portal."
+    source["amendments"] = "Look up package reference on the buyer's listing and designated donor portal."
+    return source
+
+
+def write_json(path, data):
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp.replace(path)
+
+
+def export_csv(path, records, labels):
+    fields = ("id", "market", "title", "project", "reference", "scope", "buyer", "funding", "status",
+              "publication", "deadline", "localDeadline", "reportedDeadline", "eligibility", "priority",
+              "notice", "tor", "projectUrl", "searchTerms", "manual", "verifiedAt")
+    with path.open("w", newline="", encoding="utf-8-sig") as file:
+        writer = csv.writer(file)
+        writer.writerow(fields)
+        for record in records:
+            cells = [str(labels.get(record["market"], record["market"]) if key == "market"
+                         else record.get(key, "") or "") for key in fields]
+            writer.writerow(["'" + value if value.lstrip().startswith(("=", "+", "-", "@", "\t", "\r")) else value for value in cells])
+
+
+def summarize(coverage, sources):
+    return {"domains": len({urlsplit(source["url"]).hostname.lower().removeprefix("www.") for source in sources}),
+            "registered": len(sources), "attempted": len(coverage),
+            "checked": len({row["id"] for row in coverage if row["result"] == "checked"}),
+            "checkedRuns": sum(row["result"] == "checked" for row in coverage),
+            "failures": sum(row["result"] in {"blocked", "failed"} for row in coverage),
+            "manual": sum(row["result"] in {"manual", "discovery"} for row in coverage)}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=DATA)
+    args = parser.parse_args()
+    output = args.output
+    output.mkdir(parents=True, exist_ok=True)
+    previous_path = output / "dashboard.json"
+    previous = json.loads(previous_path.read_text(encoding="utf-8")) if previous_path.exists() else {}
+    config = json.loads((ROOT / "config/sources.json").read_text(encoding="utf-8"))
+    research_path = ROOT / "config/research.json"
+    research = json.loads(research_path.read_text(encoding="utf-8")) if research_path.exists() else {}
+    countries, sources = config["countries"], list(map(describe, config["sources"]))
+    started = datetime.now(UTC)
+    tasks = [(source, market) for source in sources for market in
+             (countries if source["method"] == "worldbank" else [source["market"]])]
+    old_coverage = {row["key"]: row for row in previous.get("coverage", [])}
+    coverage, candidates = [], {}
+    with ThreadPoolExecutor(max_workers=12) as executor:
+        jobs = executor.map(lambda task: check(task, countries, started + timedelta(hours=5, minutes=45)), tasks)
+        for row, matches in jobs:
+            prior = old_coverage.get(row["key"], {})
+            row["lastSuccessful"] = row["lastAttempted"] if row["result"] == "checked" else prior.get("lastSuccessful")
+            coverage.append(row)
+            for record in matches:
+                record["lastSeen"] = row["lastAttempted"]
+                old_candidate = candidates.get(record["id"], {})
+                if record.get("publication", "") >= old_candidate.get("publication", ""):
+                    candidates[record["id"]] = record
+            print(f"{row['market']:3} {row['result']:9} {row['agency']} ({len(matches)})", flush=True)
+    for record in previous.get("records", []):
+        if record["id"].startswith("lead-") and record["id"] not in candidates and record.get("lastSeen"):
+            age = started - datetime.fromisoformat(record["lastSeen"])
+            if age < timedelta(days=14) and record["sourceId"] in {source["id"] for source in sources}:
+                candidates[record["id"]] = {**record, "stale": True}
+    curated = research.get("records", [])
+    exclusions = research.get("exclusions", [])
+    suppress = curated + exclusions
+    candidate_matches = {(item["market"], normalized(item.get("reference", ""))) for item in suppress if item.get("reference")}
+    candidate_urls = {slug_url(url) for item in suppress
+                      for url in (item.get("notice") or item.get("url"), item.get("additional")) if url}
+    old_records = {record["id"]: record for record in previous.get("records", [])}
+    with ThreadPoolExecutor(max_workers=6) as executor:
+        checks = executor.map(lambda record: (check_notice(record, candidates.values()),
+                                             check_document(record["tor"]) if record.get("tor") else None), curated)
+        for item, ((notice_digest, alert), digest) in zip(curated, checks, strict=True):
+            old = old_records.get(item["id"], {})
+            if notice_digest:
+                previous_digest = old.get("noticeDigest")
+                if previous_digest and notice_digest != previous_digest and not alert:
+                    alert = "Official notice content changed. Recheck deadlines, eligibility and attachments."
+                item["noticeCheckedAt"] = started.isoformat(timespec="seconds")
+                item["noticeDigest"] = notice_digest
+            elif old.get("noticeDigest"):
+                item["noticeDigest"] = old["noticeDigest"]
+                item["noticeCheckedAt"] = old.get("noticeCheckedAt")
+            if not alert and old.get("sourceAlert") and old.get("verifiedAt") == item.get("verifiedAt"):
+                if old.get("sourceAlert") in {"Official notice content changed. Recheck deadlines, eligibility and attachments.",
+                                              "The linked TOR changed. Compare versions before use."}:
+                    alert = old["sourceAlert"]
+            if item.get("tor"):
+                if digest and old.get("documentDigest") and digest != old["documentDigest"]:
+                    alert = "The linked TOR changed. Compare versions before use."
+                item["documentDigest"] = digest or old.get("documentDigest")
+                item["torCheckedAt"] = started.isoformat(timespec="seconds") if digest else old.get("torCheckedAt")
+                item["torReachable"] = digest is not None
+            item["status"] = active_status(item, started)
+            if item["status"] in {"UPCOMING PACKAGE", "PROJECT PIPELINE"} and item.get("reference"):
+                related = next((record for record in candidates.values()
+                                if record["market"] == item["market"] and record.get("reference")
+                                and normalized(record["reference"]) == normalized(item["reference"])
+                                and "expression of interest" in record.get("stage", "").casefold()), None)
+                if related:
+                    item["linkedNotice"] = related["notice"]
+                    alert = "The official index found an EOI with this reference. Check it before changing the package status."
+            if alert:
+                item["sourceAlert"] = alert
+                if item["status"] == "OPEN" and ("differs" in alert or "missing" in alert):
+                    item["status"] = "UNVERIFIED LEAD"
+    records = curated + [item for item in candidates.values()
+                         if (item["market"], normalized(item.get("reference", ""))) not in candidate_matches
+                         and slug_url(item["notice"]) not in candidate_urls]
+    records.sort(key=lambda item: (item["status"], item.get("deadline") or "9999", item["title"].casefold()))
+    changes = compare(previous.get("records", []), records)
+    counts = summarize(coverage, sources)
+    finished = datetime.now(UTC).isoformat(timespec="seconds")
+    run = {"started": started.isoformat(timespec="seconds"), "finished": finished, "counts": counts,
+           "changes": len(changes), "records": len(records)}
+    report = {"run": run, "countries": countries, "coverage": coverage, "records": records, "changes": changes,
+              "exclusions": exclusions,
+              "history": [run, *previous.get("history", [])[:29]]}
+    write_json(previous_path, report)
+    export_csv(output / "opportunities.csv", records, countries)
+    print(counts, flush=True)
+
+
+if __name__ == "__main__":
+    main()

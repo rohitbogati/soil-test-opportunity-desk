@@ -1,7 +1,28 @@
 # Soil Test Opportunity Desk
 
-**[Open the live opportunity desk](https://rohitbogati.github.io/soil-test-opportunity-desk/)**
+A public register of international engineering consultancy opportunities for Soil Test. The collector queries procurement sources and updates a static, filterable dashboard. GitHub Actions runs independently at approximately 06:17 Nepal time each day after deployment.
 
-A public register of international engineering consultancy projects for Soil Test, Nepal. Browse project records, open official procurement documents, and check coverage across 12 target markets.
+## Run locally
 
-GitHub Pages publishes the repository root from the main branch. The initial edition contains one manually reviewed pipeline project. Private team access is provided through the separate team workspace linked in the website.
+```sh
+python -m pip install -r requirements.txt
+python -m unittest -v
+python collect.py
+python -m http.server 8080 --directory site
+```
+
+Open http://localhost:8080. The site displays a dated snapshot. The CSV contains the full public register and the JSON includes source coverage, changes and 30 run summaries.
+
+## Deploy to GitHub Pages
+
+Use a public repository in a GitHub organization with no organization-wide Pages custom domain. Set Pages' publishing source to GitHub Actions and allow Actions to write to the default branch. Push this branch's code to the new repository's default branch. Run **Check procurement sources** manually to confirm the initial deployment. The same workflow uploads the dashboard, archives the public data to the repository and publishes the Pages artifact on scheduled runs. The existing personal-domain organization is excluded from the deploy steps.
+
+## Operate the desk
+
+- Add an official listing or portal to `config/sources.json` with a stable source ID, market, languages, exact URL and access method. Add a country to the same file and check the official World Bank country label before relying on the API query.
+- Review automated candidates against the buyer or designated donor publication. Save a stable record ID, project ID, package reference, dated evidence, local deadline with its UTC offset, latest amendment check and any TOR and eligibility citations in `config/research.json`. Retain the record ID when a package progresses from plan to notice.
+- Successful checks mean a feed, API response or first page could be parsed. Interactive portals and discovery entry points have their own audit status. Read failed or blocked rows for the latest attempt and the last successful check.
+- Scheduled checks detect changes to accessible evidence, and elapsed deadlines automatically leave Open. Official notice review and promotion from the review queue require a reviewer. Basic multilingual screening has partial keyword coverage and does not translate documents or run OCR. The generic listing reader does not handle login, JavaScript filters, every pagination system or attachments labeled only as downloads.
+- Use the linked private GitHub issue tracker for watch items. Search the reference first. Assign a reviewer in GitHub and put the next review date and internal notes in the private issue. Parent-project links list all matching package IDs from subsequent runs.
+
+The data file includes public procurement facts and source links. Team notes and membership are managed in the private repository.

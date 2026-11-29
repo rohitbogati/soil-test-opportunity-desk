@@ -1,0 +1,666 @@
+{
+  "countries": {
+    "BGD": "Bangladesh",
+    "KEN": "Kenya",
+    "KHM": "Cambodia",
+    "UZB": "Uzbekistan",
+    "PAK": "Pakistan",
+    "BTN": "Bhutan",
+    "LAO": "Laos",
+    "KAZ": "Kazakhstan",
+    "LKA": "Sri Lanka",
+    "PHL": "Philippines",
+    "VNM": "Vietnam",
+    "IDN": "Indonesia"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "market": "BGD",
+      "agency": "BPPA consulting advertisements",
+      "url": "https://www.bppa.gov.bd/advertisement-notices/advertisement-services.html",
+      "method": "listing",
+      "language": "bn,en"
+    },
+    {
+      "id": "s2",
+      "market": "BGD",
+      "agency": "National e-GP",
+      "url": "https://www.eprocure.gov.bd/",
+      "method": "portal",
+      "language": "bn,en"
+    },
+    {
+      "id": "s3",
+      "market": "BGD",
+      "agency": "Roads and Highways Department",
+      "url": "https://rhd.portal.gov.bd/site/view/tenders",
+      "method": "listing",
+      "language": "bn,en"
+    },
+    {
+      "id": "s4",
+      "market": "BGD",
+      "agency": "Department of Public Health Engineering",
+      "url": "https://dphe.gov.bd/site/view/tenders",
+      "method": "listing",
+      "language": "bn,en"
+    },
+    {
+      "id": "s5",
+      "market": "BGD",
+      "agency": "Bangladesh Bridge Authority",
+      "url": "https://bba.gov.bd/site/view/tenders",
+      "method": "listing",
+      "language": "bn,en"
+    },
+    {
+      "id": "s6",
+      "market": "KEN",
+      "agency": "Public Procurement Information Portal",
+      "url": "https://tenders.go.ke/",
+      "method": "portal",
+      "language": "en,sw"
+    },
+    {
+      "id": "s7",
+      "market": "KEN",
+      "agency": "KeNHA consultancy tenders",
+      "url": "https://kenha.co.ke/tenders-consultancy-services/",
+      "method": "listing",
+      "language": "en"
+    },
+    {
+      "id": "s8",
+      "market": "KEN",
+      "agency": "KeNHA PPP tenders",
+      "url": "https://kenha.co.ke/tenders-ppp/",
+      "method": "listing",
+      "language": "en"
+    },
+    {
+      "id": "s9",
+      "market": "KEN",
+      "agency": "Kenya Rural Roads Authority tenders",
+      "url": "https://eprocurement.kerra.go.ke/",
+      "method": "portal",
+      "language": "en"
+    },
+    {
+      "id": "s10",
+      "market": "KEN",
+      "agency": "Kenya Urban Roads Authority tenders",
+      "url": "https://kura.go.ke/tenders/",
+      "method": "listing",
+      "language": "en"
+    },
+    {
+      "id": "s11",
+      "market": "KEN",
+      "agency": "State Department for Housing and Urban Development tenders",
+      "url": "https://housingandurban.go.ke/tenders",
+      "method": "listing",
+      "language": "en"
+    },
+    {
+      "id": "s12",
+      "market": "KEN",
+      "agency": "Second Kenya Urban Support Program procurement",
+      "url": "https://kusp.go.ke/tenders/",
+      "method": "listing",
+      "language": "en"
+    },
+    {
+      "id": "s13",
+      "market": "KEN",
+      "agency": "Athi Water Works Development Agency tenders",
+      "url": "https://www.awwda.go.ke/tenders/",
+      "method": "listing",
+      "language": "en"
+    },
+    {
+      "id": "s14",
+      "market": "KEN",
+      "agency": "Northern Water Works Development Agency tenders",
+      "url": "https://nwwda.go.ke/tenders/",
+      "method": "listing",
+      "language": "en"
+    },
+    {
+      "id": "s15",
+      "market": "KHM",
+      "agency": "General Department of Public Procurement",
+      "url": "https://gdpp.gov.kh/",
+      "method": "portal",
+      "language": "km"
+    },
+    {
+      "id": "s16",
+      "market": "KHM",
+      "agency": "Ministry of Public Works and Transport procurement",
+      "url": "https://www.mpwt.gov.kh/en/announcements/procurement",
+      "method": "listing",
+      "language": "km,en"
+    },
+    {
+      "id": "s17",
+      "market": "KHM",
+      "agency": "Phnom Penh Water Supply Authority",
+      "url": "https://www.ppwsa.com.kh/en/",
+      "method": "agency",
+      "language": "km,en"
+    },
+    {
+      "id": "s18",
+      "market": "UZB",
+      "agency": "Central procurement information portal",
+      "url": "https://xarid.icppa.uz/",
+      "method": "portal",
+      "language": "uz,ru"
+    },
+    {
+      "id": "s19",
+      "market": "UZB",
+      "agency": "Uzbek Commodity Exchange public procurement",
+      "url": "https://xarid.uzex.uz/",
+      "method": "portal",
+      "language": "uz,ru"
+    },
+    {
+      "id": "s20",
+      "market": "UZB",
+      "agency": "Ministry of Construction e-tender",
+      "url": "https://tender.mc.uz/",
+      "method": "portal",
+      "language": "uz,ru"
+    },
+    {
+      "id": "s21",
+      "market": "UZB",
+      "agency": "Committee for Roads",
+      "url": "https://gov.uz/en/uzavtoyul",
+      "method": "agency",
+      "language": "uz,ru,en"
+    },
+    {
+      "id": "s22",
+      "market": "UZB",
+      "agency": "Uzsuvtaminot procurement",
+      "url": "https://uzsuv.uz/",
+      "method": "agency",
+      "language": "uz,ru"
+    },
+    {
+      "id": "s23",
+      "market": "PAK",
+      "agency": "Federal EPADS open opportunities",
+      "url": "https://www.epads.gov.pk/",
+      "method": "listing",
+      "language": "en"
+    },
+    {
+      "id": "s24",
+      "market": "PAK",
+      "agency": "Federal PPRA tender notices",
+      "url": "https://www.ppra.org.pk/",
+      "method": "portal",
+      "language": "en"
+    },
+    {
+      "id": "s25",
+      "market": "PAK",
+      "agency": "National Highway Authority tenders",
+      "url": "https://nha.gov.pk/tenders",
+      "method": "listing",
+      "language": "en"
+    },
+    {
+      "id": "s26",
+      "market": "PAK",
+      "agency": "Punjab PPRA",
+      "url": "https://ppra.punjab.gov.pk/",
+      "method": "portal",
+      "language": "en"
+    },
+    {
+      "id": "s27",
+      "market": "PAK",
+      "agency": "Sindh PPRA",
+      "url": "https://www.pprasindh.gov.pk/",
+      "method": "portal",
+      "language": "en"
+    },
+    {
+      "id": "s28",
+      "market": "PAK",
+      "agency": "Khyber Pakhtunkhwa PPRA",
+      "url": "https://www.kppra.gov.pk/",
+      "method": "portal",
+      "language": "en"
+    },
+    {
+      "id": "s29",
+      "market": "PAK",
+      "agency": "Water and Power Development Authority tenders",
+      "url": "https://wapda.gov.pk/tenders/",
+      "method": "listing",
+      "language": "en"
+    },
+    {
+      "id": "s30",
+      "market": "BTN",
+      "agency": "Bhutan national e-GP",
+      "url": "https://www.egp.gov.bt/",
+      "method": "portal",
+      "language": "en"
+    },
+    {
+      "id": "s31",
+      "market": "BTN",
+      "agency": "Ministry of Infrastructure and Transport",
+      "url": "https://www.moit.gov.bt/",
+      "method": "agency",
+      "language": "en"
+    },
+    {
+      "id": "s32",
+      "market": "BTN",
+      "agency": "Department of Surface Transport",
+      "url": "https://www.moit.gov.bt/en/department-of-surface-transport/",
+      "method": "agency",
+      "language": "en"
+    },
+    {
+      "id": "s33",
+      "market": "LAO",
+      "agency": "Public procurement monitoring office",
+      "url": "https://ppmo.mof.gov.la/",
+      "method": "portal",
+      "language": "lo,en"
+    },
+    {
+      "id": "s34",
+      "market": "LAO",
+      "agency": "Ministry of Public Works and Transport",
+      "url": "https://www.mpwt.gov.la/",
+      "method": "agency",
+      "language": "lo,en"
+    },
+    {
+      "id": "s35",
+      "market": "KAZ",
+      "agency": "National public procurement advertisements",
+      "url": "https://www.goszakup.gov.kz/ru/search/announce",
+      "method": "portal",
+      "language": "kk,ru"
+    },
+    {
+      "id": "s36",
+      "market": "KAZ",
+      "agency": "KazAvtoZhol national road operator",
+      "url": "https://qaj.kz/",
+      "method": "agency",
+      "language": "kk,ru"
+    },
+    {
+      "id": "s37",
+      "market": "KAZ",
+      "agency": "Samruk-Kazyna procurement",
+      "url": "https://zakup.sk.kz/",
+      "method": "portal",
+      "language": "kk,ru"
+    },
+    {
+      "id": "s38",
+      "market": "LKA",
+      "agency": "Sri Lanka e-GP",
+      "url": "https://promise.lk/",
+      "method": "portal",
+      "language": "en,si,ta"
+    },
+    {
+      "id": "s39",
+      "market": "LKA",
+      "agency": "Road Development Authority tenders",
+      "url": "https://rda.gov.lk/index.php?option=com_content&view=article&id=53&Itemid=196&lang=en",
+      "method": "listing",
+      "language": "en,si,ta"
+    },
+    {
+      "id": "s40",
+      "market": "LKA",
+      "agency": "National Water Supply and Drainage Board",
+      "url": "https://www.waterboard.lk/tenders/",
+      "method": "listing",
+      "language": "en,si,ta"
+    },
+    {
+      "id": "s41",
+      "market": "PHL",
+      "agency": "PhilGEPS bid opportunities",
+      "url": "https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/SplashOpportunitiesSearchUI.aspx",
+      "method": "portal",
+      "language": "en"
+    },
+    {
+      "id": "s42",
+      "market": "PHL",
+      "agency": "Department of Public Works and Highways procurement",
+      "url": "https://www.dpwh.gov.ph/dpwh/business/procurement",
+      "method": "portal",
+      "language": "en"
+    },
+    {
+      "id": "s43",
+      "market": "PHL",
+      "agency": "Local Water Utilities Administration",
+      "url": "https://lwua.gov.ph/",
+      "method": "agency",
+      "language": "en"
+    },
+    {
+      "id": "s44",
+      "market": "PHL",
+      "agency": "Metropolitan Waterworks and Sewerage System",
+      "url": "https://mwss.gov.ph/",
+      "method": "agency",
+      "language": "en"
+    },
+    {
+      "id": "s45",
+      "market": "VNM",
+      "agency": "National e-procurement system",
+      "url": "https://muasamcong.mpi.gov.vn/",
+      "method": "portal",
+      "language": "vi,en"
+    },
+    {
+      "id": "s46",
+      "market": "VNM",
+      "agency": "Vietnam Procurement Review",
+      "url": "https://baodauthau.vn/",
+      "method": "discovery",
+      "language": "vi"
+    },
+    {
+      "id": "s47",
+      "market": "VNM",
+      "agency": "Vietnam Road Administration",
+      "url": "https://drvn.gov.vn/",
+      "method": "agency",
+      "language": "vi"
+    },
+    {
+      "id": "s48",
+      "market": "IDN",
+      "agency": "INAPROC national procurement portal",
+      "url": "https://inaproc.id/",
+      "method": "portal",
+      "language": "id"
+    },
+    {
+      "id": "s49",
+      "market": "IDN",
+      "agency": "Ministry of Public Works LPSE tenders",
+      "url": "https://lpse.pu.go.id/eproc4/lelang",
+      "method": "portal",
+      "language": "id"
+    },
+    {
+      "id": "s50",
+      "market": "IDN",
+      "agency": "LKPP SiRUP procurement plans",
+      "url": "https://sirup.lkpp.go.id/sirup/",
+      "method": "portal",
+      "language": "id"
+    },
+    {
+      "id": "s51",
+      "market": "IDN",
+      "agency": "Ministry of Public Works Bina Marga",
+      "url": "https://binamarga.pu.go.id/",
+      "method": "agency",
+      "language": "id"
+    },
+    {
+      "id": "s52",
+      "market": "IDN",
+      "agency": "Ministry of Public Works Cipta Karya",
+      "url": "https://ciptakarya.pu.go.id/",
+      "method": "agency",
+      "language": "id"
+    },
+    {
+      "id": "s53",
+      "market": "ALL",
+      "agency": "World Bank Procurement Notices API",
+      "url": "https://search.worldbank.org/api/v2/procnotices",
+      "method": "worldbank",
+      "language": "en"
+    },
+    {
+      "id": "s54",
+      "market": "ALL",
+      "agency": "ADB consulting procurement",
+      "url": "https://www.adb.org/business/project-procurement/services",
+      "method": "portal",
+      "language": "en"
+    },
+    {
+      "id": "s55",
+      "market": "ALL",
+      "agency": "ADB CMS Consulting Opportunities",
+      "url": "https://www.adb.org/rss/adbbo.asp",
+      "method": "listing",
+      "language": "en"
+    },
+    {
+      "id": "s56",
+      "market": "ALL",
+      "agency": "AIIB project procurement notices",
+      "url": "https://www.aiib.org/en/opportunities/business/project-procurement/list.html",
+      "method": "listing",
+      "language": "en"
+    },
+    {
+      "id": "s57",
+      "market": "ALL",
+      "agency": "Islamic Development Bank procurement tenders",
+      "url": "https://www.isdb.org/project-procurement/tenders",
+      "method": "listing",
+      "language": "en"
+    },
+    {
+      "id": "s58",
+      "market": "ALL",
+      "agency": "European Bank for Reconstruction and Development ECEPP",
+      "url": "https://ecepp.ebrd.com/delta/index.html",
+      "method": "portal",
+      "language": "en"
+    },
+    {
+      "id": "s59",
+      "market": "KEN",
+      "agency": "African Development Bank procurement notices",
+      "url": "https://www.afdb.org/en/projects-and-operations/procurement",
+      "method": "portal",
+      "language": "en,fr"
+    },
+    {
+      "id": "s60",
+      "market": "ALL",
+      "agency": "European Investment Bank project procurement",
+      "url": "https://www.eib.org/en/about/procurement/project-procurement/index.htm",
+      "method": "portal",
+      "language": "en,fr"
+    },
+    {
+      "id": "s61",
+      "market": "ALL",
+      "agency": "IFAD project procurement",
+      "url": "https://www.ifad.org/en/project-procurement",
+      "method": "portal",
+      "language": "en"
+    },
+    {
+      "id": "s62",
+      "market": "ALL",
+      "agency": "AFD designated procurement publication platform",
+      "url": "https://afd.dgmarket.com/",
+      "method": "portal",
+      "language": "en,fr"
+    },
+    {
+      "id": "s63",
+      "market": "ALL",
+      "agency": "KfW project tenders via GTAI",
+      "url": "https://www.gtai.de/en/trade/development-projects",
+      "method": "discovery",
+      "language": "en,de"
+    },
+    {
+      "id": "s64",
+      "market": "ALL",
+      "agency": "JICA procurement",
+      "url": "https://www.jica.go.jp/english/activities/schemes/finance_co/procedure/tender/index.html",
+      "method": "portal",
+      "language": "en,ja"
+    },
+    {
+      "id": "s65",
+      "market": "ALL",
+      "agency": "EDCF procurement",
+      "url": "https://www.edcfkorea.go.kr/he/HPHYFE026M01",
+      "method": "portal",
+      "language": "en,ko"
+    },
+    {
+      "id": "s66",
+      "market": "ALL",
+      "agency": "GIZ procurement",
+      "url": "https://ausschreibungen.giz.de/NetServer/",
+      "method": "portal",
+      "language": "de,en"
+    },
+    {
+      "id": "s67",
+      "market": "ALL",
+      "agency": "EU Tenders Electronic Daily",
+      "url": "https://ted.europa.eu/en/",
+      "method": "portal",
+      "language": "en"
+    },
+    {
+      "id": "s68",
+      "market": "ALL",
+      "agency": "MCC procurement opportunities",
+      "url": "https://www.mcc.gov/work-with-us/mcc-procurement/",
+      "method": "portal",
+      "language": "en"
+    },
+    {
+      "id": "s69",
+      "market": "ALL",
+      "agency": "FCDO commercial opportunities",
+      "url": "https://fcdo.bravosolution.co.uk/",
+      "method": "portal",
+      "language": "en"
+    },
+    {
+      "id": "s70",
+      "market": "ALL",
+      "agency": "AusTender",
+      "url": "https://www.tenders.gov.au/",
+      "method": "portal",
+      "language": "en"
+    },
+    {
+      "id": "s71",
+      "market": "ALL",
+      "agency": "Swiss public procurement SIMAP",
+      "url": "https://www.simap.ch/en",
+      "method": "portal",
+      "language": "en,de,fr"
+    },
+    {
+      "id": "s72",
+      "market": "ALL",
+      "agency": "UN Global Marketplace notices",
+      "url": "https://www.ungm.org/Public/Notice",
+      "method": "portal",
+      "language": "en"
+    },
+    {
+      "id": "s73",
+      "market": "ALL",
+      "agency": "FIDIC member associations",
+      "url": "https://fidic.org/membership/membership_associations",
+      "method": "discovery",
+      "language": "en"
+    },
+    {
+      "id": "s74",
+      "market": "ALL",
+      "agency": "DevelopmentAid tenders",
+      "url": "https://www.developmentaid.org/tenders",
+      "method": "discovery",
+      "language": "en"
+    },
+    {
+      "id": "s75",
+      "market": "ALL",
+      "agency": "Devex Funding",
+      "url": "https://www.devex.com/funding",
+      "method": "discovery",
+      "language": "en"
+    },
+    {
+      "id": "s76",
+      "market": "ALL",
+      "agency": "GlobalTenders",
+      "url": "https://www.globaltenders.com/",
+      "method": "discovery",
+      "language": "en"
+    },
+    {
+      "id": "s77",
+      "market": "ALL",
+      "agency": "dgMarket",
+      "url": "https://www.dgmarket.com/",
+      "method": "discovery",
+      "language": "en"
+    },
+    {
+      "id": "s78",
+      "market": "ALL",
+      "agency": "TendersOnTime",
+      "url": "https://www.tendersontime.com/",
+      "method": "discovery",
+      "language": "en"
+    },
+    {
+      "id": "s79",
+      "market": "ALL",
+      "agency": "TenderDetail",
+      "url": "https://www.tenderdetail.com/",
+      "method": "discovery",
+      "language": "en"
+    },
+    {
+      "id": "s80",
+      "market": "ALL",
+      "agency": "Bid Detail",
+      "url": "https://www.biddetail.com/",
+      "method": "discovery",
+      "language": "en"
+    },
+    {
+      "id": "s81",
+      "market": "ALL",
+      "agency": "TendersInfo",
+      "url": "https://www.tendersinfo.com/",
+      "method": "discovery",
+      "language": "en"
+    }
+  ]
+}
