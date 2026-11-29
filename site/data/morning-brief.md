@@ -1,6 +1,6 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 29 Nov 2026 at 12:24 Nepal time.
+Latest collection completed 29 Nov 2026 at 12:28 Nepal time.
 
 **Coverage** · 95 checks attempted across 84 registered listings and entry points. 12 distinct sources yielded searchable material, and 41 checks failed or were blocked.
 
@@ -71,6 +71,14 @@ Independent design review, civil works supervision and contract management for t
 
 ## Upcoming packages and project pipeline
 
+### Cambodia · Connectivity and Resilience Enhancement for National Road 8 Project (CORE-8)
+
+**PROJECT PIPELINE** · Date not verified
+
+Proposed upgrades to National Roads 8 and 88 include drainage and bridge strengthening. AIIB identifies technical documentation, construction supervision and project management support.
+
+[Official notice](<https://www.aiib.org/en/projects/details/2026/_download/Cambodia/PSI_P001167_Cambodia_CORE-8_v4.pdf>) · [Parent project](<https://www.aiib.org/en/projects/details/2026/proposed/cambodia-connectivity-and-resilience-enhancement-for-national-road-8-project-core-8-project.html>)
+
 ### Indonesia · Karian Dam – Serpong Water Conveyance System Stage II Project
 
 **PROJECT PIPELINE** · Date not verified
@@ -86,6 +94,14 @@ Expand raw-water transmission capacity for Jakarta, West Java and Banten. The pr
 The GPN identifies design and/or construction supervision, safeguards, and technical and financial audit services. Later engagement references require reconciliation with the GPN scope.
 
 [Official notice](<https://www.aiib.org/en/projects/details/2025/_download/Uzbekistan/GPN-37-ver1.0-as-published.pdf>) · [Parent project](<https://www.aiib.org/en/projects/details/2025/proposed/uzbekistan-m37-corridor-improvement-project-bukhara-navoiy.html>)
+
+### Laos · Capacity building consultant
+
+**UPCOMING PACKAGE** · Q4 2026 indicative advertisement in the plan
+
+Firm capacity-building assignment under the provincial water supply and sanitation project. The plan gives the package name and method. Check the TOR for the technical scope and fit.
+
+[Official notice](<https://www.adb.org/sites/default/files/project-documents/53389/53389-001-pp-en.pdf>) · [Parent project](<https://www.adb.org/projects/53389-001/main>)
 
 ### Bangladesh · Formulation of Climate Change Adaptive Bridge Design Guidelines
 
@@ -149,4 +165,5 @@ Engineering, project monitoring, supervision, and contract management for a wate
 
 ## Changes since the previous collection
 
-No changes recorded.
+- Added · Connectivity and Resilience Enhancement for National Road 8 Project (CORE-8) [PROJECT PIPELINE]
+- Added · Capacity building consultant [UPCOMING PACKAGE]
