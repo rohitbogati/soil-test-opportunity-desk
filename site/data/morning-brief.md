@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 29 Nov 2026 at 12:05 Nepal time.
+Latest collection completed 29 Nov 2026 at 12:08 Nepal time.
 
-**Coverage** · 94 checks attempted across 83 registered listings and entry points. 9 distinct sources yielded searchable material, and 42 checks failed or were blocked.
+**Coverage** · 94 checks attempted across 83 registered listings and entry points. 10 distinct sources yielded searchable material, and 41 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
