@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 29 Nov 2026 at 12:32 Nepal time.
+Latest collection completed 29 Nov 2026 at 12:38 Nepal time.
 
-**Coverage** · 95 checks attempted across 84 registered listings and entry points. 12 distinct sources yielded searchable material, and 41 checks failed or were blocked.
+**Coverage** · 95 checks attempted across 84 registered listings and entry points. 11 distinct sources yielded searchable material, and 42 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -26,6 +26,8 @@ Project implementation supervision for the climate-resilient road network improv
 
 **Participation** · ADB Consulting Services Recruitment Notice, Selection Profile, lists Firm and International. Check the live CMS for current TOR and eligibility requirements. No assignment-specific association clause was verified.
 
+**TOR access** · ADB CMS attachment could not be verified
+
 [Official notice](<https://www.adb.org/node/1189466>) · [Parent project](<https://www.adb.org/projects/59254-001/main>)
 
 ### Uzbekistan · Project Appraisal Document for the Reconstruction and Modernization of the Talimarjan-Muborak Drinking Water Supply System Project
@@ -35,6 +37,8 @@ Project implementation supervision for the climate-resilient road network improv
 Project appraisal, water supply and sanitation master plan, cost and financial analysis, preliminary FIDIC Yellow Book design, and feasibility study update.
 
 **Participation** · World Bank published REOI, association rules and Shortlisting Criteria. JV members assessed jointly. Subconsultant experience excluded from shortlisting. Lead IFI-financed feasibility experience plus two water treatment plant design assignments of at least 100,000 m³/day in the past seven years. Comparable geographic and climatic experience required.
+
+**TOR access** · The official REOI says the TOR is available on request from the project unit at wasis@uzsuv.uz.
 
 [Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483617>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P162263>)
 
