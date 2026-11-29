@@ -2,6 +2,8 @@
 
 A public register of international engineering consultancy opportunities for Soil Test. The collector queries procurement sources and updates a static, filterable dashboard. The default branch configures GitHub Actions to run independently each day at approximately 06:17 Nepal time and save refreshed data in `site/data`.
 
+[Read the latest morning brief](site/data/morning-brief.md) · [Download the opportunity register](site/data/opportunities.csv) · [Check the coverage log](site/data/coverage.csv)
+
 ## Run locally
 
 ```sh

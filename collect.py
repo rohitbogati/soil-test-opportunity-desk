@@ -10,8 +10,9 @@ import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
+from html import escape
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 import requests
@@ -583,6 +584,81 @@ def export_csv(path, records, labels, fields):
             writer.writerow(["'" + value if value.lstrip().startswith(("=", "+", "-", "@", "\t", "\r")) else value for value in cells])
 
 
+def markdown_text(value):
+    return re.sub(r"([\\`*_\[\]~|])", r"\\\1", escape(clean(value), quote=False))
+
+
+def markdown_link(label, url):
+    if not url:
+        return ""
+    try:
+        target = urlsplit(url)
+    except ValueError:
+        return ""
+    if target.scheme != "https" or not target.hostname or target.username:
+        return ""
+    return f"[{label}](<{quote(url, safe=':/?&=%#@+;,!$')}>)"
+
+
+def morning_brief(report):
+    counts = report["run"]["counts"]
+    finished = datetime.fromisoformat(report["run"]["finished"]).astimezone(UTC)
+    nepal = finished + timedelta(hours=5, minutes=45)
+    lines = [
+        "# Soil Test Opportunity Desk",
+        "",
+        f"Latest collection completed {nepal:%d %b %Y at %H:%M} Nepal time.",
+        "",
+        f"**Coverage** · {counts['attempted']} checks attempted across {counts['registered']} registered listings and entry points. "
+        f"{counts['checked']} distinct sources yielded searchable material, and {counts['failures']} checks failed or were blocked.",
+        "",
+        "[Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · "
+        "[GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)",
+    ]
+    records = report["records"]
+    headings = (
+        ("Open assignments", {"OPEN"}),
+        ("Upcoming packages and project pipeline", {"UPCOMING PACKAGE", "PROJECT PIPELINE"}),
+        ("Review queue", {"UNVERIFIED LEAD", "SUBCONSULTING LEAD"}),
+    )
+    for heading, statuses in headings:
+        lines.extend(["", f"## {heading}", ""])
+        matching = [record for record in records if record["status"] in statuses]
+        if not matching:
+            lines.append("No verified relevant opportunity found in the sources checked."
+                         if statuses == {"OPEN"} else "No records in this group.")
+        for record in matching:
+            title = markdown_text(record["title"])
+            country = markdown_text(report["countries"].get(record["market"], "Market unconfirmed"))
+            status = markdown_text(record["status"])
+            timing = (record.get("localDeadline") or record.get("forecast")
+                      or (f"Reported date {record['reportedDeadline']}" if record.get("reportedDeadline") else "Date not verified"))
+            if record.get("deadline"):
+                deadline = datetime.fromisoformat(record["deadline"]).astimezone(UTC) + timedelta(hours=5, minutes=45)
+                timing += f" ({deadline:%d %b %Y, %H:%M} Nepal time)"
+            lines.extend([f"### {country} · {title}", "",
+                          f"**{status}** · {markdown_text(timing)}",
+                          "", markdown_text(record.get("scope") or "See the official notice.")])
+            if record.get("eligibilityEvidence") and record["status"] == "OPEN":
+                lines.extend(["", f"**Participation** · {markdown_text(record['eligibilityEvidence'])}"])
+            if record.get("sourceAlert"):
+                lines.extend(["", f"**Check before acting** · {markdown_text(record['sourceAlert'])}"])
+            links = [markdown_link(label, record.get(key)) for label, key in (
+                ("Official notice", "notice"), ("TOR", "tor"), ("Parent project", "projectUrl"))]
+            lines.extend(["", " · ".join(link for link in links if link), ""])
+    lines.extend(["", "## Changes since the previous collection", ""])
+    current = {record["id"]: record for record in records}
+    if not report["changes"]:
+        lines.append("No changes recorded.")
+    for change in report["changes"]:
+        record = current.get(change["id"], {})
+        fields = [field["field"] for field in change["fields"]]
+        detail = " · " + markdown_text(", ".join(fields)) if fields else ""
+        lines.append(f"- {markdown_text(change['kind'])} · {markdown_text(change['title'])}{detail} ["
+                     f"{markdown_text(record.get('status', 'See register'))}]")
+    return "\n".join(lines).rstrip() + "\n"
+
+
 def summarize(coverage, sources):
     return {"domains": len({urlsplit(source["url"]).hostname.lower().removeprefix("www.") for source in sources}),
             "registered": len(sources), "attempted": len(coverage),
@@ -751,6 +827,7 @@ def main():
     export_csv(output / "coverage.csv", coverage, {**countries, "ALL": "Shared sources"},
                ("market", "agency", "url", "access", "language", "pagination", "attachments", "amendments",
                 "lastAttempted", "lastSuccessful", "result", "matched", "limitation"))
+    (output / "morning-brief.md").write_text(morning_brief(report), encoding="utf-8")
     print(counts, flush=True)
 
 

@@ -8,6 +8,20 @@ import collect
 
 
 class MonitoringRegressionTests(unittest.TestCase):
+    def test_morning_brief_keeps_links_and_statuses_distinct(self):
+        counts = {"attempted": 2, "registered": 2, "checked": 1, "failures": 1}
+        sample = {"run": {"counts": counts, "finished": "2026-11-29T01:00:00+00:00"},
+                  "countries": {"KEN": "Kenya"}, "changes": [],
+                  "records": [{"id": "a", "market": "KEN", "title": "Road review [Block A]", "status": "OPEN",
+                               "notice": "https://example.test/notice.pdf", "tor": "javascript:void(0)"},
+                              {"id": "b", "market": "KEN", "title": "Next works package", "status": "UPCOMING PACKAGE"}]}
+        brief = collect.morning_brief(sample)
+        self.assertIn("06:45 Nepal time", brief)
+        self.assertIn("Road review \\[Block A\\]", brief)
+        self.assertIn("[Official notice](<https://example.test/notice.pdf>)", brief)
+        self.assertNotIn("javascript:", brief)
+        self.assertGreater(brief.index("Next works package"), brief.index("## Upcoming packages"))
+
     def test_exact_reference_check_finds_older_records_and_ignores_other_projects(self):
         import json
 

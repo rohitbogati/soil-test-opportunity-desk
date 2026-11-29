@@ -1,0 +1,144 @@
+# Soil Test Opportunity Desk
+
+Latest collection completed 29 Nov 2026 at 12:05 Nepal time.
+
+**Coverage** · 94 checks attempted across 83 registered listings and entry points. 9 distinct sources yielded searchable material, and 42 checks failed or were blocked.
+
+[Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
+
+## Open assignments
+
+### Kenya · Consulting Services for Municipality-Wide Road and Storm Water Infrastructure Master Planning and Identification of Two (2) Priority Road Corridors and Associated Storm Water Drainage &amp; NMT Systems for Dadaab-Hagadera and Kakuma Municipalities in Kenya
+
+**OPEN** · 2 Dec 2026, 10:00 East Africa Time (02 Dec 2026, 12:45 Nepal time)
+
+Road and stormwater master planning, prioritization, and technical work for selected road corridors and non-motorized transport.
+
+**Participation** · REOI page 1 §§4, 8: 10 years in business, two comparable assignments completed in the last five years, technical and managerial capability. JV and subconsulting permitted. TOR §§8.11 and 8.13 address local licensing (NEMA and EBK or equivalent, respectively).
+
+[Official notice](<https://kusp.go.ke/jifabuh/2026/11/ADVERTISEMENT-NOTICE-FINALE_WHR-DADAAB-AND-KAKUMA-URBAN-INFRASTRUCTURE-NEEDS-ASSESSMENT.pdf>) · [TOR](<https://kusp.go.ke/jifabuh/2026/11/ToR-WHR-Dadaab-and-Kakuma-Urban-Infrastructure-Needs-Assessment-design_301026.pdf>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P177048>)
+
+### Cambodia · Project Implementation Supervision Consultant
+
+**OPEN** · 8 Dec 2026, 23:59 Manila time (08 Dec 2026, 21:44 Nepal time)
+
+Project implementation supervision for the climate-resilient road network improvement project.
+
+**Participation** · ADB Consulting Services Recruitment Notice, Selection Profile, lists Firm and International. Check the live CMS for current TOR and eligibility requirements. No assignment-specific association clause was verified.
+
+[Official notice](<https://www.adb.org/node/1189466>) · [Parent project](<https://www.adb.org/projects/59254-001/main>)
+
+### Uzbekistan · Project Appraisal Document for the Reconstruction and Modernization of the Talimarjan-Muborak Drinking Water Supply System Project
+
+**OPEN** · 10 Dec 2026, 16:00 Tashkent time (10 Dec 2026, 16:45 Nepal time)
+
+Project appraisal, water supply and sanitation master plan, cost and financial analysis, preliminary FIDIC Yellow Book design, and feasibility study update.
+
+**Participation** · World Bank published REOI, association rules and Shortlisting Criteria. JV members assessed jointly. Subconsultant experience excluded from shortlisting. Lead IFI-financed feasibility experience plus two water treatment plant design assignments of at least 100,000 m³/day in the past seven years. Comparable geographic and climatic experience required.
+
+[Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483617>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P162263>)
+
+### Sri Lanka · Consultancy Services for Preparation of Comprehensive Regional Development Plans for the Northern and Eastern Provinces
+
+**OPEN** · 11 Dec 2026, 14:00 Sri Lanka time (11 Dec 2026, 14:15 Nepal time)
+
+Prepare separate development plans for the Northern and Eastern Provinces. TOR §§4.2.4–4.2.6 cover road and connectivity assessments, water supply, drainage, groundwater and irrigation, within a wider regional planning assignment.
+
+**Participation** · REOI §§5–6. Lead capabilities include 15 years of legal operation, 10 years in integrated planning, and three comparable assignments including one with investment identification and programming. JV and subconsultancy are expressly allowed. Several TOR specialists need Sri Lanka experience.
+
+[Official notice](<https://www.transport.gov.lk/web/images/2026/REOI_-_RDP.pdf>) · [TOR](<https://www.transport.gov.lk/web/images/2026/RDP_revised_TOR_Final.pdf>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P511605>)
+
+### Bangladesh · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Nitai Bridge, Ganeshwari Bridge and Mahadev Bridge, Package-C2
+
+**OPEN** · 22 Dec 2026, 14:00 Bangladesh Standard Time (22 Dec 2026, 13:45 Nepal time)
+
+Independent design verification and civil works supervision of three bridges over 48 months. Experience with long-span steel tied arch bridges is central.
+
+**Participation** · IsDB REOI, shortlisting criteria and association paragraphs. International shortlist. Comparable long-span steel tied arch bridges and MDB design-build contract experience. Lead and JV partner experience is scored. Subconsultants may participate, with experience excluded from scoring.
+
+[Official notice](<https://www.isdb.org/project-procurement/tenders/2026/eoi/consulting-services-proof-checking-and-civil-works-supervision-consultancy-nitai>) · [TOR](<https://drive.usercontent.google.com/download?id=1tM4XS6byeH7Jj-0kh5iIW2uLcDHTNTE4&export=download>) · [Parent project](<https://www.isdb.org/project-procurement/node/4269>)
+
+### Bangladesh · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1
+
+**OPEN** · 4 Jan 2027, 14:00 Bangladesh Standard Time (04 Jan 2027, 13:45 Nepal time)
+
+Independent design review, civil works supervision and contract management for two long-span bridges over 48 months.
+
+**Participation** · IsDB REOI, shortlisting criteria and association paragraphs. International shortlist. Comparable extradosed or cable-stayed bridges, FIDIC Yellow Book or equivalent and MDB experience, technical and financial capacity. The lead and JV firms' experience is scored. Subconsultants may participate, with experience excluded from scoring.
+
+[Official notice](<https://www.isdb.org/project-procurement/node/4347>) · [TOR](<https://drive.usercontent.google.com/download?id=1txjMbVM7YXSOgKMX2HPrT0-nGYpafM69&export=download>) · [Parent project](<https://www.isdb.org/project-procurement/node/4269>)
+
+
+## Upcoming packages and project pipeline
+
+### Uzbekistan · M37 Corridor Improvement Project (Bukhara–Navoiy)
+
+**PROJECT PIPELINE** · Date not verified
+
+The GPN identifies design and/or construction supervision, safeguards, and technical and financial audit services. Later engagement references require reconciliation with the GPN scope.
+
+[Official notice](<https://www.aiib.org/en/projects/details/2025/_download/Uzbekistan/GPN-37-ver1.0-as-published.pdf>) · [Parent project](<https://www.aiib.org/en/projects/details/2025/proposed/uzbekistan-m37-corridor-improvement-project-bukhara-navoiy.html>)
+
+### Bangladesh · Formulation of Climate Change Adaptive Bridge Design Guidelines
+
+**UPCOMING PACKAGE** · Date not verified
+
+Prepare climate-adaptive bridge design guidance. The GPN lists this separately from proof-checking and supervision packages C1 and C2.
+
+[Official notice](<https://www.isdb.org/project-procurement/node/4269>) · [Parent project](<https://www.isdb.org/project-procurement/node/4269>)
+
+### Kazakhstan · Project Implementation Consultant for the Beineu–Saksaulsk Road Project
+
+**UPCOMING PACKAGE** · Q3 2026 originally forecast; confirmation pending
+
+Project implementation consultant covering construction supervision, contract management and employer representation.
+
+[Official notice](<https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=45866623&locale=fr>) · [Parent project](<https://www.ebrd.com/home/work-with-us/projects/psd/53298.html>)
+
+### Bhutan · Selection of Consultant for the Feasibility Studies, Preliminary Design, ESIA and Detailed Engineering Designs for Tareythang-Panbang on Southern East-West Highway
+
+**UPCOMING PACKAGE** · 22 Jan 2027 planned EOI milestone
+
+Feasibility, preliminary design, environmental and social impact assessment, and detailed design for the Tareythang–Panbang section.
+
+[Official notice](<https://documents1.worldbank.org/curated/en/099051926145520977/pdf/P181278-316a0021-212e-4589-ab0f-9d7ef3c60a7f.pdf#page=4>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P181278>)
+
+### Bhutan · Selection of Consultant to carry out Cumulative Impact Assessment (CIA) for Gelephu-Tareythang road
+
+**UPCOMING PACKAGE** · 24 Jul 2028 planned EOI milestone
+
+Cumulative impact assessment for the Gelephu–Tareythang road.
+
+[Official notice](<https://documents1.worldbank.org/curated/en/099051926145520977/pdf/P181278-316a0021-212e-4589-ab0f-9d7ef3c60a7f.pdf#page=4>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P181278>)
+
+
+## Review queue
+
+### Sri Lanka · Consultancy Service for Design and Resident Supervision of the Road Improvements of Support to Colombo Urban Regeneration Project (SCURP)
+
+**UNVERIFIED LEAD** · Date not verified
+
+Matched text in an official listing. Review the notice, latest amendment and firm participation before relying on it.
+
+[Official notice](<https://www.transport.gov.lk/web/images/pdf/Consultancy_Service_for_Design_and_Resident_Supervision_of_the_Road_Improvements_of_Support_to_Colombo_Urban_Regeneration_Project_SCURP_R1_5.pdf>)
+
+### Bangladesh · NGO Services for Social Safeguards, Community Mobilization, and Resettlement Management under the Expanded Dhaka Water Supply Resilience Project (EDWSRP)
+
+**UNVERIFIED LEAD** · 28 Dec 2026, 15:00 as shown in BPPA
+
+Social safeguards, community mobilization and resettlement on a drinking-water distribution project. Assess fit with an NGO partner.
+
+[Official notice](<https://www.bppa.gov.bd/advertisement-services/details-10735.html>) · [Parent project](<https://www.ndb.int/project/dhaka-water-supply-project/>)
+
+### Sri Lanka · Project Monitoring and Supervision Consultant (PMSC)
+
+**UNVERIFIED LEAD** · 18 Dec 2026, 23:59 Manila time (buyer says midnight; ADB CMS lists 23:59)
+
+Engineering, project monitoring, supervision, and contract management for a water supply and sanitation project.
+
+[Official notice](<https://drive.usercontent.google.com/download?id=13AXOlviPBotf6AeLMnWLCuBVRVaDrzFK&export=download>) · [Parent project](<https://www.adb.org/projects/52246-001/main>)
+
+
+## Changes since the previous collection
+
+No changes recorded.
