@@ -412,7 +412,9 @@
       "agency": "INAPROC national procurement portal",
       "url": "https://inaproc.id/",
       "method": "portal",
-      "language": "id"
+      "language": "id",
+      "sourceGuide": "https://bantuan.inaproc.id/hc/id-id/articles/18458938168335-Pengumuman-Implementasi-SPSE-versi-5-Tahap-II",
+      "manualPath": "Verify which SPSE version the buyer uses. LKPP describes a phased transition, with earlier SPSE use still possible for some packages."
     },
     {
       "id": "s49",
@@ -426,9 +428,11 @@
       "id": "s50",
       "market": "IDN",
       "agency": "LKPP SiRUP procurement plans",
-      "url": "https://sirup.lkpp.go.id/sirup/",
+      "url": "https://sirup.inaproc.id/",
       "method": "portal",
-      "language": "id"
+      "language": "id",
+      "sourceGuide": "https://ppid.lkpp.go.id/information/public/view/555",
+      "manualPath": "Open Rekap, select the ministry or region, open its provider-package list, and locate the specific RUP package. Match its code to a published SPSE notice before treating it as open."
     },
     {
       "id": "s51",

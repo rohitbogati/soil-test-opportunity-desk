@@ -1,6 +1,34 @@
 {
   "records": [
     {
+      "id": "id-karian-serpong-stage-2",
+      "market": "IDN",
+      "title": "Karian Dam – Serpong Water Conveyance System Stage II Project",
+      "reference": "P001121",
+      "project": "Karian Dam – Serpong Water Conveyance System Stage II Project",
+      "projectId": "P001121",
+      "buyer": "Indonesia Ministry of Public Works",
+      "funding": "Asian Infrastructure Investment Bank (proposed)",
+      "sectors": [
+        "Drinking water",
+        "Water resources"
+      ],
+      "status": "PROJECT PIPELINE",
+      "stage": "Proposed project · preparation",
+      "publication": "2026-06-08",
+      "notice": "https://www.aiib.org/en/projects/details/2026/_download/Indonesia/2026-06-03-PSI-P001121-Indonesia-Water-Conveyance.pdf",
+      "projectUrl": "https://www.aiib.org/en/projects/details/2026/proposed/indonesia-karian-dam-serpong-water-conveyance-system-stage-ii-project.html",
+      "scope": "Expand raw-water transmission capacity for Jakarta, West Java and Banten. The project summary anticipates Phase 2 surveys, feasibility and detailed design, along with construction supervision, monitoring and project management.",
+      "eligibility": "Unclear",
+      "eligibilityEvidence": "AIIB Project Summary Information, pages 1–2, identifies the consulting scopes. Watch for a package-specific notice and foreign firm or JV conditions.",
+      "torStatus": "No verified package TOR",
+      "routes": [],
+      "verifiedAt": "2026-11-29",
+      "priority": "Watch for water-conveyance design and supervision packages.",
+      "searchTerms": "P001121 Karian Serpong jasa konsultansi pengawasan desain studi kelayakan",
+      "manual": "Open the AIIB project page and check Project Documents and AIIB project procurement for P001121. Search the project name in SiRUP and SPSE for any buyer package reference."
+    },
+    {
       "id": "lk-revive-rdp",
       "market": "LKA",
       "title": "Consultancy Services for Preparation of Comprehensive Regional Development Plans for the Northern and Eastern Provinces",

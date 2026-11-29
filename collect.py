@@ -825,7 +825,7 @@ def main():
                 "publication", "deadline", "localDeadline", "reportedDeadline", "eligibility", "priority",
                 "notice", "tor", "projectUrl", "searchTerms", "manual", "verifiedAt"))
     export_csv(output / "coverage.csv", coverage, {**countries, "ALL": "Shared sources"},
-               ("market", "agency", "url", "access", "language", "pagination", "attachments", "amendments",
+               ("market", "agency", "url", "access", "language", "pagination", "attachments", "amendments", "sourceGuide", "manualPath",
                 "lastAttempted", "lastSuccessful", "result", "matched", "limitation"))
     (output / "morning-brief.md").write_text(morning_brief(report), encoding="utf-8")
     print(counts, flush=True)
