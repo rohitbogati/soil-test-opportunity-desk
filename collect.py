@@ -724,8 +724,9 @@ def check(task, countries, now):
         code = exc.response.status_code
         status = "blocked" if code in {401, 403, 429} else "failed"
         matches, note = [], f"HTTP {code}. Official indexed or manual review may be necessary."
-    except requests.exceptions.SSLError:
-        status, matches, note = "failed", [], "TLS certificate validation failed."
+    except requests.exceptions.SSLError as exc:
+        reason = "The server offered a TLS key below the collector’s security requirements." if "DH_KEY_TOO_SMALL" in str(exc) else "The secure TLS connection could not be validated."
+        status, matches, note = "failed", [], reason
     except (requests.Timeout, requests.ConnectionError):
         status, matches, note = "failed", [], "Network connection failed or timed out."
     except (requests.RequestException, ValueError, ElementTree.ParseError) as exc:

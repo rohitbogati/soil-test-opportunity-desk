@@ -394,9 +394,11 @@
       "id": "s45",
       "market": "VNM",
       "agency": "National e-procurement system",
-      "url": "https://muasamcong.mpi.gov.vn/",
+      "url": "https://muasamcong.mof.gov.vn/",
       "method": "portal",
-      "language": "vi,en"
+      "language": "vi,en",
+      "sourceGuide": "https://muasamcong.mof.gov.vn/en/",
+      "manualPath": "Search by Số TBMT (notice number) or Tên gói thầu (package title). Filter for Tư vấn (consultancy), then check the notice, amendments, bidding documents and participation requirements."
     },
     {
       "id": "s46",
