@@ -23,6 +23,15 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "site" / "data"
 ZONE_NAMES = {"LAO": "Lao People's Democratic Republic", "VNM": "Viet Nam"}
 BHUTAN_TIME = timezone(timedelta(hours=6))
+WORLDBANK_NOTICE_TIME = {
+    "KHM": ("Cambodia time", r"cambodia(?:n)? (?:local )?time|phnom penh time", 420),
+    "KEN": ("East Africa Time", r"east africa(?:n)? time|\beat\b", 180),
+    "LKA": ("Sri Lanka time", r"sri lanka(?:n)? (?:local )?time|colombo time", 330),
+    "PAK": ("Pakistan Standard Time", r"pakistan (?:standard|local) time|islamabad time", 300),
+    "PHL": ("Manila time", r"manila (?:local )?time|philippine standard time", 480),
+    "UZB": ("Tashkent time", r"tashkent (?:local )?time", 300),
+    "VNM": ("Viet Nam time", r"viet ?nam (?:local )?time|hanoi time", 420),
+}
 MAX_BYTES = 8 * 1024 * 1024
 SECTORS = {
     "Roads": r"\b(roads?|highways?|pavements?|motorways?|transport corridors?)\b|jalan|đường bộ|дорожн|автодорог|сড়ক|도로",
@@ -137,6 +146,39 @@ def worldbank_evidence(document, record_id):
     return text, evidence
 
 
+def worldbank_deadline(row, market, text):
+    zone = WORLDBANK_NOTICE_TIME.get(market)
+    firm_notice = re.search(r"eligible consulting firms|consulting services\s*[-–—]?\s*(?:firm selection|firms\b)"
+                            r"|consulting firms? are invited", text, re.I)
+    restricted = re.search(r"\b(?:domestic|national|local) (?:consulting )?firms only\b|"
+                           r"\bonly (?:national|domestic|local) (?:consulting )?firms\b", text, re.I)
+    if (not zone or row.get("notice_status") != "Published" or row.get("procurement_group") != "CS"
+            or row.get("notice_type") != "Request for Expression of Interest"
+            or row.get("procurement_method_code") in {"IC", "INDV"} or not firm_notice or restricted
+            or not classify(clean(row.get("bid_description")))):
+        return None
+    zone_name, zone_pattern, offset = zone
+    deadline_value = clean(row.get("submission_deadline_date"))[:10]
+    clock = clean(row.get("submission_deadline_time"))
+    if not re.fullmatch(r"\d{2}:\d{2}", clock):
+        return None
+    try:
+        deadline = datetime.strptime(f"{deadline_value} {clock}", "%Y-%m-%d %H:%M")
+    except ValueError:
+        return None
+    month, day, year = deadline.strftime("%B"), deadline.day, deadline.year
+    day_first = rf"\b0?{day}(?:st|nd|rd|th)?\s+{month}\s+{year}\b"
+    month_first = rf"\b{month}\s+0?{day}(?:st|nd|rd|th)?,?\s+{year}\b"
+    time_pattern = (rf"(?<!\d)(?:{deadline.hour:02d}[:.]{deadline.minute:02d}(?!\d)"
+                    rf"|{deadline.hour:02d}{deadline.minute:02d}\s*(?:h|hrs?|hours?)\b)")
+    for clause in re.findall(r"(?:expressions? of interest|\bEOIs?)\b.{0,115}\b(?:must|should|shall)\b.{0,80}"
+                             r"\b(?:delivered|submitted|received)\b.{0,150}", text, re.I):
+        if (re.search(zone_pattern, clause, re.I) and re.search(time_pattern, clause, re.I)
+                and re.search(f"(?:{day_first}|{month_first})", clause, re.I)):
+            return deadline.replace(tzinfo=timezone(timedelta(minutes=offset))), zone_name
+    return None
+
+
 def worldbank(source, market, market_name, today):
     matches, excluded, seen, outcomes = [], 0, 0, 0
     cutoff = today - timedelta(days=58)
@@ -194,13 +236,16 @@ def worldbank(source, market, market_name, today):
                 continue
             project_link = f"https://projects.worldbank.org/en/projects-operations/project-detail/{project}" if re.fullmatch(r"P\d+", project) else ""
             evidence.setdefault("scope", "Candidate from the official World Bank index. Review scope and participation against the published notice.")
+            verified_time = worldbank_deadline(row, market, description)
             matches.append(lead(source, market, title, f"https://projects.worldbank.org/en/projects-operations/procurement-detail/{record_id}",
                                 sectors, identity=normalized(project + ":" + reference) if project and reference else record_id,
                                 project=clean(row.get("project_name")), projectId=project, projectUrl=project_link,
                                 reference=reference, funding="World Bank", publication=published,
                                 stage=kind, reportedDeadline=deadline, buyer=clean(row.get("contact_organization")) or "See official notice",
                                 manual=f"Open the notice or its official API record for {reference or record_id}. Check the implementing agency's listing for amendments, the local closing time and the TOR.",
-                                evidenceDigest=fingerprint(description), **evidence))
+                                evidenceDigest=fingerprint(description),
+                                **({"_wbDeadline": [verified_time[0].isoformat(), verified_time[1]]} if verified_time else {}),
+                                **evidence))
         if len(rows) < limit or old:
             return matches, f"{seen} API notices examined; {excluded} exclusions and {outcomes} recent package updates indexed. 58-day lookback."
     return matches, f"{seen} API notices examined; {excluded} exclusions and {outcomes} recent package updates indexed. Six-page cap."
@@ -252,7 +297,7 @@ def watch_worldbank(record, url, country_name, today):
             raise ValueError("Invalid procurement package response.")
     except (requests.RequestException, ValueError, KeyError, TypeError):
         return {"error": "The exact-reference World Bank check failed."}
-    matches, notices, events = 0, [], []
+    matches, notices, events = 0, {}, []
     expected_country = normalized(ZONE_NAMES.get(record["market"], country_name))
     for row in rows:
         project = clean(row.get("project_id"))
@@ -271,11 +316,37 @@ def watch_worldbank(record, url, country_name, today):
             events.append(event)
         elif (kind.casefold() == "request for expression of interest" and row.get("notice_status") == "Published"
               and row.get("procurement_group") == "CS" and row.get("procurement_method_code") not in {"IC", "INDV"}):
-            notices.append((published, f"https://projects.worldbank.org/en/projects-operations/procurement-detail/{record_id}"))
+            notice_url = f"https://projects.worldbank.org/en/projects-operations/procurement-detail/{record_id}"
+            description = clean(display_text(row.get("notice_text")))
+            notices[(published, notice_url)] = (fingerprint(description), worldbank_deadline(row, record["market"], description))
     note = f"{matches} official notices match this country, project and reference."
     if total > len(rows):
         note += f" Checked {len(rows)} of {total} returned rows."
-    return {"url": resolved, "note": note, "notice": max(notices, default=None), "outcomes": events}
+    latest = max(notices, default=None)
+    digest, deadline = notices.get(latest, (None, None))
+    return {"url": resolved, "note": note, "notice": latest, "noticeDigest": digest, "deadline": deadline, "outcomes": events,
+            "matches": matches, "complete": total <= len(rows)}
+
+
+def verify_worldbank_candidate(record, url, country, now):
+    verified_time = record.pop("_wbDeadline", None)
+    if not verified_time:
+        return record
+    deadline, zone = verified_time
+    closes = datetime.fromisoformat(deadline)
+    if closes <= now:
+        return record
+    index = watch_worldbank(record, url, country, now.date().isoformat())
+    if (not index or not index.get("complete") or index.get("matches") != 1 or index.get("outcomes")
+            or index.get("notice") != (record.get("publication"), record["notice"])
+            or index.get("noticeDigest") != record.get("evidenceDigest") or index.get("deadline") != (closes, zone)):
+        return record
+    return {**record, "status": "OPEN", "deadline": deadline,
+            "localDeadline": f"{closes:%d %b %Y, %H:%M} {zone}",
+            "verifiedAt": now.isoformat(timespec="seconds"),
+            "verificationMethod": "Official World Bank notice text and exact package index agreed",
+            "packageIndexUrl": index["url"], "packageIndexResult": index["note"],
+            "packageIndexCheckedAt": now.isoformat(timespec="seconds")}
 
 
 def html_listing(payload, url, source):
@@ -939,6 +1010,8 @@ def morning_brief(report):
                           "", markdown_text(record.get("scope") or "See the official notice.")])
             if record.get("eligibilityEvidence") and record["status"] == "OPEN":
                 lines.extend(["", f"**Participation** · {markdown_text(record['eligibilityEvidence'])}"])
+            if record["status"] == "OPEN" and record.get("torStatus") and not record.get("tor"):
+                lines.extend(["", f"**TOR access** · {markdown_text(record['torStatus'])}"])
             if record.get("sourceAlert"):
                 lines.extend(["", f"**Check before acting** · {markdown_text(record['sourceAlert'])}"])
             links = [markdown_link(label, record.get(key)) for label, key in (
@@ -1022,6 +1095,15 @@ def main():
     old_records = {record["id"]: record for record in previous.get("records", [])}
     worldbank_url = next((source["url"] for source in sources if source["method"] == "worldbank"), "")
     today = (started + timedelta(hours=5, minutes=45)).date().isoformat()
+    if worldbank_url:
+        unreviewed = [item for item in candidates.values()
+                      if "_wbDeadline" in item and (item["market"], normalized(item["reference"])) not in candidate_matches
+                      and slug_url(item["notice"]) not in candidate_urls]
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            confirmed = executor.map(lambda item: verify_worldbank_candidate(
+                item, worldbank_url, countries[item["market"]], started), unreviewed)
+            for item in confirmed:
+                candidates[item["id"]] = item
     with ThreadPoolExecutor(max_workers=6) as executor:
         checks = executor.map(lambda record: (check_notice(record, candidates.values()),
                                              check_document(record["tor"]) if record.get("tor") else None,

@@ -8,6 +8,33 @@ import collect
 
 
 class MonitoringRegressionTests(unittest.TestCase):
+    def test_world_bank_open_requires_matching_package_text_and_local_deadline(self):
+        now = datetime(2026, 11, 29, tzinfo=UTC)
+        row = {"notice_status": "Published", "procurement_group": "CS", "procurement_method_code": "QCBS",
+               "notice_type": "Request for Expression of Interest", "bid_description": "Bridge design services",
+               "submission_deadline_date": "2026-12-02", "submission_deadline_time": "10:00"}
+        text = ("Consulting Services – Firm Selection. Expression of interest should be delivered "
+                "by Wednesday 2nd December 2026 at 1000hrs EAT.")
+        closes, zone = collect.worldbank_deadline(row, "KEN", text)
+        self.assertEqual(closes.isoformat(), "2026-12-02T10:00:00+03:00")
+        self.assertIsNone(collect.worldbank_deadline(row, "KEN", text.replace(" EAT", "")))
+        self.assertIsNone(collect.worldbank_deadline(row, "KEN", text + " Only local firms may apply."))
+        self.assertIsNone(collect.worldbank_deadline({**row, "submission_deadline_time": "20:26"}, "KEN", text))
+        notice = "https://example.test/official-notice"
+        record = {"notice": notice, "publication": "2026-11-28", "status": "UNVERIFIED LEAD",
+                  "evidenceDigest": collect.fingerprint(text), "_wbDeadline": [closes.isoformat(), zone]}
+        index = {"notice": (record["publication"], notice), "noticeDigest": record["evidenceDigest"],
+                 "deadline": (closes, zone), "matches": 1, "complete": True, "outcomes": [],
+                 "url": "https://example.test/exact-index", "note": "One official match."}
+        with patch("collect.watch_worldbank", return_value=index):
+            self.assertEqual(collect.verify_worldbank_candidate(dict(record), index["url"], "Kenya", now)["status"], "OPEN")
+            self.assertEqual(collect.verify_worldbank_candidate(dict(record), index["url"], "Kenya", closes)["status"], "UNVERIFIED LEAD")
+        for change in ({"noticeDigest": "changed"}, {"matches": 2}, {"deadline": None}, {"complete": False}):
+            with self.subTest(change=change), patch("collect.watch_worldbank", return_value={**index, **change}):
+                rejected = collect.verify_worldbank_candidate(dict(record), index["url"], "Kenya", now)
+                self.assertEqual(rejected["status"], "UNVERIFIED LEAD")
+                self.assertNotIn("_wbDeadline", rejected)
+
     def test_live_bhutan_firm_notice_is_verified_and_loses_open_status_without_reconfirmation(self):
         now = datetime(2026, 11, 29, 7, 30, tzinfo=UTC)
         closing = datetime(2026, 12, 4, 9, 30)
