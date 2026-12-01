@@ -1,6 +1,33 @@
 {
   "records": [
     {
+      "id": "uz-kk-roads-gis",
+      "market": "UZB",
+      "title": "Consultancy Services to Provide Geospatial Information System (GIS) Platform to Support Project Management For the Karakalpakstan and Khorezm local roads project",
+      "reference": "KKLRNP/QCBS/3.1",
+      "project": "Karakalpakstan and Khorezm Local Roads Network Reconstruction Project",
+      "projectId": "P000871",
+      "projectUrl": "https://www.aiib.org/en/projects/details/2025/approved/Uzbekistan-Karakalpakstan-and-Khorezm-Local-Roads-Network-Reconstruction-Project.html",
+      "buyer": "Avtoyulinvest Agency, Committee for Roads, Uzbekistan Ministry of Transport",
+      "funding": "AIIB",
+      "sectors": ["Roads"],
+      "status": "CLOSED",
+      "stage": "Firm QCBS",
+      "publication": "2026-11-02",
+      "deadline": "2026-12-01T16:00:00+05:00",
+      "localDeadline": "1 Dec 2026, 16:00 Tashkent time",
+      "notice": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/REOI_KK_ROADS_GIS_PLATFORM.zip",
+      "tor": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/REOI_KK_ROADS_GIS_PLATFORM.zip",
+      "torStatus": "The official ZIP contains separate REOI and Terms of Reference Word files.",
+      "scope": "Develop and deploy a multilingual GIS platform for road construction monitoring, safety, environmental and social compliance, climate risk and grievance management.",
+      "eligibility": "Eligible subject to conditions",
+      "routes": ["Direct or lead", "Joint venture", "Specialist subconsultant"],
+      "eligibilityEvidence": "The REOI's shortlisting and association clauses require relevant GIS and comparable IFI experience, with documented assignment counts. Association as a JV or subconsultancy is allowed. Each JV partner must individually meet the shortlisting criteria.",
+      "manual": "Open the project page and select the 2 November 2026 REOI. Open the published REOI and Terms of Reference in the ZIP. Confirm any re-advertisement or extension against KKLRNP/QCBS/3.1.",
+      "searchTerms": "KKLRNP/QCBS/3.1 P000871 GIS Avtoyulinvest addendum",
+      "verifiedAt": "2026-12-01"
+    },
+    {
       "id": "uz-ridp2-iva-tqa",
       "market": "UZB",
       "title": "Independent Verification Agent (IVA) and Technical Quality Assurance (TQA) for the Uzbekistan Rural Infrastructure Development Program – Phase 2",

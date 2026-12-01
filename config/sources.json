@@ -489,7 +489,7 @@
       "market": "ALL",
       "agency": "AIIB project procurement notices",
       "url": "https://www.aiib.org/en/opportunities/business/project-procurement/list.html",
-      "method": "listing",
+      "method": "aiib",
       "language": "en"
     },
     {

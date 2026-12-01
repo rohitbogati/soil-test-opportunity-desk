@@ -15,6 +15,7 @@ from pathlib import Path
 from urllib.parse import quote, urljoin, urlsplit
 from xml.etree import ElementTree
 
+import json5
 import requests
 from bs4 import BeautifulSoup
 
@@ -804,6 +805,75 @@ def read_feed(payload, source):
     return "checked", matches, f"{len(items)} feed items examined; feed retention limits coverage."
 
 
+def aiib_date(value):
+    value = re.sub(r",\s*", ", ", clean(value))
+    for format_string in ("%b %d, %Y", "%B %d, %Y"):
+        try:
+            return datetime.strptime(value, format_string).date()
+        except ValueError:
+            continue
+    return None
+
+
+def aiib_listing(page, url, source, countries, today):
+    origin = urlsplit(url).netloc
+    soup = BeautifulSoup(page, "html.parser")
+    catalog = next((urljoin(url, script["src"]) for script in soup.select("script[src]")
+                    if urlsplit(script["src"]).path.endswith("/ppo-data-all.js")), "")
+    if not catalog or urlsplit(catalog).scheme != "https" or urlsplit(catalog).netloc != origin:
+        raise ValueError("The AIIB listing did not expose its public procurement data file.")
+    payload, data_url = get(catalog)
+    data_script = re.fullmatch(r"\s*var\s+ppoData\s*=\s*(\[.*\])\s*;?\s*", payload.decode("utf-8-sig"), re.S)
+    if not data_script:
+        raise ValueError("The AIIB procurement data file no longer has the expected format.")
+    rows = json5.loads(data_script[1])
+    required = {"mb", "pj", "tp", "id", "cd", "dc", "ds"}
+    if not rows or any(not isinstance(row, dict) or not required <= row.keys() for row in rows):
+        raise ValueError("The AIIB procurement catalogue returned invalid rows.")
+    markets = {normalized(name): code for code, name in countries.items()}
+    for name, code in (("Lao PDR", "LAO"), ("Lao People's Democratic Republic", "LAO"), ("Viet Nam", "VNM")):
+        if code in countries:
+            markets[normalized(name)] = code
+    matches = []
+    screened = recent = bad_dates = unclassified = 0
+    for row in rows:
+        market = markets.get(normalized(clean(row["mb"])))
+        if not market:
+            continue
+        screened += 1
+        if clean(row["tp"]).casefold() != "request for expressions of interest":
+            continue
+        posted = aiib_date(row["id"])
+        if not posted or not today - timedelta(days=120) <= posted <= today:
+            continue
+        recent += 1
+        closes = aiib_date(row["cd"])
+        if not closes or closes < posted:
+            bad_dates += 1
+            closes = None
+        if closes and closes < today:
+            continue
+        project, description = clean(row["pj"]), clean(row["ds"])
+        sectors = classify(f"{project} {description}")
+        path = clean(row["dc"])
+        document = urljoin(url, path)
+        if not sectors:
+            unclassified += 1
+            continue
+        if (not path or urlsplit(document).scheme != "https" or urlsplit(document).netloc != origin
+                or INDIVIDUAL.search(description)):
+            continue
+        matches.append(lead(source, market, description or f"{project} — request for expressions of interest",
+                            document, sectors, project=project, funding="AIIB", publication=posted.isoformat(),
+                            stage="Request for expressions of interest", reportedDeadline=closes.isoformat() if closes else "",
+                            scope="The AIIB catalogue matches this project or assignment to the sector. Check the buyer's actual scope, eligibility and closing time in the notice.",
+                            manual="Open the linked AIIB notice or notice bundle. Check the exact package reference, participation terms, and any deadline amendment."))
+    note = (f"{len(rows)} catalogue rows parsed; {screened} in target markets. {recent} EOIs dated in the last 120 days; "
+            f"{bad_dates} with missing or inconsistent closing dates; {unclassified} current EOIs without a sector match in the catalogue. "
+            "Notice attachments and login-only documents require review.")
+    return "checked", matches, note, data_url
+
+
 def check(task, countries, now):
     source, market = task
     row = {**source, "key": source["id"] + ":" + market, "market": market,
@@ -825,6 +895,8 @@ def check(task, countries, now):
             row["resolvedUrl"] = final_url
             if source["method"] == "feed":
                 status, matches, note = read_feed(payload, source)
+            elif source["method"] == "aiib":
+                status, matches, note, row["catalogUrl"] = aiib_listing(payload, final_url, source, countries, now.date())
             elif source["method"] == "kenya_housing":
                 status, matches, note = kenya_housing_listing(payload, final_url, source, now.date())
             else:
@@ -923,11 +995,13 @@ def describe(source):
         "epads": "Federal open procurement table filtered to consultancy",
         "ppra_epms": "Federal PPRA tender table filtered to consultancy",
         "bhutan_egp": "Public live service search and original e-GP notices",
+        "aiib": "AIIB public procurement catalogue linked from its listing",
         "portal": "Portal access probe", "agency": "Agency access probe",
         "discovery": "Discovery only", "feed": "Public RSS or Atom",
     }[source["method"]]
     source["pagination"] = {"worldbank": "50 per page by country; up to six pages", "bppa": "Up to four pages",
                             "feed": "Current feed payload", "listing": "First page only",
+                            "aiib": "Full data file; target-market EOI review window of 120 days",
                             "kenya_housing": "Tender cards in the current public listing",
                             "epads": "Up to five federal consultancy listing pages",
                             "ppra_epms": "Up to five PPRA consultancy listing pages",
@@ -1212,7 +1286,7 @@ def main():
                 "amendmentSummary", "additional", "eligibilityEvidence", "torStatus"))
     export_csv(output / "coverage.csv", coverage, {**countries, "ALL": "Shared sources"},
                ("market", "agency", "url", "access", "language", "pagination", "attachments", "amendments", "sourceGuide", "manualPath",
-                "lastAttempted", "lastSuccessful", "result", "matched", "limitation"))
+                "lastAttempted", "lastSuccessful", "result", "matched", "limitation", "catalogUrl"))
     (output / "morning-brief.md").write_text(morning_brief(report), encoding="utf-8")
     print(counts, flush=True)
 

@@ -1,6 +1,6 @@
 import json
 import unittest
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from unittest.mock import patch
 
 import requests
@@ -9,6 +9,31 @@ import collect
 
 
 class MonitoringRegressionTests(unittest.TestCase):
+    def test_aiib_reads_public_catalogue_and_keeps_unverified_notice_separate(self):
+        url = "https://www.aiib.org/list.html"
+        catalog = "https://www.aiib.org/data/ppo-data-all.js?t=4"
+        page = b'<script src="/data/ppo-data-all.js?t=4"></script>'
+        data = b'''var ppoData = [
+            {mb:"Viet Nam",pj:"Rural road project",tp:"Request for Expressions of Interest",id:"Nov 20, 2026",
+             cd:"Dec 9,2026",dc:"/docs/roads.pdf",ds:"Detailed engineering design",},
+            {mb:"Uzbekistan",pj:"Rural infrastructure",tp:"Request for Expressions of Interest",id:"Nov 20, 2026",
+             cd:"Jan 9,2026",dc:"/docs/infrastructure.pdf",ds:"",},
+            {mb:"Cambodia",pj:"Drinking water systems",tp:"Specific Procurement Notice",id:"Nov 20, 2026",
+             cd:"Dec 9,2026",dc:"/docs/works.pdf",ds:"Construction works",},
+        ];'''
+        source = {"id": "aiib", "agency": "AIIB"}
+        countries = {"VNM": "Vietnam", "UZB": "Uzbekistan", "KHM": "Cambodia"}
+        with patch("collect.get", return_value=(data, catalog)) as get:
+            status, [record], note, data_url = collect.aiib_listing(page, url, source, countries, date(2026, 12, 1))
+        get.assert_called_once_with(catalog)
+        self.assertEqual((status, data_url), ("checked", catalog))
+        self.assertEqual(record["market"], "VNM")
+        self.assertEqual(record["status"], "UNVERIFIED LEAD")
+        self.assertEqual(record["reportedDeadline"], "2026-12-09")
+        self.assertIn("1 with missing or inconsistent closing dates", note)
+        with self.assertRaisesRegex(ValueError, "did not expose"):
+            collect.aiib_listing(b"<html></html>", url, source, countries, date(2026, 12, 1))
+
     def test_curated_world_bank_notice_checks_indexed_deadline_even_without_discovery_candidate(self):
         record = {"apiNoticeId": "OP42", "additional": "https://example.test/api", "deadline": "2026-12-09T16:00:00+05:00",
                   "marker": "16:00 (Tashkent time) on 9 December 2026"}

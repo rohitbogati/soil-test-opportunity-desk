@@ -207,6 +207,7 @@ function coverage(mode) {
       rows.map(row => '<tr><td>' + link(row.agency, row.url) + '<span class="reference">' + e(row.access + " · " + row.language) +
         '</span><details><summary>Source details</summary><p>' + e(row.pagination) + '</p><p>' + e(row.attachments) + '</p><p>' + e(row.amendments) +
         '</p>' + (row.manualPath ? '<p>' + e(row.manualPath) + '</p>' : '') + link("Official access guide", row.sourceGuide) +
+        link("Official data catalogue", row.catalogUrl) +
         '</details></td><td>' + e(country(row.market)) + '</td><td>' + badge(row.result) + '<span class="reference">' + e(row.limitation) +
         '</span></td><td>' + e(date(row.lastAttempted)) + '<span class="reference">Checked ' + e(date(row.lastSuccessful)) + '</span></td></tr>').join("") +
       '</tbody></table></div>';
