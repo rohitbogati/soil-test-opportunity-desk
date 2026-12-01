@@ -15,6 +15,25 @@
   },
   "sources": [
     {
+      "id": "s85",
+      "market": "PAK",
+      "agency": "Pakistan Railways public tender notices",
+      "url": "https://pakrail.gov.pk/tenders/index.aspx",
+      "method": "pakistan_railways",
+      "language": "en",
+      "manualPath": "Open Latest Tenders, search the package reference, and open the newest matching entry. Some downloads require details and a verification code."
+    },
+    {
+      "id": "s86",
+      "market": "ALL",
+      "agency": "ADB CMS consulting shortlist",
+      "url": "https://cmsshortlist.adb.org/",
+      "method": "portal",
+      "language": "en",
+      "sourceGuide": "https://www.adb.org/business/how-to/where-can-i-find-list-shortlisted-consulting-firms",
+      "manualPath": "Open Shortlisted Firms and search the exact project or consultancy reference. Use the shortlist and current selection stage to assess possible partner routes."
+    },
+    {
       "id": "s84",
       "market": "PAK",
       "agency": "Federal PPRA EPMS consultancy notices",
@@ -482,7 +501,9 @@
       "agency": "ADB CMS Consulting Opportunities",
       "url": "https://www.adb.org/rss/adbbo.asp",
       "method": "listing",
-      "language": "en"
+      "language": "en",
+      "sourceGuide": "https://www.adb.org/documents/using-consultant-management-system-cms-quick-reference-guides-individuals-firms",
+      "manualPath": "Open CSRN in a browser, choose Firm, and search the project or package reference. Open View CSRN and check the deadline and latest attachments."
     },
     {
       "id": "s56",

@@ -352,6 +352,8 @@ def verify_worldbank_candidate(record, url, country, now):
 
 def html_listing(payload, url, source):
     soup = BeautifulSoup(payload, "html.parser")
+    if len(payload) < 4096 and soup.select_one('script[src^="/_Incapsula_Resource?"]'):
+        return "blocked", [], "The portal returned an access challenge. Use the official browser search for notice rows."
     if soup.title and re.search(r"just a moment|access denied|verify you are human|page not found|attention required|forbidden", soup.title.get_text(" ", strip=True), re.I):
         raise ValueError("Access challenge or unavailable page")
     main = soup.find("main") or soup.find(id="content") or soup.body
@@ -525,6 +527,63 @@ def pakistan_lead(source, title, url, sectors, reference, **fields):
     if re.fullmatch(r"P\d+", reference):
         candidate["id"] = "lead-" + fingerprint(f"pakistan-federal|{reference}")[:16]
     return candidate
+
+
+def pakistan_railways_listing(source, today):
+    candidates, visited = {}, set()
+    for page in range(1, 5):
+        payload, url = get(source["url"], {"pno": page})
+        soup = BeautifulSoup(payload, "html.parser")
+        rows = [row for row in soup.select("tr")
+                if row.find("a", href=re.compile(r"^TenderDetails\.aspx\?ID=\d+$", re.I))]
+        if not rows:
+            raise ValueError("Pakistan Railways did not return tender listing rows.")
+        fresh = 0
+        for row in rows:
+            cells = row.find_all("td", recursive=False)
+            if len(cells) != 3 or not cells[0].h4:
+                continue
+            link = row.find("a", href=re.compile(r"^TenderDetails\.aspx\?ID=\d+$", re.I))
+            target = urljoin(url, link["href"])
+            if target in visited:
+                continue
+            visited.add(target)
+            fresh += 1
+            title = clean(cells[0].h4.get_text(" ", strip=True))
+            details = clean(cells[0].get_text(" ", strip=True))
+            reference = re.search(r"\bpackage\s*(?:no\.?|number)\s*:?\s*([\w./-]+)", details, re.I)
+            if not reference:
+                continue
+            ref = reference[1]
+            if not CONSULT.search(details) and not re.search(r"[/\-]cons(?:ultancy)?[/\-]", ref, re.I):
+                continue
+            try:
+                published, closes = (datetime.strptime(clean(cell.get_text(" ", strip=True)), "%d %B, %Y").date()
+                                     for cell in cells[1:])
+            except ValueError:
+                continue
+            if published > today or closes < published:
+                continue
+            key = normalized(ref)
+            previous = candidates.get(key)
+            if previous and previous["publication"] > published.isoformat():
+                continue
+            sectors = pakistan_sectors(details)
+            if not sectors and not re.search(r"\brailways?\b|\brailway\s+bridge", details, re.I):
+                continue
+            if previous and previous["publication"] == published.isoformat() and target != previous["notice"]:
+                previous["corroboratingDates"] = sorted(set(previous["corroboratingDates"] + [closes.isoformat()]))
+                continue
+            candidates[key] = lead(
+                source, source["market"], title, target, sectors, identity=key, reference=ref,
+                funding="", publication=published.isoformat(), reportedDeadline=closes.isoformat(),
+                stage="Buyer consultancy listing", corroboratingDates=[closes.isoformat()], _corroborationOnly=not sectors,
+                evidenceDigest=fingerprint(f"{target}|{details}|{closes.isoformat()}"),
+                scope="Pakistan Railways consultancy listing. Confirm the assignment scope, firm participation and latest deadline in the documents.",
+                manual=f"Open the buyer listing and check all entries for {ref}. Use the official notice and latest corrigendum to verify the submission date and time.")
+        if not fresh:
+            raise ValueError("Pakistan Railways returned a tender page already examined.")
+    return "checked", list(candidates.values()), f"{len(visited)} notices screened across four pages. Supporting downloads may require a verification form."
 
 
 def epads_listing(source, today):
@@ -888,6 +947,8 @@ def check(task, countries, now):
             status, matches, note = epads_listing(source, now.date())
         elif source["method"] == "ppra_epms":
             status, matches, note = ppra_listing(source, now.date())
+        elif source["method"] == "pakistan_railways":
+            status, matches, note = pakistan_railways_listing(source, now.date())
         elif source["method"] == "bhutan_egp":
             status, matches, note = bhutan_listing(source)
         else:
@@ -912,7 +973,8 @@ def check(task, countries, now):
         status, matches, note = "failed", [], "Network connection failed or timed out."
     except (requests.RequestException, ValueError, ElementTree.ParseError) as exc:
         status, matches, note = "failed", [], clean(exc)[:220]
-    row.update(result=status, limitation=note, matched=sum("event" not in record for record in matches))
+    row.update(result=status, limitation=note, matched=sum(
+        "event" not in record and not record.get("_corroborationOnly") for record in matches))
     return row, matches
 
 
@@ -994,6 +1056,7 @@ def describe(source):
         "kenya_housing": "Public department tender cards and document links",
         "epads": "Federal open procurement table filtered to consultancy",
         "ppra_epms": "Federal PPRA tender table filtered to consultancy",
+        "pakistan_railways": "Pakistan Railways public tender table, grouped by package reference",
         "bhutan_egp": "Public live service search and original e-GP notices",
         "aiib": "AIIB public procurement catalogue linked from its listing",
         "portal": "Portal access probe", "agency": "Agency access probe",
@@ -1005,6 +1068,7 @@ def describe(source):
                             "kenya_housing": "Tender cards in the current public listing",
                             "epads": "Up to five federal consultancy listing pages",
                             "ppra_epms": "Up to five PPRA consultancy listing pages",
+                            "pakistan_railways": "First four buyer listing pages",
                             "bhutan_egp": "Up to five pages of public live service results"}.get(source["method"], "Manual or unconfirmed")
     source["attachments"] = "Verify documents in exact notice or procurement portal."
     source["amendments"] = "Look up package reference on the buyer's listing and designated donor portal."
@@ -1264,7 +1328,8 @@ def main():
                 if item["status"] == "OPEN" and ("differs" in alert or "missing" in alert):
                     item["status"] = "UNVERIFIED LEAD"
     records = curated + [item for item in candidates.values()
-                         if (item["market"], normalized(item.get("reference", ""))) not in candidate_matches
+                         if not item.pop("_corroborationOnly", False)
+                         and (item["market"], normalized(item.get("reference", ""))) not in candidate_matches
                          and slug_url(item["notice"]) not in candidate_urls
                          and (item.get("officialOutcome") or item["status"] == "CLOSED" or package_key(item) in outcomes
                               or not item.get("reportedDeadline") or item["reportedDeadline"] >= today)]

@@ -9,6 +9,30 @@ import collect
 
 
 class MonitoringRegressionTests(unittest.TestCase):
+    def test_pakistan_railways_uses_latest_listing_for_an_amended_package(self):
+        first = '<tr><td><h4>Consultancy for construction supervision</h4><p>Pakistan Railways Package No. PR/ML-1/Cons-1</p>'
+        def page(ticket, publication, deadline):
+            return (f'<table>{first}<a href="TenderDetails.aspx?ID={ticket}">View Details</a></td>'
+                    f'<td>{publication}</td><td>{deadline}</td></tr></table>').encode()
+        url = "https://pakrail.gov.pk/tenders/index.aspx"
+        source = {"id": "rail", "agency": "Pakistan Railways", "market": "PAK", "url": url}
+        pages = [(page(100, "20 November, 2026", "17 January, 2027"), url),
+                 (page(99, "16 October, 2026", "22 November, 2026"), url),
+                 (page(98, "18 September, 2026", "21 October, 2026"), url),
+                 (page(97, "20 June, 2026", "20 August, 2026"), url)]
+        with patch("collect.get", side_effect=pages):
+            outcome, [row], note = collect.pakistan_railways_listing(source, date(2026, 12, 1))
+        self.assertEqual(outcome, "checked")
+        self.assertIn("4 notices screened", note)
+        self.assertEqual(row["reference"], "PR/ML-1/Cons-1")
+        self.assertEqual(row["corroboratingDates"], ["2027-01-17"])
+        self.assertTrue(row["_corroborationOnly"])
+
+    def test_adb_challenge_is_counted_as_blocked(self):
+        page = b'<html><script src="/_Incapsula_Resource?example"></script></html>'
+        result, rows, _ = collect.html_listing(page, "https://example.test", {"method": "portal"})
+        self.assertEqual((result, rows), ("blocked", []))
+
     def test_aiib_reads_public_catalogue_and_keeps_unverified_notice_separate(self):
         url = "https://www.aiib.org/list.html"
         catalog = "https://www.aiib.org/data/ppo-data-all.js?t=4"
