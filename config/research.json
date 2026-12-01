@@ -507,6 +507,13 @@
   ],
   "exclusions": [
     {
+      "market": "PAK",
+      "title": "Pakistan Railways weak bridges soil investigations and bridge inspection",
+      "reference": "TS0000081433E",
+      "reason": "PPRA classifies this procurement as Local. Paragraph 1 of the attached signed advertisement requires sales and income tax clearance and an active Federal Board of Revenue taxpayer listing. The advertisement gives no foreign-firm or JV route. Its package table contains two soil investigations and one bridge inspection.",
+      "url": "https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000081433E"
+    },
+    {
       "market": "BTN",
       "title": "Dungsam Chhu Riverfront Development – detailed design",
       "reference": "SJT/Pro04/2026-2027/SRP002",
