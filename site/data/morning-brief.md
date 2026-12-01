@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 30 Nov 2026 at 14:40 Nepal time.
+Latest collection completed 01 Dec 2026 at 17:27 Nepal time.
 
-**Coverage** · 95 checks attempted across 84 registered listings and entry points. 11 distinct sources yielded searchable material, and 43 checks failed or were blocked.
+**Coverage** · 95 checks attempted across 84 registered listings and entry points. 13 distinct sources yielded searchable material, and 40 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -60,8 +60,6 @@ Independent design verification and civil works supervision of three bridges ove
 
 **Participation** · IsDB REOI, shortlisting criteria and association paragraphs. International shortlist. Comparable long-span steel tied arch bridges and MDB design-build contract experience. Lead and JV partner experience is scored. Subconsultants may participate, with experience excluded from scoring.
 
-**Check before acting** · The second official publication changed. Check its corrigendum section.
-
 [Official notice](<https://www.isdb.org/project-procurement/tenders/2026/eoi/consulting-services-proof-checking-and-civil-works-supervision-consultancy-nitai>) · [TOR](<https://drive.usercontent.google.com/download?id=1tM4XS6byeH7Jj-0kh5iIW2uLcDHTNTE4&export=download>) · [Parent project](<https://www.isdb.org/project-procurement/node/4269>)
 
 ### Bangladesh · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1
@@ -71,8 +69,6 @@ Independent design verification and civil works supervision of three bridges ove
 Independent design review, civil works supervision and contract management for two long-span bridges over 48 months.
 
 **Participation** · IsDB REOI, shortlisting criteria and association paragraphs. International shortlist. Comparable extradosed or cable-stayed bridges, FIDIC Yellow Book or equivalent and MDB experience, technical and financial capacity. The lead and JV firms' experience is scored. Subconsultants may participate, with experience excluded from scoring.
-
-**Check before acting** · The second official publication changed. Check its corrigendum section.
 
 [Official notice](<https://www.isdb.org/project-procurement/node/4347>) · [TOR](<https://drive.usercontent.google.com/download?id=1txjMbVM7YXSOgKMX2HPrT0-nGYpafM69&export=download>) · [Parent project](<https://www.isdb.org/project-procurement/node/4269>)
 
@@ -170,8 +166,17 @@ Engineering, project monitoring, supervision, and contract management for a wate
 
 [Official notice](<https://drive.usercontent.google.com/download?id=13AXOlviPBotf6AeLMnWLCuBVRVaDrzFK&export=download>) · [Parent project](<https://www.adb.org/projects/52246-001/main>)
 
+### Pakistan · TENDER FOR SOIL INVESTIGATION FOR REHABILITATION &amp; STRENGTHENING
+
+**UNVERIFIED LEAD** · 12 Dec 2026 11:00 AM as published by PPRA
+
+Federal PPRA consultancy notice. Review the exact scope and participation terms in the bidding document. PPRA labels the procurement Local.
+
+[Official notice](<https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000081433E>)
+
 
 ## Changes since the previous collection
 
-- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Nitai Bridge, Ganeshwari Bridge and Mahadev Bridge, Package-C2 · sourceAlert, corroboratingDigest [OPEN]
-- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1 · sourceAlert, corroboratingDigest [OPEN]
+- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Nitai Bridge, Ganeshwari Bridge and Mahadev Bridge, Package-C2 · sourceAlert [OPEN]
+- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1 · sourceAlert [OPEN]
+- Added · TENDER FOR SOIL INVESTIGATION FOR REHABILITATION &amp; STRENGTHENING [UNVERIFIED LEAD]
