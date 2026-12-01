@@ -1,6 +1,6 @@
 # Soil Test Opportunity Desk
 
-A public register of international engineering consultancy opportunities for Soil Test. The collector queries procurement sources and updates a static, filterable dashboard. The default branch configures GitHub Actions to run independently each day at approximately 06:17 Nepal time and save refreshed data in `site/data`.
+A public register of international engineering consultancy opportunities for Soil Test. The collector queries procurement sources and updates a static, filterable dashboard. The default branch schedules GitHub Actions for 06:17 Nepal time, with backup slots at 07:38 and 09:06. A scheduled run skips collection when the default branch already has a completed run for that Nepal calendar day. GitHub may delay scheduled events, so the dashboard flags older results and shows the actual collection time. Use **Run workflow** to request an immediate refresh. The refreshed data is saved in `site/data`.
 
 [Read the latest morning brief](site/data/morning-brief.md) · [Download the opportunity register](site/data/opportunities.csv) · [Check the coverage log](site/data/coverage.csv)
 

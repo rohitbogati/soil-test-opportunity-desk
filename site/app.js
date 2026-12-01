@@ -8,6 +8,9 @@ const filters = {tab: "Open", q: "", market: "", sector: "", route: "", tor: ""}
 const nepalDate = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kathmandu"
 });
+const nepalDay = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "medium", timeZone: "Asia/Kathmandu"
+});
 const escapes = {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"};
 const e = value => String(value ?? "").replace(/[&<>"']/g, token => escapes[token]);
 const klass = value => String(value).toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -67,10 +70,13 @@ function opportunities(mode) {
   if (mode === "upcoming") filters.tab = "Upcoming";
   if (mode === "open" || mode === "closing") filters.tab = "Open";
   const values = collection => [...new Set(collection)].sort().map(value => [value, value]);
+  const finished = Date.parse(data.run.finished);
+  const current = Number.isFinite(finished) && nepalDay.format(finished) === nepalDay.format(Date.now());
+  const freshness = current ? "" : '<p class="callout" role="status">Today’s Nepal-time collection has yet to finish. Showing the latest available results.</p>';
   main.innerHTML = hero("Procurement monitoring", "Engineering opportunities",
     "Firm consultancies, upcoming packages and official documents across " + Object.keys(data.countries).length + " target markets.",
     '<div class="metadata"><strong>Latest collection run</strong>' + e(date(data.run.finished)) + '</div>') +
-    metricPanel() + '<section class="panel"><div class="tools"><h2>Opportunity register</h2>' +
+    freshness + metricPanel() + '<section class="panel"><div class="tools"><h2>Opportunity register</h2>' +
     '<a class="button" href="data/opportunities.csv" download>Export full register</a></div>' +
     '<div class="group" aria-label="Procurement status">' + stages.map(tab =>
       '<button type="button" class="tab" data-stage="' + e(tab) + '" aria-pressed="' + (filters.tab === tab) + '">' + e(tab) + '</button>').join("") +
