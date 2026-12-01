@@ -1,3 +1,4 @@
+import json
 import unittest
 from datetime import UTC, datetime
 from unittest.mock import patch
@@ -8,6 +9,18 @@ import collect
 
 
 class MonitoringRegressionTests(unittest.TestCase):
+    def test_curated_world_bank_notice_checks_indexed_deadline_even_without_discovery_candidate(self):
+        record = {"apiNoticeId": "OP42", "additional": "https://example.test/api", "deadline": "2026-12-09T16:00:00+05:00",
+                  "marker": "16:00 (Tashkent time) on 9 December 2026"}
+        row = {"id": "OP42", "notice_status": "Published", "notice_text": record["marker"],
+               "submission_deadline_date": "2026-12-08T00:00:00Z"}
+        for date, should_alert in (("2026-12-08T00:00:00Z", True), ("2026-12-09T00:00:00Z", False)):
+            payload = json.dumps({"procnotices": [{**row, "submission_deadline_date": date}]}).encode()
+            with patch("collect.get", return_value=(payload, record["additional"])):
+                digest, alert = collect.check_notice(record)
+            self.assertTrue(digest)
+            self.assertEqual(bool(alert), should_alert)
+
     def test_world_bank_open_requires_matching_package_text_and_local_deadline(self):
         now = datetime(2026, 11, 29, tzinfo=UTC)
         row = {"notice_status": "Published", "procurement_group": "CS", "procurement_method_code": "QCBS",

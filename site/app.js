@@ -148,6 +148,7 @@ function detail(record) {
     ["Package reference", record.reference], ["Procurement stage", record.stage], ["Published", record.publication],
     ["Buyer deadline", record.localDeadline ?? (record.reportedDeadline ? record.reportedDeadline + " (reported)" : null)],
     ["Nepal time", record.deadline ? date(record.deadline) : null],
+    ["Deadline amendment", record.amendmentSummary],
     ["Planned milestone", record.forecast],
     ["Firm eligibility", record.eligibility], ["Participation routes", record.routes?.join(", ")],
     ["Eligibility evidence", record.eligibilityEvidence], ["TOR access", record.torStatus],
@@ -216,7 +217,7 @@ function coverage(mode) {
 
 function changes() {
   const fieldNames = {status: "Status", deadline: "Deadline", reportedDeadline: "Reported deadline", notice: "Notice link",
-    tor: "TOR link", documentDigest: "TOR contents", noticeDigest: "Notice contents", evidenceDigest: "Indexed notice text", sourceAlert: "Source alert", linkedNotice: "Linked EOI", corroboratingDigest: "Second official publication", officialOutcome: "Official award or cancellation notice"};
+    amendmentSummary: "Deadline amendment", tor: "TOR link", documentDigest: "TOR contents", noticeDigest: "Notice contents", evidenceDigest: "Indexed notice text", sourceAlert: "Source alert", linkedNotice: "Linked EOI", corroboratingDigest: "Second official publication", officialOutcome: "Official award or cancellation notice"};
   main.innerHTML = hero("Monitoring log", "Changes since the previous check", "Changes are based on saved runs and official documents where accessible.") +
     '<section class="panel coverage"><h2>Latest changes</h2>' +
     (data.changes.length ? '<ul class="history">' + data.changes.map(change =>

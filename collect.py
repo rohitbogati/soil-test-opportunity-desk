@@ -854,7 +854,7 @@ def active_status(record, now):
 def compare(previous, records):
     old = {record["id"]: record for record in previous}
     changes = []
-    fields = ("status", "deadline", "reportedDeadline", "notice", "tor", "documentDigest",
+    fields = ("status", "deadline", "reportedDeadline", "amendmentSummary", "notice", "tor", "documentDigest",
               "noticeDigest", "evidenceDigest", "sourceAlert", "linkedNotice", "corroboratingDigest", "officialOutcome")
     for record in records:
         before = old.get(record["id"])
@@ -878,9 +878,8 @@ def check_document(url):
     return None
 
 
-def check_notice(record, current_candidates):
+def check_notice(record):
     if record.get("apiNoticeId"):
-        candidate = next((item for item in current_candidates if item["notice"] == record["notice"]), None)
         try:
             payload, _ = get(record["additional"])
             rows = json.loads(payload).get("procnotices") or []
@@ -893,7 +892,8 @@ def check_notice(record, current_candidates):
                 return digest, "The indexed publication status differs from the reviewed notice."
             if record["marker"].casefold() not in contents.casefold():
                 return digest, "The reviewed closing text is missing from the current notice. Check for a revision."
-            if candidate and candidate.get("reportedDeadline") != record.get("deadline", "")[:10]:
+            indexed_date = clean(row.get("submission_deadline_date"))[:10]
+            if indexed_date != record.get("deadline", "")[:10]:
                 return digest, "The indexed closing date differs from the reviewed REOI. Check the current notice."
             return digest, None
         except (requests.RequestException, ValueError):
@@ -1008,6 +1008,8 @@ def morning_brief(report):
             lines.extend([f"### {country} · {title}", "",
                           f"**{status}** · {markdown_text(timing)}",
                           "", markdown_text(record.get("scope") or "See the official notice.")])
+            if record.get("amendmentSummary"):
+                lines.extend(["", f"**Deadline amendment** · {markdown_text(record['amendmentSummary'])}"])
             if record.get("eligibilityEvidence") and record["status"] == "OPEN":
                 lines.extend(["", f"**Participation** · {markdown_text(record['eligibilityEvidence'])}"])
             if record["status"] == "OPEN" and record.get("torStatus") and not record.get("tor"):
@@ -1105,7 +1107,7 @@ def main():
             for item in confirmed:
                 candidates[item["id"]] = item
     with ThreadPoolExecutor(max_workers=6) as executor:
-        checks = executor.map(lambda record: (check_notice(record, candidates.values()),
+        checks = executor.map(lambda record: (check_notice(record),
                                              check_document(record["tor"]) if record.get("tor") else None,
                                              watch_worldbank(record, worldbank_url, countries.get(record["market"], ""), today)
                                              if worldbank_url else None), curated)
@@ -1206,7 +1208,8 @@ def main():
     export_csv(output / "opportunities.csv", records, countries,
                ("id", "market", "title", "project", "reference", "scope", "buyer", "funding", "status",
                 "publication", "deadline", "localDeadline", "reportedDeadline", "eligibility", "priority",
-                "notice", "tor", "projectUrl", "searchTerms", "manual", "verifiedAt"))
+                "notice", "tor", "projectUrl", "searchTerms", "manual", "verifiedAt",
+                "amendmentSummary", "additional", "eligibilityEvidence", "torStatus"))
     export_csv(output / "coverage.csv", coverage, {**countries, "ALL": "Shared sources"},
                ("market", "agency", "url", "access", "language", "pagination", "attachments", "amendments", "sourceGuide", "manualPath",
                 "lastAttempted", "lastSuccessful", "result", "matched", "limitation"))
