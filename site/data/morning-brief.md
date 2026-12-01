@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 01 Dec 2026 at 17:31 Nepal time.
+Latest collection completed 01 Dec 2026 at 17:39 Nepal time.
 
-**Coverage** · 95 checks attempted across 84 registered listings and entry points. 13 distinct sources yielded searchable material, and 40 checks failed or were blocked.
+**Coverage** · 95 checks attempted across 84 registered listings and entry points. 12 distinct sources yielded searchable material, and 42 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -29,6 +29,18 @@ Project implementation supervision for the climate-resilient road network improv
 **TOR access** · ADB CMS attachment could not be verified
 
 [Official notice](<https://www.adb.org/node/1189466>) · [Parent project](<https://www.adb.org/projects/59254-001/main>)
+
+### Uzbekistan · Independent Verification Agent (IVA) and Technical Quality Assurance (TQA) for the Uzbekistan Rural Infrastructure Development Program – Phase 2
+
+**OPEN** · 9 Dec 2026, 16:00 Tashkent time (09 Dec 2026, 16:45 Nepal time)
+
+Independent verification of disbursement-linked results and technical quality audits of infrastructure designs and completed works. The World Bank appraisal describes rural roads, water and sanitation among eligible infrastructure under the program. TOR §§3.3.1–3.3.3 assign laboratory testing to the existing certification chain.
+
+**Deadline amendment** · World Bank notice OP00477175 records an extension from 23 Nov to 9 Dec 2026, both at 16:00 Tashkent time. The AIIB publication confirms the revised date and zone.
+
+**Participation** · REOI pp. 2–3 screens for comparable results verification, infrastructure quality assurance and financial capacity. TOR §8, pp. 21–22, requires an international firm or association with Uzbekistan field and survey capacity, which may come from a national partner. The international infrastructure QA lead needs a relevant master's degree and 15 years of experience. The TOR reserves several other positions for national experts. A standalone subconsulting route is unverified.
+
+[Official notice](<https://www.aiib.org/en/opportunities/business/project-procurement/_download/Uzbekistan/REQUEST-FOR-EXPRESSIONS-OF-INTEREST-RIDP-II-QCBS-01.pdf>) · [TOR](<https://docs.google.com/document/d/1z0gx5WBQwMp2Z6sL_r4a0x390oMLh5Pn/export?format=pdf>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P509427>)
 
 ### Uzbekistan · Project Appraisal Document for the Reconstruction and Modernization of the Talimarjan-Muborak Drinking Water Supply System Project
 
@@ -169,4 +181,4 @@ Engineering, project monitoring, supervision, and contract management for a wate
 
 ## Changes since the previous collection
 
-No changes recorded.
+- Added · Independent Verification Agent (IVA) and Technical Quality Assurance (TQA) for the Uzbekistan Rural Infrastructure Development Program – Phase 2 [OPEN]
