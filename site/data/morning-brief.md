@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 01 Dec 2026 at 17:44 Nepal time.
+Latest collection completed 01 Dec 2026 at 17:51 Nepal time.
 
-**Coverage** · 95 checks attempted across 84 registered listings and entry points. 13 distinct sources yielded searchable material, and 40 checks failed or were blocked.
+**Coverage** · 97 checks attempted across 86 registered listings and entry points. 14 distinct sources yielded searchable material, and 43 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -83,6 +83,18 @@ Independent design review, civil works supervision and contract management for t
 **Participation** · IsDB REOI, shortlisting criteria and association paragraphs. International shortlist. Comparable extradosed or cable-stayed bridges, FIDIC Yellow Book or equivalent and MDB experience, technical and financial capacity. The lead and JV firms' experience is scored. Subconsultants may participate, with experience excluded from scoring.
 
 [Official notice](<https://www.isdb.org/project-procurement/node/4347>) · [TOR](<https://drive.usercontent.google.com/download?id=1txjMbVM7YXSOgKMX2HPrT0-nGYpafM69&export=download>) · [Parent project](<https://www.isdb.org/project-procurement/node/4269>)
+
+### Pakistan · Project Management and Construction Supervision Consultant
+
+**OPEN** · 17 Jan 2027, 23:59 Manila time (ADB CMS) (17 Jan 2027, 21:44 Nepal time)
+
+Project management and construction supervision for roughly 480 km of the ML-1 railway. TOR pp. 43, 46, 51, 59–60 identify bridge engineers and geotechnical staff. The scope includes oversight of bridge, culvert, embankment and drainage work.
+
+**Deadline amendment** · Corrigendum No. 2 extends 22 Nov 2026 to 17 Jan 2027 and changes eligibility to universal procurement. The Pakistan Railways listing confirms the revised date. The original notice and ADB CMS govern Manila time.
+
+**Participation** · Corrigendum No. 2 para 3 admits firms, JV partners, associates, subconsultants and experts of all countries. Original REOI paras 4–5 emphasise comparable rail delivery and FIDIC contract administration and require ADB CMS registration for the applicant and proposed associates, JV partners and subconsultants.
+
+[Official notice](<https://www.aiib.org/en/opportunities/business/project-procurement/_download/pakistan/REOI.zip>) · [TOR](<https://www.aiib.org/en/opportunities/business/project-procurement/_download/pakistan/REOI.zip>) · [Parent project](<https://www.adb.org/projects/60009-001/main>)
 
 
 ## Upcoming packages and project pipeline
@@ -181,4 +193,4 @@ Engineering, project monitoring, supervision, and contract management for a wate
 
 ## Changes since the previous collection
 
-- Added · Consultancy Services to Provide Geospatial Information System (GIS) Platform to Support Project Management For the Karakalpakstan and Khorezm local roads project [CLOSED]
+- Added · Project Management and Construction Supervision Consultant [OPEN]
