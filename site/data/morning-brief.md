@@ -1,6 +1,6 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 01 Dec 2026 at 17:27 Nepal time.
+Latest collection completed 01 Dec 2026 at 17:31 Nepal time.
 
 **Coverage** · 95 checks attempted across 84 registered listings and entry points. 13 distinct sources yielded searchable material, and 40 checks failed or were blocked.
 
@@ -166,17 +166,7 @@ Engineering, project monitoring, supervision, and contract management for a wate
 
 [Official notice](<https://drive.usercontent.google.com/download?id=13AXOlviPBotf6AeLMnWLCuBVRVaDrzFK&export=download>) · [Parent project](<https://www.adb.org/projects/52246-001/main>)
 
-### Pakistan · TENDER FOR SOIL INVESTIGATION FOR REHABILITATION &amp; STRENGTHENING
-
-**UNVERIFIED LEAD** · 12 Dec 2026 11:00 AM as published by PPRA
-
-Federal PPRA consultancy notice. Review the exact scope and participation terms in the bidding document. PPRA labels the procurement Local.
-
-[Official notice](<https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000081433E>)
-
 
 ## Changes since the previous collection
 
-- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Nitai Bridge, Ganeshwari Bridge and Mahadev Bridge, Package-C2 · sourceAlert [OPEN]
-- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1 · sourceAlert [OPEN]
-- Added · TENDER FOR SOIL INVESTIGATION FOR REHABILITATION &amp; STRENGTHENING [UNVERIFIED LEAD]
+No changes recorded.
