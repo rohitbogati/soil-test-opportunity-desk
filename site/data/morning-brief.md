@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 01 Dec 2026 at 17:39 Nepal time.
+Latest collection completed 01 Dec 2026 at 17:44 Nepal time.
 
-**Coverage** · 95 checks attempted across 84 registered listings and entry points. 12 distinct sources yielded searchable material, and 42 checks failed or were blocked.
+**Coverage** · 95 checks attempted across 84 registered listings and entry points. 13 distinct sources yielded searchable material, and 40 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -181,4 +181,4 @@ Engineering, project monitoring, supervision, and contract management for a wate
 
 ## Changes since the previous collection
 
-- Added · Independent Verification Agent (IVA) and Technical Quality Assurance (TQA) for the Uzbekistan Rural Infrastructure Development Program – Phase 2 [OPEN]
+- Added · Consultancy Services to Provide Geospatial Information System (GIS) Platform to Support Project Management For the Karakalpakstan and Khorezm local roads project [CLOSED]
