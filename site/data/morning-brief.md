@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 01 Dec 2026 at 17:51 Nepal time.
+Latest collection completed 02 Dec 2026 at 11:51 Nepal time.
 
-**Coverage** · 97 checks attempted across 86 registered listings and entry points. 14 distinct sources yielded searchable material, and 43 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 43 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -174,11 +174,83 @@ Matched text in an official listing. Review the notice, latest amendment and fir
 
 [Official notice](<https://www.transport.gov.lk/web/images/pdf/Consultancy_Service_for_Design_and_Resident_Supervision_of_the_Road_Improvements_of_Support_to_Colombo_Urban_Regeneration_Project_SCURP_R1_5.pdf>)
 
+### Kenya · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR JUJA MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II)
+
+**UNVERIFIED LEAD** · 08 Dec 2026, 12:00 Kenya time, as listed
+
+County consultancy scope identified in the original EOI, PDF pp. 3.
+
+**Participation** · EOI p. 7 lists Kenyan company search records for the lead and partners. Confirm acceptable documentation and whether a foreign firm can act in a specialist role.
+
+[Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/JUJA-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/JUJA-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>)
+
+### Kenya · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR KARURI MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II)
+
+**UNVERIFIED LEAD** · 09 Dec 2026, 15:00 Kenya time, as listed
+
+County consultancy scope identified in the original EOI, PDF pp. 3.
+
+**Participation** · EOI p. 7 lists Kenyan company search records for the lead and partners. Confirm acceptable documentation and whether a foreign firm can act in a specialist role.
+
+[Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/karuri-MUNICPALITY-EOI-TENDER-DOC-27th-November-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/karuri-MUNICPALITY-EOI-TENDER-DOC-27th-November-2026.pdf>)
+
+### Kenya · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR KIAMBU MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II)
+
+**UNVERIFIED LEAD** · 08 Dec 2026, 16:00 Kenya time, as listed
+
+County consultancy scope identified in the original EOI, PDF pp. 3.
+
+**Participation** · EOI p. 7 lists Kenyan company search records for the lead and partners. Confirm acceptable documentation and whether a foreign firm can act in a specialist role.
+
+[Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/KIAMBU-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/KIAMBU-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>)
+
+### Kenya · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR KIKUYU MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II)
+
+**UNVERIFIED LEAD** · 09 Dec 2026, 12:00 Kenya time, as listed
+
+County consultancy scope identified in the original EOI, PDF pp. 3.
+
+**Participation** · EOI p. 7 lists Kenyan company search records for the lead and partners. Confirm acceptable documentation and whether a foreign firm can act in a specialist role.
+
+[Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/KIKUYU-MUNICPALITY-EOI-TENDER-DOC-27th-November-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/KIKUYU-MUNICPALITY-EOI-TENDER-DOC-27th-November-2026.pdf>)
+
+### Kenya · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR LIMURU MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II)
+
+**UNVERIFIED LEAD** · 09 Dec 2026, 10:00 Kenya time, as listed
+
+County consultancy scope identified in the original EOI, PDF pp. 3.
+
+**Participation** · EOI p. 7 lists Kenyan company search records for the lead and partners. Confirm acceptable documentation and whether a foreign firm can act in a specialist role.
+
+[Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/limuru-MUNICPALITY-EOI-TENDER-DOC-27th-November-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/limuru-MUNICPALITY-EOI-TENDER-DOC-27th-November-2026.pdf>)
+
+### Kenya · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR RUIRU MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II)
+
+**UNVERIFIED LEAD** · 08 Dec 2026, 14:00 Kenya time, as listed
+
+County consultancy scope identified in the original EOI, PDF pp. 3.
+
+**Participation** · EOI p. 7 lists Kenyan company search records for the lead and partners. Confirm acceptable documentation and whether a foreign firm can act in a specialist role.
+
+[Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/RUIRU-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/RUIRU-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>)
+
+### Kenya · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR THIKA MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II)
+
+**UNVERIFIED LEAD** · 08 Dec 2026, 10:00 Kenya time, as listed
+
+County consultancy scope identified in the original EOI, PDF pp. 3.
+
+**Participation** · EOI p. 7 lists Kenyan company search records for the lead and partners. Confirm acceptable documentation and whether a foreign firm can act in a specialist role.
+
+[Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/THIKA-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/THIKA-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>)
+
 ### Bangladesh · NGO Services for Social Safeguards, Community Mobilization, and Resettlement Management under the Expanded Dhaka Water Supply Resilience Project (EDWSRP)
 
 **UNVERIFIED LEAD** · 28 Dec 2026, 15:00 as shown in BPPA
 
 Social safeguards, community mobilization and resettlement on a drinking-water distribution project. Assess fit with an NGO partner.
+
+**Participation** · BPPA Information for Applicant says association with foreign firms is encouraged. Check the buyer’s TOR for NGO eligibility and eligible association roles.
 
 [Official notice](<https://www.bppa.gov.bd/advertisement-services/details-10735.html>) · [Parent project](<https://www.ndb.int/project/dhaka-water-supply-project/>)
 
@@ -188,9 +260,18 @@ Social safeguards, community mobilization and resettlement on a drinking-water d
 
 Engineering, project monitoring, supervision, and contract management for a water supply and sanitation project.
 
+**Participation** · Buyer EOI, page 1, calls for national key and non-key staff. The package identifier uses OCB(NCB). The reviewed EOI did not establish a route for a Nepalese firm.
+
 [Official notice](<https://drive.usercontent.google.com/download?id=13AXOlviPBotf6AeLMnWLCuBVRVaDrzFK&export=download>) · [Parent project](<https://www.adb.org/projects/52246-001/main>)
 
 
 ## Changes since the previous collection
 
-- Added · Project Management and Construction Supervision Consultant [OPEN]
+- Added · Consulting Services for iRAP Star Rating Assessment &amp; Road Safety Audit of Select Major Corridors (2,500 km) and Institutional Support on Development of Kenya Road Assessment Program (KenRAP) [CLOSED]
+- Added · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR JUJA MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II) [UNVERIFIED LEAD]
+- Added · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR KARURI MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II) [UNVERIFIED LEAD]
+- Added · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR KIAMBU MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II) [UNVERIFIED LEAD]
+- Added · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR KIKUYU MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II) [UNVERIFIED LEAD]
+- Added · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR LIMURU MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II) [UNVERIFIED LEAD]
+- Added · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR RUIRU MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II) [UNVERIFIED LEAD]
+- Added · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR THIKA MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II) [UNVERIFIED LEAD]
