@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 02 Dec 2026 at 12:05 Nepal time.
+Latest collection completed 02 Dec 2026 at 12:18 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 42 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 13 distinct sources yielded searchable material, and 44 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -291,10 +291,4 @@ Engineering, project monitoring, supervision, and contract management for a wate
 
 ## Changes since the previous collection
 
-- Updated · Consultancy Services to Provide Geospatial Information System (GIS) Platform to Support Project Management For the Karakalpakstan and Khorezm local roads project · projectProcurementDocuments [CLOSED]
-- Updated · Connectivity and Resilience Enhancement for National Road 8 Project (CORE-8) · projectProcurementDocuments [PROJECT PIPELINE]
-- Added · Indonesia Road Connectivity Improvement Program to Support Food Self Sufficiency [PROJECT PIPELINE]
-- Updated · Karian Dam – Serpong Water Conveyance System Stage II Project · projectProcurementDocuments [PROJECT PIPELINE]
-- Updated · M37 Corridor Improvement Project (Bukhara–Navoiy) · projectProcurementDocuments [PROJECT PIPELINE]
-- Added · Optimized Lowland Irrigation for Food Security Project [PROJECT PIPELINE]
-- Added · Construction Supervision of Design, Build and Maintenance Works and Project Management Consulting Services [UPCOMING PACKAGE]
+No changes recorded.
