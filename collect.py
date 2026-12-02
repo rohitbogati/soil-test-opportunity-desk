@@ -18,6 +18,8 @@ from xml.etree import ElementTree
 import json5
 import requests
 from bs4 import BeautifulSoup
+from pypdf import PdfReader
+from pypdf.errors import PyPdfError
 
 
 ROOT = Path(__file__).resolve().parent
@@ -933,6 +935,83 @@ def aiib_listing(page, url, source, countries, today):
     return "checked", matches, note, data_url
 
 
+def kiambu_deadline_agrees(text, deadline):
+    day = rf"0?{deadline.day}(?:st|nd|rd|th)?"
+    date_pattern = rf"{day}\s+{deadline:%B}\s+{deadline.year}"
+    clock = rf"0?{int(deadline.strftime('%I'))}[:.]{deadline.minute:02d}"
+    period = r"(?:p\.?\s*m\.?|noon)" if deadline.hour == 12 and deadline.minute == 0 else (
+        r"p\.?\s*m\.?" if deadline.hour >= 12 else r"a\.?\s*m\.?")
+    return bool(re.search(rf"closing date.{{0,110}}?\b{date_pattern}\s+at\s+{clock}\s*{period}\b", text, re.I))
+
+
+def kiambu_listing(payload, url, source, now):
+    soup = BeautifulSoup(payload, "html.parser")
+    matches, inspected, unreadable = [], 0, 0
+    origin = urlsplit(url).netloc
+    kenya_time = timezone(timedelta(hours=3))
+    for row in soup.select("section.row"):
+        cells = row.find_all("section", recursive=False)
+        if len(cells) != 5:
+            continue
+        status, reference, title, closing, _ = [clean(cell.get_text(" ", strip=True)) for cell in cells]
+        if status.casefold() == "status" or not reference or not title:
+            continue
+        inspected += 1
+        if not re.fullmatch(r"open(?: to all)?", status, re.I) or not CONSULT.search(title) or INDIVIDUAL.search(title):
+            continue
+        try:
+            expires = datetime.strptime(closing.upper(), "%d/%m/%Y %I:%M %p").replace(tzinfo=kenya_time)
+        except ValueError:
+            unreadable += 1
+            continue
+        if expires <= now:
+            continue
+        link = cells[4].find("a", href=True)
+        target = urljoin(url, link["href"]) if link else ""
+        parsed = urlsplit(target)
+        if parsed.scheme != "https" or parsed.netloc != origin or not parsed.path.lower().endswith(".pdf"):
+            unreadable += 1
+            continue
+        try:
+            document, _ = get(target)
+            if not document.startswith(b"%PDF"):
+                raise ValueError("Kiambu tender attachment is not a PDF.")
+            pdf = PdfReader(io.BytesIO(document))
+            pages = [clean(page.extract_text()) for page in pdf.pages[:8]]
+        except (ValueError, OSError, requests.RequestException, PyPdfError):
+            unreadable += 1
+            continue
+        if not pages or normalized(reference) not in normalized(pages[0]):
+            unreadable += 1
+            continue
+        scope = [n for n, content in enumerate(pages, 1)
+                 if re.search(r"geotechnical investigation|pavement and cross.section|hydrological and drainage|"
+                              r"road plan and profile|culvert sizing|water supply design", content, re.I)]
+        sectors = classify(" ".join(pages[n - 1] for n in scope))
+        if not sectors:
+            continue
+        criteria = next((n for n, content in enumerate(pages, 1)
+                         if re.search(r"CR\s*12\s*/\s*CR\s*13", content, re.I)), None)
+        evidence = (f"EOI p. {criteria} lists Kenyan company search records for the lead and partners. Confirm acceptable "
+                    "documentation and whether a foreign firm can act in a specialist role." if criteria else
+                    "Confirm whether the county accepts a foreign firm or specialist associate under the current eligibility criteria.")
+        scope_pages = ", ".join(map(str, scope))
+        alert = (None if kiambu_deadline_agrees(pages[0], expires)
+                 else "Could not confirm that the EOI cover and county listing give the same deadline. Check for a corrigendum.")
+        matches.append(lead(
+            source, source["market"], title, target, sectors, identity=normalized(reference), reference=reference,
+            stage="County consortium EOI", reportedDeadline=expires.date().isoformat(),
+            localDeadline=f"{expires:%d %b %Y, %H:%M} Kenya time, as listed",
+            tor=target, torStatus=f"Official EOI and scope, PDF pp. {scope_pages}", torReachable=True,
+            eligibilityEvidence=evidence, evidenceDigest=hashlib.sha256(document).hexdigest(), sourceAlert=alert,
+            scope=f"County consultancy scope identified in the original EOI, PDF pp. {scope_pages}.",
+            manual=f"Find {reference} on the county table. Compare the date on the EOI cover with the listing, then check the eligibility table and any corrigendum."))
+    if not inspected:
+        raise ValueError("The county site did not return identifiable tender rows.")
+    return "checked", matches, (f"{inspected} listing rows screened; {len(matches)} relevant in-scope EOI PDFs matched. "
+                                 f"{unreadable} candidate listings or PDFs could not be validated.")
+
+
 def check(task, countries, now):
     source, market = task
     row = {**source, "key": source["id"] + ":" + market, "market": market,
@@ -958,6 +1037,8 @@ def check(task, countries, now):
                 status, matches, note = read_feed(payload, source)
             elif source["method"] == "aiib":
                 status, matches, note, row["catalogUrl"] = aiib_listing(payload, final_url, source, countries, now.date())
+            elif source["method"] == "kiambu":
+                status, matches, note = kiambu_listing(payload, final_url, source, now)
             elif source["method"] == "kenya_housing":
                 status, matches, note = kenya_housing_listing(payload, final_url, source, now.date())
             else:
@@ -1059,12 +1140,14 @@ def describe(source):
         "pakistan_railways": "Pakistan Railways public tender table, grouped by package reference",
         "bhutan_egp": "Public live service search and original e-GP notices",
         "aiib": "AIIB public procurement catalogue linked from its listing",
+        "kiambu": "Kiambu County tender rows and linked EOI PDFs",
         "portal": "Portal access probe", "agency": "Agency access probe",
         "discovery": "Discovery only", "feed": "Public RSS or Atom",
     }[source["method"]]
     source["pagination"] = {"worldbank": "50 per page by country; up to six pages", "bppa": "Up to four pages",
                             "feed": "Current feed payload", "listing": "First page only",
                             "aiib": "Full data file; target-market EOI review window of 120 days",
+                            "kiambu": "Published county listing and up to eight pages per in-date EOI PDF",
                             "kenya_housing": "Tender cards in the current public listing",
                             "epads": "Up to five federal consultancy listing pages",
                             "ppra_epms": "Up to five PPRA consultancy listing pages",
@@ -1148,7 +1231,7 @@ def morning_brief(report):
                           "", markdown_text(record.get("scope") or "See the official notice.")])
             if record.get("amendmentSummary"):
                 lines.extend(["", f"**Deadline amendment** · {markdown_text(record['amendmentSummary'])}"])
-            if record.get("eligibilityEvidence") and record["status"] == "OPEN":
+            if record.get("eligibilityEvidence") and record["status"] in {"OPEN", "UNVERIFIED LEAD", "SUBCONSULTING LEAD"}:
                 lines.extend(["", f"**Participation** · {markdown_text(record['eligibilityEvidence'])}"])
             if record["status"] == "OPEN" and record.get("torStatus") and not record.get("tor"):
                 lines.extend(["", f"**TOR access** · {markdown_text(record['torStatus'])}"])
@@ -1348,7 +1431,7 @@ def main():
                ("id", "market", "title", "project", "reference", "scope", "buyer", "funding", "status",
                 "publication", "deadline", "localDeadline", "reportedDeadline", "eligibility", "priority",
                 "notice", "tor", "projectUrl", "searchTerms", "manual", "verifiedAt",
-                "amendmentSummary", "additional", "eligibilityEvidence", "torStatus"))
+                "amendmentSummary", "additional", "eligibilityEvidence", "torStatus", "shortlistUrl"))
     export_csv(output / "coverage.csv", coverage, {**countries, "ALL": "Shared sources"},
                ("market", "agency", "url", "access", "language", "pagination", "attachments", "amendments", "sourceGuide", "manualPath",
                 "lastAttempted", "lastSuccessful", "result", "matched", "limitation", "catalogUrl"))

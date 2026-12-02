@@ -1,6 +1,7 @@
 import json
 import unittest
 from datetime import UTC, date, datetime
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import requests
@@ -9,6 +10,25 @@ import collect
 
 
 class MonitoringRegressionTests(unittest.TestCase):
+    def test_kiambu_finds_specialist_scope_inside_county_eoi_pdf(self):
+        page = b'''<section class="row"><section>OPEN</section><section>CGK/EOI/01</section>
+        <section>Civil and structural consultancy services</section><section>09/12/2026 12:00 pm</section>
+        <section><a href="/notice.pdf">Download</a></section></section>'''
+        source = {"id": "kiambu", "agency": "County", "market": "KEN"}
+        now = datetime(2026, 12, 1, tzinfo=UTC)
+        for minute, expected_alert in (("00", False), ("30", True)):
+            pages = [SimpleNamespace(extract_text=lambda: f"EOI Ref: CGK/EOI/01 Closing date: 9th December 2026 at 12:{minute} NOON"),
+                     SimpleNamespace(extract_text=lambda: "Geotechnical investigation and hydrological and drainage study"),
+                     SimpleNamespace(extract_text=lambda: "CR 12/CR13 for the lead firm and all partners")]
+            with patch("collect.get", return_value=(b"%PDF", "https://example.test/notice.pdf")), \
+                 patch("collect.PdfReader", return_value=SimpleNamespace(pages=pages)):
+                status, [row], _ = collect.kiambu_listing(page, "https://example.test/list", source, now)
+            self.assertEqual(status, "checked")
+            self.assertEqual(row["status"], "UNVERIFIED LEAD")
+            self.assertIn("Geotechnical", row["sectors"])
+            self.assertIn("EOI p. 3", row["eligibilityEvidence"])
+            self.assertEqual(bool(row.get("sourceAlert")), expected_alert)
+
     def test_pakistan_railways_uses_latest_listing_for_an_amended_package(self):
         first = '<tr><td><h4>Consultancy for construction supervision</h4><p>Pakistan Railways Package No. PR/ML-1/Cons-1</p>'
         def page(ticket, publication, deadline):

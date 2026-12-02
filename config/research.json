@@ -1,6 +1,34 @@
 {
   "records": [
     {
+      "id": "ke-kenha-3010-irap",
+      "market": "KEN",
+      "title": "Consulting Services for iRAP Star Rating Assessment & Road Safety Audit of Select Major Corridors (2,500 km) and Institutional Support on Development of Kenya Road Assessment Program (KenRAP)",
+      "reference": "KeNHA/3010/2026",
+      "project": "Multinational Horn of Africa Isiolo–Mandera Corridor: El Wak–Rhamu Road Upgrading Project",
+      "projectId": "P-Z1-DB0-249",
+      "projectUrl": "https://www.afdb.org/en/projects-and-operations/p-z1-db0-249",
+      "buyer": "Kenya National Highways Authority",
+      "funding": "African Development Bank Group",
+      "sectors": ["Roads"],
+      "status": "CLOSED",
+      "stage": "Shortlist-only firm QCBS",
+      "publication": "2026-10-23",
+      "deadline": "2026-11-25T11:00:00+03:00",
+      "localDeadline": "25 Nov 2026, 11:00 Nairobi time",
+      "notice": "https://tenders.go.ke/tenders/310402",
+      "tor": "https://tenders.go.ke/storage/Documents/1793256313860-rfp-document.pdf#page=73",
+      "torStatus": "Section 7 starts at PDF page 73 in the official RFP.",
+      "shortlistUrl": "https://tenders.go.ke/storage/Documents/1793256313886-letter-of-invitation.pdf",
+      "shortlistedFirms": ["TIMCON Associates Inc.", "I.T. Transport Limited", "FRED Engineering s.r.l.", "Roadkorea Inc.", "K&J Projects Private Limited", "CCM Worldwide"],
+      "scope": "Safety rating and audit of approximately 2,500 km, safer road investment plans and institutional support for KenRAP.",
+      "eligibility": "Ineligible",
+      "eligibilityEvidence": "The RFP invited six teams for direct proposals. ITC §§12.9(c) and 14.1.1 allowed association with non-shortlisted consultants and capped subconsulting at 40%. The invitation letter §6 required prior approval of composition changes within five days of issue. Both that window and the RFP deadline have elapsed.",
+      "manual": "Search KeNHA/3010/2026 in PPIP. Open the invitation for team names and business contacts, the RFP for the selection conditions, and the procurement record for clarification or award notices.",
+      "searchTerms": "KeNHA/3010/2026 PPIP 310402 iRAP shortlist award",
+      "verifiedAt": "2026-12-01"
+    },
+    {
       "id": "pk-ml1-bridge-geotech-supervision",
       "market": "PAK",
       "title": "Project Management and Construction Supervision Consultant",
@@ -622,12 +650,6 @@
       "title": "BGD1096 C6 Financial Management Expert",
       "reason": "Individual consultant selection.",
       "url": "https://www.isdb.org/project-procurement/tenders/2026/eoi/individual-consultancy-service-financial-management-expert-national-c6"
-    },
-    {
-      "market": "KEN",
-      "title": "KeNHA 3010 iRAP",
-      "reason": "Restricted request for proposals. The shortlisted firms were named in the issued RFP.",
-      "url": "https://tenders.go.ke/storage/Documents/1793256313860-rfp-document.pdf"
     },
     {
       "market": "KEN",

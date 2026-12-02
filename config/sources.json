@@ -15,6 +15,14 @@
   },
   "sources": [
     {
+      "id": "s87",
+      "market": "KEN",
+      "agency": "Kiambu County tender notices and EOI documents",
+      "url": "https://kiambu.go.ke/cgk-tenders/",
+      "method": "kiambu",
+      "language": "en"
+    },
+    {
       "id": "s85",
       "market": "PAK",
       "agency": "Pakistan Railways public tender notices",

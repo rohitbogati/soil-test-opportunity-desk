@@ -152,6 +152,7 @@ function detail(record) {
     ["Planned milestone", record.forecast],
     ["Firm eligibility", record.eligibility], ["Participation routes", record.routes?.join(", ")],
     ["Eligibility evidence", record.eligibilityEvidence], ["TOR access", record.torStatus],
+    ["Shortlisted teams led by", record.shortlistedFirms?.join(", ")],
     ["Verification method", record.verificationMethod],
     ["Official outcome published", record.officialOutcome?.publication],
     ["Exact package index check", record.packageIndexResult],
@@ -172,6 +173,7 @@ function detail(record) {
     link("Download TOR", record.tor, "button") + link("View parent project", record.projectUrl, "button") +
     link("Review TOR link from notice", record.torCandidate, "button") +
     link("Additional official evidence", record.additional, "button") +
+    link("Official shortlist and contacts", record.shortlistUrl, "button") +
     link("Open exact-reference index", record.packageIndexUrl, "button") +
     link("Open award or cancellation notice", record.officialOutcome?.evidence, "button") +
     link("Review linked EOI", record.linkedNotice, "button") +
