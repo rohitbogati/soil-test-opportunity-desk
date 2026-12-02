@@ -334,7 +334,7 @@
       "market": "LAO",
       "agency": "Ministry of Public Works and Transport",
       "url": "https://mpwt.gov.la/en/ongoing-procurement",
-      "method": "listing",
+      "method": "laos_mpwt",
       "language": "lo,en",
       "manualPath": "Open the English procurement listing and select Consultant, Survey or the project tab. Open the exact detail and the official download to confirm scope and closing time."
     },

@@ -10,6 +10,27 @@ import collect
 
 
 class MonitoringRegressionTests(unittest.TestCase):
+    def test_mpwt_stream_discards_large_images_and_screens_dated_consultancies(self):
+        notice = (b'<div class="panelProject"><a href="/en/SingleProcurementDetail/4">\n'
+                  b'<img class="img-fluid" src="data:image/png;base64,' + b"A" * 300000 + b'">\n'
+                  b'</a><a href="/en/SingleProcurementDetail/4">Road design consultancy</a>\n'
+                  b'<p>Timeline : 20/11/2026 - 09/12/2026</p></div>\n')
+        chunks = (notice[index:index + 107] for index in range(0, len(notice), 107))
+        html = b"".join(collect.mpwt_html_lines(chunks))
+        self.assertNotIn(b"base64", html)
+        url = "https://mpwt.gov.la/en/ongoing-procurement"
+        source = {"id": "mpwt", "market": "LAO", "agency": "MPWT", "url": url}
+        with patch("collect.get", return_value=(html, url)) as get:
+            result, [record], note = collect.laos_mpwt_listing(source, date(2026, 12, 2))
+            self.assertEqual(collect.laos_mpwt_listing(source, date(2026, 12, 10))[1], [])
+        get.assert_called_with(url, strip_mpwt_images=True)
+        self.assertEqual(result, "checked")
+        self.assertIn("1 unique ministry procurement", note)
+        self.assertEqual(record["status"], "UNVERIFIED LEAD")
+        self.assertEqual(record["reportedDeadline"], "2026-12-09")
+        with self.assertRaisesRegex(ValueError, "unexpected oversized HTML"):
+            list(collect.mpwt_html_lines([b"<div>" + b"A" * 66000]))
+
     def test_aiib_project_watch_detects_new_procurement_document(self):
         url = "https://www.aiib.org/en/projects/details/2026/approved/a27.html"
         record = {"id": "a27", "title": "A27", "projectUrl": url}

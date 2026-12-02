@@ -83,7 +83,37 @@ def classify(text):
     return [label for label, pattern in SECTORS.items() if re.search(pattern, text, re.I)]
 
 
-def get(url, params=None, *, session=None, form=None, referer=None):
+def mpwt_html_lines(chunks):
+    """Discard standalone inline image tags without holding their base64 data."""
+    pending = bytearray()
+    skip_image = False
+    total = 0
+    started = time.monotonic()
+    for chunk in chunks:
+        total += len(chunk)
+        if total > 40 * 1024 * 1024 or time.monotonic() - started > 480:
+            raise ValueError("MPWT listing exceeded its 40 MiB or eight-minute transfer limit.")
+        fragments = chunk.split(b"\n")
+        for index, part in enumerate(fragments):
+            ended = index < len(fragments) - 1
+            if not skip_image:
+                pending.extend(part)
+                prefix = bytes(pending[:512]).lstrip().lower()
+                if prefix.startswith(b"<img ") and (b'src="data:image/' in prefix or b"src='data:image/" in prefix):
+                    pending.clear()
+                    skip_image = True
+                elif len(pending) > 65536:
+                    raise ValueError("MPWT returned an unexpected oversized HTML line.")
+            if ended:
+                if not skip_image:
+                    yield bytes(pending) + b"\n"
+                pending.clear()
+                skip_image = False
+    if pending:
+        yield bytes(pending)
+
+
+def get(url, params=None, *, session=None, form=None, referer=None, strip_mpwt_images=False):
     client = session or requests
     headers = {"User-Agent": "SoilTestOpportunityDesk/1.0 public procurement monitor"}
     if referer:
@@ -98,7 +128,10 @@ def get(url, params=None, *, session=None, form=None, referer=None):
                     continue
                 response.raise_for_status()
                 payload = bytearray()
-                for chunk in response.iter_content(65536):
+                chunks = response.iter_content(65536)
+                if strip_mpwt_images:
+                    chunks = mpwt_html_lines(chunks)
+                for chunk in chunks:
                     payload.extend(chunk)
                     if len(payload) > MAX_BYTES:
                         raise ValueError("Response exceeds 8 MiB")
@@ -1012,6 +1045,42 @@ def kiambu_listing(payload, url, source, now):
                                  f"{unreadable} candidate listings or PDFs could not be validated.")
 
 
+def laos_mpwt_listing(source, today):
+    payload, url = get(source["url"], strip_mpwt_images=True)
+    soup = BeautifulSoup(payload, "html.parser")
+    candidates, inspected = {}, set()
+    for card in soup.select("div.panelProject"):
+        anchor = card.find("a", href=re.compile(r"^/(?:en/)?SingleProcurementDetail/\d+$", re.I))
+        if not anchor:
+            continue
+        notice = urljoin(url, anchor["href"])
+        inspected.add(notice)
+        title = next((clean(link.get_text(" ", strip=True)) for link in card.find_all("a", href=anchor["href"])
+                      if clean(link.get_text(" ", strip=True))), "")
+        if not title or not CONSULT.search(title) or INDIVIDUAL.search(title):
+            continue
+        sectors = classify(title)
+        if not sectors:
+            continue
+        timeline = re.search(r"Timeline\s*:\s*(\d{2}/\d{2}/\d{4})\s*-\s*(\d{2}/\d{2}/\d{4})",
+                             clean(card.get_text(" ", strip=True)), re.I)
+        try:
+            closes = datetime.strptime(timeline[2], "%d/%m/%Y").date() if timeline else None
+        except ValueError:
+            closes = None
+        if not closes or closes < today:
+            continue
+        candidates[notice] = lead(
+            source, source["market"], title, notice, sectors, stage="Ministry consultancy listing",
+            reportedDeadline=closes.isoformat(), scope="The ministry lists a dated consultancy notice. Review its official attachment for firm scope, eligibility and the closing time.",
+            manual="Open the ministry detail and download the original procurement notice. Check the assignment reference, time zone and amendments.")
+    if not inspected:
+        raise ValueError("The MPWT page did not contain identifiable procurement cards.")
+    return "checked", list(candidates.values()), (
+        f"{len(inspected)} unique ministry procurement cards screened. Only dated sector matches go to the review queue. "
+        "Same-day times, generic titles and attachments require checking the original notice.")
+
+
 def check(task, countries, now):
     source, market = task
     row = {**source, "key": source["id"] + ":" + market, "market": market,
@@ -1028,6 +1097,8 @@ def check(task, countries, now):
             status, matches, note = ppra_listing(source, now.date())
         elif source["method"] == "pakistan_railways":
             status, matches, note = pakistan_railways_listing(source, now.date())
+        elif source["method"] == "laos_mpwt":
+            status, matches, note = laos_mpwt_listing(source, now.date())
         elif source["method"] == "bhutan_egp":
             status, matches, note = bhutan_listing(source)
         else:
@@ -1166,6 +1237,7 @@ def describe(source):
         "bhutan_egp": "Public live service search and original e-GP notices",
         "aiib": "AIIB public procurement catalogue linked from its listing",
         "kiambu": "Kiambu County tender rows and linked EOI PDFs",
+        "laos_mpwt": "Laos public MPWT procurement cards, with inline images discarded during download",
         "portal": "Portal access probe", "agency": "Agency access probe",
         "discovery": "Discovery only", "feed": "Public RSS or Atom",
     }[source["method"]]
@@ -1173,6 +1245,7 @@ def describe(source):
                             "feed": "Current feed payload", "listing": "First page only",
                             "aiib": "Full data file; target-market EOI review window of 120 days",
                             "kiambu": "Published county listing and up to eight pages per in-date EOI PDF",
+                            "laos_mpwt": "All categories in the public ongoing procurement listing",
                             "kenya_housing": "Tender cards in the current public listing",
                             "epads": "Up to five federal consultancy listing pages",
                             "ppra_epms": "Up to five PPRA consultancy listing pages",
