@@ -1,18 +1,18 @@
 {
   "run": {
-    "started": "2026-12-02T06:07:34+00:00",
-    "finished": "2026-12-02T06:08:21+00:00",
+    "started": "2026-12-02T06:17:05+00:00",
+    "finished": "2026-12-02T06:20:48+00:00",
     "counts": {
       "domains": 84,
       "registered": 87,
       "attempted": 98,
       "checked": 15,
       "checkedRuns": 26,
-      "failures": 43,
-      "manual": 29
+      "failures": 42,
+      "manual": 30
     },
-    "changes": 0,
-    "records": 28
+    "changes": 7,
+    "records": 31
   },
   "countries": {
     "BGD": "Bangladesh",
@@ -41,12 +41,12 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s87:KEN",
-      "lastAttempted": "2026-12-02T06:07:34+00:00",
+      "lastAttempted": "2026-12-02T06:17:05+00:00",
       "resolvedUrl": "https://kiambu.go.ke/cgk-tenders/",
       "result": "checked",
       "limitation": "303 listing rows screened; 7 relevant in-scope EOI PDFs matched. 0 candidate listings or PDFs could not be validated.",
       "matched": 7,
-      "lastSuccessful": "2026-12-02T06:07:34+00:00"
+      "lastSuccessful": "2026-12-02T06:17:05+00:00"
     },
     {
       "id": "s85",
@@ -61,11 +61,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s85:PAK",
-      "lastAttempted": "2026-12-02T06:07:34+00:00",
+      "lastAttempted": "2026-12-02T06:17:05+00:00",
       "result": "checked",
       "limitation": "200 notices screened across four pages. Supporting downloads may require a verification form.",
       "matched": 0,
-      "lastSuccessful": "2026-12-02T06:07:34+00:00"
+      "lastSuccessful": "2026-12-02T06:17:05+00:00"
     },
     {
       "id": "s86",
@@ -81,7 +81,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s86:ALL",
-      "lastAttempted": "2026-12-02T06:07:34+00:00",
+      "lastAttempted": "2026-12-02T06:17:05+00:00",
       "resolvedUrl": "https://selfservice.adb.org/OA_HTML/adb/xxcrs/jsp/ShortlistedFirms.jsp",
       "result": "blocked",
       "limitation": "The portal returned an access challenge. Use the official browser search for notice rows.",
@@ -100,11 +100,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s84:PAK",
-      "lastAttempted": "2026-12-02T06:07:34+00:00",
+      "lastAttempted": "2026-12-02T06:17:05+00:00",
       "result": "checked",
       "limitation": "91 consultancy notices screened across 2 pages, including listings marked as corrigenda.",
       "matched": 1,
-      "lastSuccessful": "2026-12-02T06:07:34+00:00"
+      "lastSuccessful": "2026-12-02T06:17:05+00:00"
     },
     {
       "id": "s83",
@@ -118,12 +118,12 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s83:LKA",
-      "lastAttempted": "2026-12-02T06:07:34+00:00",
+      "lastAttempted": "2026-12-02T06:17:05+00:00",
       "resolvedUrl": "https://www.transport.gov.lk/web/index.php?Itemid=248&catid=2&id=412%3Aprocurement&lang=en&option=com_content&view=article",
       "result": "checked",
       "limitation": "First listing page parsed, 274 links examined. Pagination and generic attachment labels require manual review.",
       "matched": 1,
-      "lastSuccessful": "2026-12-02T06:07:34+00:00"
+      "lastSuccessful": "2026-12-02T06:17:05+00:00"
     },
     {
       "id": "s82",
@@ -137,12 +137,12 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s82:BGD",
-      "lastAttempted": "2026-12-02T06:07:34+00:00",
+      "lastAttempted": "2026-12-02T06:17:05+00:00",
       "resolvedUrl": "https://www.ndb.int/procurement/dhaka-water-supply-project/",
       "result": "checked",
       "limitation": "First listing page parsed, 16 links examined. Pagination and generic attachment labels require manual review.",
       "matched": 0,
-      "lastSuccessful": "2026-12-02T06:07:34+00:00"
+      "lastSuccessful": "2026-12-02T06:17:05+00:00"
     },
     {
       "id": "s1",
@@ -156,11 +156,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s1:BGD",
-      "lastAttempted": "2026-12-02T06:07:34+00:00",
+      "lastAttempted": "2026-12-02T06:17:05+00:00",
       "result": "checked",
       "limitation": "40 advertisements across 4 pages; 0 detail pages failed. Four-page cap.",
       "matched": 3,
-      "lastSuccessful": "2026-12-02T06:07:34+00:00"
+      "lastSuccessful": "2026-12-02T06:17:05+00:00"
     },
     {
       "id": "s2",
@@ -174,7 +174,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s2:BGD",
-      "lastAttempted": "2026-12-02T06:07:34+00:00",
+      "lastAttempted": "2026-12-02T06:17:05+00:00",
       "resolvedUrl": "https://www.eprocure.gov.bd/",
       "result": "manual",
       "limitation": "Portal reached. Search forms, pagination, or agency navigation need a source-specific check.",
@@ -193,12 +193,12 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s3:BGD",
-      "lastAttempted": "2026-12-02T06:07:34+00:00",
+      "lastAttempted": "2026-12-02T06:17:05+00:00",
       "resolvedUrl": "https://rhd.portal.gov.bd/pages/tenders/",
       "result": "checked",
       "limitation": "First listing page parsed, 114 links examined. Pagination and generic attachment labels require manual review.",
       "matched": 0,
-      "lastSuccessful": "2026-12-02T06:07:34+00:00"
+      "lastSuccessful": "2026-12-02T06:17:05+00:00"
     },
     {
       "id": "s4",
@@ -212,7 +212,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s4:BGD",
-      "lastAttempted": "2026-12-02T06:07:34+00:00",
+      "lastAttempted": "2026-12-02T06:17:05+00:00",
       "result": "failed",
       "limitation": "The secure TLS connection could not be validated.",
       "matched": 0,
@@ -230,7 +230,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s5:BGD",
-      "lastAttempted": "2026-12-02T06:07:34+00:00",
+      "lastAttempted": "2026-12-02T06:17:05+00:00",
       "result": "failed",
       "limitation": "The secure TLS connection could not be validated.",
       "matched": 0,
@@ -248,7 +248,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s6:KEN",
-      "lastAttempted": "2026-12-02T06:07:34+00:00",
+      "lastAttempted": "2026-12-02T06:17:05+00:00",
       "resolvedUrl": "https://tenders.go.ke/",
       "result": "manual",
       "limitation": "Page shell returned; procurement rows need browser access.",
@@ -267,7 +267,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s7:KEN",
-      "lastAttempted": "2026-12-02T06:07:34+00:00",
+      "lastAttempted": "2026-12-02T06:17:06+00:00",
       "resolvedUrl": "https://kenha.co.ke/tenders-consultancy-services/",
       "result": "manual",
       "limitation": "Page shell returned; procurement rows need browser access.",
@@ -286,7 +286,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s8:KEN",
-      "lastAttempted": "2026-12-02T06:07:36+00:00",
+      "lastAttempted": "2026-12-02T06:17:06+00:00",
       "resolvedUrl": "https://kenha.co.ke/tenders-ppp/",
       "result": "manual",
       "limitation": "Page shell returned; procurement rows need browser access.",
@@ -305,7 +305,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s9:KEN",
-      "lastAttempted": "2026-12-02T06:07:36+00:00",
+      "lastAttempted": "2026-12-02T06:17:07+00:00",
       "resolvedUrl": "https://eprocurement.kerra.go.ke/",
       "result": "manual",
       "limitation": "Portal reached. Search forms, pagination, or agency navigation need a source-specific check.",
@@ -324,7 +324,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s10:KEN",
-      "lastAttempted": "2026-12-02T06:07:36+00:00",
+      "lastAttempted": "2026-12-02T06:17:07+00:00",
       "result": "failed",
       "limitation": "HTTP 404. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -342,12 +342,12 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s11:KEN",
-      "lastAttempted": "2026-12-02T06:07:36+00:00",
+      "lastAttempted": "2026-12-02T06:17:08+00:00",
       "resolvedUrl": "https://housingandurban.go.ke/tenders",
       "result": "checked",
       "limitation": "32 tender cards screened for active firm packages and amendments.",
       "matched": 1,
-      "lastSuccessful": "2026-12-02T06:07:36+00:00"
+      "lastSuccessful": "2026-12-02T06:17:08+00:00"
     },
     {
       "id": "s12",
@@ -361,12 +361,12 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s12:KEN",
-      "lastAttempted": "2026-12-02T06:07:36+00:00",
+      "lastAttempted": "2026-12-02T06:17:08+00:00",
       "resolvedUrl": "https://kusp.go.ke/tenders/",
       "result": "checked",
       "limitation": "First listing page parsed, 220 links examined. Pagination and generic attachment labels require manual review.",
       "matched": 0,
-      "lastSuccessful": "2026-12-02T06:07:36+00:00"
+      "lastSuccessful": "2026-12-02T06:17:08+00:00"
     },
     {
       "id": "s13",
@@ -380,7 +380,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s13:KEN",
-      "lastAttempted": "2026-12-02T06:07:37+00:00",
+      "lastAttempted": "2026-12-02T06:17:08+00:00",
       "result": "failed",
       "limitation": "HTTP 404. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -398,7 +398,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s14:KEN",
-      "lastAttempted": "2026-12-02T06:07:37+00:00",
+      "lastAttempted": "2026-12-02T06:17:08+00:00",
       "result": "failed",
       "limitation": "HTTP 404. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -416,7 +416,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s15:KHM",
-      "lastAttempted": "2026-12-02T06:07:38+00:00",
+      "lastAttempted": "2026-12-02T06:17:09+00:00",
       "result": "blocked",
       "limitation": "HTTP 403. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -434,7 +434,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s16:KHM",
-      "lastAttempted": "2026-12-02T06:07:38+00:00",
+      "lastAttempted": "2026-12-02T06:17:09+00:00",
       "result": "failed",
       "limitation": "Network connection failed or timed out.",
       "matched": 0,
@@ -452,7 +452,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s17:KHM",
-      "lastAttempted": "2026-12-02T06:07:38+00:00",
+      "lastAttempted": "2026-12-02T06:17:09+00:00",
       "resolvedUrl": "https://www.ppwsa.com.kh/en/",
       "result": "manual",
       "limitation": "Page shell returned; procurement rows need browser access.",
@@ -471,7 +471,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s18:UZB",
-      "lastAttempted": "2026-12-02T06:07:38+00:00",
+      "lastAttempted": "2026-12-02T06:17:09+00:00",
       "result": "blocked",
       "limitation": "HTTP 403. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -489,7 +489,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s19:UZB",
-      "lastAttempted": "2026-12-02T06:07:38+00:00",
+      "lastAttempted": "2026-12-02T06:17:09+00:00",
       "resolvedUrl": "https://xarid.uzex.uz/",
       "result": "manual",
       "limitation": "Page shell returned; procurement rows need browser access.",
@@ -508,7 +508,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s20:UZB",
-      "lastAttempted": "2026-12-02T06:07:38+00:00",
+      "lastAttempted": "2026-12-02T06:17:09+00:00",
       "result": "failed",
       "limitation": "Network connection failed or timed out.",
       "matched": 0,
@@ -526,7 +526,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s21:UZB",
-      "lastAttempted": "2026-12-02T06:07:38+00:00",
+      "lastAttempted": "2026-12-02T06:17:09+00:00",
       "resolvedUrl": "https://gov.uz/en/uzavtoyul",
       "result": "manual",
       "limitation": "Portal reached. Search forms, pagination, or agency navigation need a source-specific check.",
@@ -545,7 +545,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s22:UZB",
-      "lastAttempted": "2026-12-02T06:07:38+00:00",
+      "lastAttempted": "2026-12-02T06:17:10+00:00",
       "resolvedUrl": "https://uzsuv.uz/",
       "result": "manual",
       "limitation": "Page shell returned; procurement rows need browser access.",
@@ -564,11 +564,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s23:PAK",
-      "lastAttempted": "2026-12-02T06:07:38+00:00",
+      "lastAttempted": "2026-12-02T06:17:10+00:00",
       "result": "checked",
       "limitation": "41 procurement rows across 1 pages. 41 consultancy notices screened, with 41 exclusions.",
       "matched": 0,
-      "lastSuccessful": "2026-12-02T06:07:38+00:00"
+      "lastSuccessful": "2026-12-02T06:17:10+00:00"
     },
     {
       "id": "s24",
@@ -582,7 +582,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s24:PAK",
-      "lastAttempted": "2026-12-02T06:07:39+00:00",
+      "lastAttempted": "2026-12-02T06:17:10+00:00",
       "resolvedUrl": "https://ppra.gov.pk/",
       "result": "manual",
       "limitation": "Portal reached. Search forms, pagination, or agency navigation need a source-specific check.",
@@ -601,7 +601,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s25:PAK",
-      "lastAttempted": "2026-12-02T06:07:39+00:00",
+      "lastAttempted": "2026-12-02T06:17:10+00:00",
       "result": "blocked",
       "limitation": "HTTP 403. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -619,7 +619,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s26:PAK",
-      "lastAttempted": "2026-12-02T06:07:39+00:00",
+      "lastAttempted": "2026-12-02T06:17:10+00:00",
       "resolvedUrl": "https://ppra.punjab.gov.pk/",
       "result": "manual",
       "limitation": "Portal reached. Search forms, pagination, or agency navigation need a source-specific check.",
@@ -638,7 +638,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s27:PAK",
-      "lastAttempted": "2026-12-02T06:07:39+00:00",
+      "lastAttempted": "2026-12-02T06:17:10+00:00",
       "result": "failed",
       "limitation": "The secure TLS connection could not be validated.",
       "matched": 0,
@@ -656,7 +656,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s28:PAK",
-      "lastAttempted": "2026-12-02T06:07:39+00:00",
+      "lastAttempted": "2026-12-02T06:17:10+00:00",
       "result": "failed",
       "limitation": "Network connection failed or timed out.",
       "matched": 0,
@@ -674,7 +674,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s29:PAK",
-      "lastAttempted": "2026-12-02T06:07:39+00:00",
+      "lastAttempted": "2026-12-02T06:17:11+00:00",
       "result": "failed",
       "limitation": "Network connection failed or timed out.",
       "matched": 0,
@@ -692,11 +692,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s30:BTN",
-      "lastAttempted": "2026-12-02T06:07:40+00:00",
+      "lastAttempted": "2026-12-02T06:17:11+00:00",
       "result": "checked",
       "limitation": "14 live service rows across 1 pages, 1 nationally restricted firm notices excluded, 0 detail checks failed. Five-page cap.",
       "matched": 0,
-      "lastSuccessful": "2026-12-02T06:07:40+00:00"
+      "lastSuccessful": "2026-12-02T06:17:11+00:00"
     },
     {
       "id": "s31",
@@ -710,7 +710,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s31:BTN",
-      "lastAttempted": "2026-12-02T06:07:40+00:00",
+      "lastAttempted": "2026-12-02T06:17:12+00:00",
       "resolvedUrl": "https://moit.gov.bt/",
       "result": "manual",
       "limitation": "Portal reached. Search forms, pagination, or agency navigation need a source-specific check.",
@@ -729,7 +729,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s32:BTN",
-      "lastAttempted": "2026-12-02T06:07:40+00:00",
+      "lastAttempted": "2026-12-02T06:17:12+00:00",
       "resolvedUrl": "https://moit.gov.bt/department-of-surface-transport-ministry-of-infrastructure-and-transport-today-signed-a-nine-month-contract-worth-nu-350415000-with-switch-mobility-automotive-limited-for-the-procurement-of-45-el/",
       "result": "manual",
       "limitation": "Portal reached. Search forms, pagination, or agency navigation need a source-specific check.",
@@ -748,7 +748,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s33:LAO",
-      "lastAttempted": "2026-12-02T06:07:41+00:00",
+      "lastAttempted": "2026-12-02T06:17:12+00:00",
       "result": "failed",
       "limitation": "Network connection failed or timed out.",
       "matched": 0,
@@ -758,17 +758,18 @@
       "id": "s34",
       "market": "LAO",
       "agency": "Ministry of Public Works and Transport",
-      "url": "https://www.mpwt.gov.la/",
-      "method": "agency",
+      "url": "https://mpwt.gov.la/en/ongoing-procurement",
+      "method": "listing",
       "language": "lo,en",
-      "access": "Agency access probe",
-      "pagination": "Manual or unconfirmed",
+      "manualPath": "Open the English procurement listing and select Consultant, Survey or the project tab. Open the exact detail and the official download to confirm scope and closing time.",
+      "access": "Public listing HTTP request",
+      "pagination": "First page only",
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s34:LAO",
-      "lastAttempted": "2026-12-02T06:07:41+00:00",
+      "lastAttempted": "2026-12-02T06:17:14+00:00",
       "result": "failed",
-      "limitation": "The secure TLS connection could not be validated.",
+      "limitation": "Response exceeds 8 MiB",
       "matched": 0,
       "lastSuccessful": null
     },
@@ -779,12 +780,14 @@
       "url": "https://www.goszakup.gov.kz/ru/search/announce",
       "method": "portal",
       "language": "kk,ru",
+      "sourceGuide": "https://procurement.gov.kz/ru/developer/ows_v2",
+      "manualPath": "Search the public register by buyer and package. The developer API is a separate channel and requires an authorized token from the Electronic Finance Center.",
       "access": "Portal access probe",
       "pagination": "Manual or unconfirmed",
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s35:KAZ",
-      "lastAttempted": "2026-12-02T06:07:42+00:00",
+      "lastAttempted": "2026-12-02T06:17:14+00:00",
       "result": "failed",
       "limitation": "Network connection failed or timed out.",
       "matched": 0,
@@ -802,7 +805,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s36:KAZ",
-      "lastAttempted": "2026-12-02T06:07:42+00:00",
+      "lastAttempted": "2026-12-02T06:17:14+00:00",
       "result": "failed",
       "limitation": "The secure TLS connection could not be validated.",
       "matched": 0,
@@ -820,7 +823,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s37:KAZ",
-      "lastAttempted": "2026-12-02T06:07:43+00:00",
+      "lastAttempted": "2026-12-02T06:17:14+00:00",
       "resolvedUrl": "https://zakup.sk.kz/",
       "result": "manual",
       "limitation": "Page shell returned; procurement rows need browser access.",
@@ -839,7 +842,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s38:LKA",
-      "lastAttempted": "2026-12-02T06:07:44+00:00",
+      "lastAttempted": "2026-12-02T06:17:16+00:00",
       "result": "failed",
       "limitation": "Network connection failed or timed out.",
       "matched": 0,
@@ -857,7 +860,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s39:LKA",
-      "lastAttempted": "2026-12-02T06:07:45+00:00",
+      "lastAttempted": "2026-12-02T06:17:17+00:00",
       "result": "failed",
       "limitation": "HTTP 404. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -875,12 +878,12 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s40:LKA",
-      "lastAttempted": "2026-12-02T06:07:45+00:00",
+      "lastAttempted": "2026-12-02T06:17:17+00:00",
       "resolvedUrl": "https://www.waterboard.lk/tenders/",
       "result": "checked",
       "limitation": "First listing page parsed, 1308 links examined. Pagination and generic attachment labels require manual review.",
       "matched": 0,
-      "lastSuccessful": "2026-12-02T06:07:45+00:00"
+      "lastSuccessful": "2026-12-02T06:17:17+00:00"
     },
     {
       "id": "s41",
@@ -894,9 +897,10 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s41:PHL",
-      "lastAttempted": "2026-12-02T06:07:45+00:00",
-      "result": "failed",
-      "limitation": "Exceeded 30 redirects.",
+      "lastAttempted": "2026-12-02T06:17:17+00:00",
+      "resolvedUrl": "https://notices.philgeps.gov.ph/GEPSNONPILOT/ErrorPage/ErrorPage.aspx",
+      "result": "manual",
+      "limitation": "Portal reached. Search forms, pagination, or agency navigation need a source-specific check.",
       "matched": 0,
       "lastSuccessful": null
     },
@@ -912,7 +916,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s42:PHL",
-      "lastAttempted": "2026-12-02T06:07:45+00:00",
+      "lastAttempted": "2026-12-02T06:17:17+00:00",
       "resolvedUrl": "https://www.dpwh.gov.ph/dpwh/business/procurement",
       "result": "blocked",
       "limitation": "The portal returned an access challenge. Use the official browser search for notice rows.",
@@ -931,7 +935,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s43:PHL",
-      "lastAttempted": "2026-12-02T06:07:46+00:00",
+      "lastAttempted": "2026-12-02T06:17:18+00:00",
       "result": "blocked",
       "limitation": "HTTP 403. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -949,7 +953,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s44:PHL",
-      "lastAttempted": "2026-12-02T06:07:46+00:00",
+      "lastAttempted": "2026-12-02T06:17:18+00:00",
       "result": "blocked",
       "limitation": "HTTP 403. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -969,7 +973,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s45:VNM",
-      "lastAttempted": "2026-12-02T06:07:46+00:00",
+      "lastAttempted": "2026-12-02T06:17:18+00:00",
       "result": "failed",
       "limitation": "The server offered a TLS key below the collector’s security requirements.",
       "matched": 0,
@@ -987,7 +991,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s46:VNM",
-      "lastAttempted": "2026-12-02T06:07:47+00:00",
+      "lastAttempted": "2026-12-02T06:17:18+00:00",
       "resolvedUrl": "https://baodauthau.vn/",
       "result": "discovery",
       "limitation": "Discovery entry point reached; leads require confirmation with the buyer or donor.",
@@ -1006,7 +1010,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s47:VNM",
-      "lastAttempted": "2026-12-02T06:07:47+00:00",
+      "lastAttempted": "2026-12-02T06:17:18+00:00",
       "resolvedUrl": "https://drvn.gov.vn/",
       "result": "manual",
       "limitation": "Portal reached. Search forms, pagination, or agency navigation need a source-specific check.",
@@ -1027,7 +1031,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s48:IDN",
-      "lastAttempted": "2026-12-02T06:07:48+00:00",
+      "lastAttempted": "2026-12-02T06:17:19+00:00",
       "result": "blocked",
       "limitation": "HTTP 403. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -1045,7 +1049,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s49:IDN",
-      "lastAttempted": "2026-12-02T06:07:49+00:00",
+      "lastAttempted": "2026-12-02T06:17:19+00:00",
       "result": "failed",
       "limitation": "Network connection failed or timed out.",
       "matched": 0,
@@ -1065,7 +1069,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s50:IDN",
-      "lastAttempted": "2026-12-02T06:07:49+00:00",
+      "lastAttempted": "2026-12-02T06:17:20+00:00",
       "result": "blocked",
       "limitation": "HTTP 403. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -1083,7 +1087,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s51:IDN",
-      "lastAttempted": "2026-12-02T06:07:49+00:00",
+      "lastAttempted": "2026-12-02T06:17:20+00:00",
       "result": "failed",
       "limitation": "Network connection failed or timed out.",
       "matched": 0,
@@ -1101,7 +1105,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s52:IDN",
-      "lastAttempted": "2026-12-02T06:07:49+00:00",
+      "lastAttempted": "2026-12-02T06:17:20+00:00",
       "result": "failed",
       "limitation": "Network connection failed or timed out.",
       "matched": 0,
@@ -1119,11 +1123,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s53:BGD",
-      "lastAttempted": "2026-12-02T06:07:49+00:00",
+      "lastAttempted": "2026-12-02T06:17:20+00:00",
       "result": "checked",
       "limitation": "200 API notices examined; 6 exclusions and 7 recent package updates indexed. 58-day lookback.",
       "matched": 0,
-      "lastSuccessful": "2026-12-02T06:07:49+00:00"
+      "lastSuccessful": "2026-12-02T06:17:20+00:00"
     },
     {
       "id": "s53",
@@ -1137,11 +1141,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s53:KEN",
-      "lastAttempted": "2026-12-02T06:07:50+00:00",
+      "lastAttempted": "2026-12-02T06:17:21+00:00",
       "result": "checked",
       "limitation": "150 API notices examined; 14 exclusions and 11 recent package updates indexed. 58-day lookback.",
       "matched": 2,
-      "lastSuccessful": "2026-12-02T06:07:50+00:00"
+      "lastSuccessful": "2026-12-02T06:17:21+00:00"
     },
     {
       "id": "s53",
@@ -1155,11 +1159,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s53:KHM",
-      "lastAttempted": "2026-12-02T06:07:50+00:00",
+      "lastAttempted": "2026-12-02T06:17:21+00:00",
       "result": "checked",
       "limitation": "200 API notices examined; 1 exclusions and 8 recent package updates indexed. 58-day lookback.",
       "matched": 0,
-      "lastSuccessful": "2026-12-02T06:07:50+00:00"
+      "lastSuccessful": "2026-12-02T06:17:21+00:00"
     },
     {
       "id": "s53",
@@ -1173,11 +1177,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s53:UZB",
-      "lastAttempted": "2026-12-02T06:07:50+00:00",
+      "lastAttempted": "2026-12-02T06:17:22+00:00",
       "result": "checked",
       "limitation": "100 API notices examined; 8 exclusions and 20 recent package updates indexed. 58-day lookback.",
       "matched": 1,
-      "lastSuccessful": "2026-12-02T06:07:50+00:00"
+      "lastSuccessful": "2026-12-02T06:17:22+00:00"
     },
     {
       "id": "s53",
@@ -1191,11 +1195,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s53:PAK",
-      "lastAttempted": "2026-12-02T06:07:51+00:00",
+      "lastAttempted": "2026-12-02T06:17:22+00:00",
       "result": "checked",
       "limitation": "300 API notices examined; 15 exclusions and 19 recent package updates indexed. 58-day lookback.",
       "matched": 0,
-      "lastSuccessful": "2026-12-02T06:07:51+00:00"
+      "lastSuccessful": "2026-12-02T06:17:22+00:00"
     },
     {
       "id": "s53",
@@ -1209,11 +1213,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s53:BTN",
-      "lastAttempted": "2026-12-02T06:07:51+00:00",
+      "lastAttempted": "2026-12-02T06:17:22+00:00",
       "result": "checked",
       "limitation": "50 API notices examined; 0 exclusions and 6 recent package updates indexed. 58-day lookback.",
       "matched": 0,
-      "lastSuccessful": "2026-12-02T06:07:51+00:00"
+      "lastSuccessful": "2026-12-02T06:17:22+00:00"
     },
     {
       "id": "s53",
@@ -1227,11 +1231,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s53:LAO",
-      "lastAttempted": "2026-12-02T06:07:51+00:00",
+      "lastAttempted": "2026-12-02T06:17:22+00:00",
       "result": "checked",
       "limitation": "50 API notices examined; 4 exclusions and 8 recent package updates indexed. 58-day lookback.",
       "matched": 0,
-      "lastSuccessful": "2026-12-02T06:07:51+00:00"
+      "lastSuccessful": "2026-12-02T06:17:22+00:00"
     },
     {
       "id": "s53",
@@ -1245,11 +1249,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s53:KAZ",
-      "lastAttempted": "2026-12-02T06:07:51+00:00",
+      "lastAttempted": "2026-12-02T06:17:22+00:00",
       "result": "checked",
       "limitation": "50 API notices examined; 1 exclusions and 0 recent package updates indexed. 58-day lookback.",
       "matched": 0,
-      "lastSuccessful": "2026-12-02T06:07:51+00:00"
+      "lastSuccessful": "2026-12-02T06:17:22+00:00"
     },
     {
       "id": "s53",
@@ -1263,11 +1267,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s53:LKA",
-      "lastAttempted": "2026-12-02T06:07:51+00:00",
+      "lastAttempted": "2026-12-02T06:17:22+00:00",
       "result": "checked",
       "limitation": "200 API notices examined; 0 exclusions and 10 recent package updates indexed. 58-day lookback.",
       "matched": 1,
-      "lastSuccessful": "2026-12-02T06:07:51+00:00"
+      "lastSuccessful": "2026-12-02T06:17:22+00:00"
     },
     {
       "id": "s53",
@@ -1281,11 +1285,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s53:PHL",
-      "lastAttempted": "2026-12-02T06:07:51+00:00",
+      "lastAttempted": "2026-12-02T06:17:23+00:00",
       "result": "checked",
       "limitation": "100 API notices examined; 0 exclusions and 3 recent package updates indexed. 58-day lookback.",
       "matched": 0,
-      "lastSuccessful": "2026-12-02T06:07:51+00:00"
+      "lastSuccessful": "2026-12-02T06:17:23+00:00"
     },
     {
       "id": "s53",
@@ -1299,11 +1303,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s53:VNM",
-      "lastAttempted": "2026-12-02T06:07:51+00:00",
+      "lastAttempted": "2026-12-02T06:17:23+00:00",
       "result": "checked",
       "limitation": "50 API notices examined; 1 exclusions and 0 recent package updates indexed. 58-day lookback.",
       "matched": 0,
-      "lastSuccessful": "2026-12-02T06:07:51+00:00"
+      "lastSuccessful": "2026-12-02T06:17:23+00:00"
     },
     {
       "id": "s53",
@@ -1317,11 +1321,11 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s53:IDN",
-      "lastAttempted": "2026-12-02T06:07:52+00:00",
+      "lastAttempted": "2026-12-02T06:17:23+00:00",
       "result": "checked",
       "limitation": "200 API notices examined; 4 exclusions and 28 recent package updates indexed. 58-day lookback.",
       "matched": 1,
-      "lastSuccessful": "2026-12-02T06:07:52+00:00"
+      "lastSuccessful": "2026-12-02T06:17:23+00:00"
     },
     {
       "id": "s54",
@@ -1335,7 +1339,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s54:ALL",
-      "lastAttempted": "2026-12-02T06:07:52+00:00",
+      "lastAttempted": "2026-12-02T06:17:23+00:00",
       "result": "blocked",
       "limitation": "HTTP 403. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -1355,7 +1359,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s55:ALL",
-      "lastAttempted": "2026-12-02T06:07:52+00:00",
+      "lastAttempted": "2026-12-02T06:17:23+00:00",
       "result": "blocked",
       "limitation": "HTTP 403. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -1373,13 +1377,13 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s56:ALL",
-      "lastAttempted": "2026-12-02T06:07:52+00:00",
+      "lastAttempted": "2026-12-02T06:17:23+00:00",
       "resolvedUrl": "https://www.aiib.org/en/opportunities/business/project-procurement/list.html",
       "catalogUrl": "https://www.aiib.org/en/opportunities/business/project-procurement/_common/ppo-data-all.js?t=1784959500163",
       "result": "checked",
       "limitation": "1225 catalogue rows parsed; 565 in target markets. 8 EOIs dated in the last 120 days; 1 with missing or inconsistent closing dates; 2 current EOIs without a sector match in the catalogue. Notice attachments and login-only documents require review.",
       "matched": 0,
-      "lastSuccessful": "2026-12-02T06:07:52+00:00"
+      "lastSuccessful": "2026-12-02T06:17:23+00:00"
     },
     {
       "id": "s57",
@@ -1393,12 +1397,12 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s57:ALL",
-      "lastAttempted": "2026-12-02T06:07:52+00:00",
+      "lastAttempted": "2026-12-02T06:17:23+00:00",
       "resolvedUrl": "https://www.isdb.org/project-procurement/tenders",
       "result": "checked",
       "limitation": "First listing page parsed, 55 links examined. Pagination and generic attachment labels require manual review.",
       "matched": 1,
-      "lastSuccessful": "2026-12-02T06:07:52+00:00"
+      "lastSuccessful": "2026-12-02T06:17:23+00:00"
     },
     {
       "id": "s58",
@@ -1412,7 +1416,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s58:ALL",
-      "lastAttempted": "2026-12-02T06:07:52+00:00",
+      "lastAttempted": "2026-12-02T06:17:24+00:00",
       "resolvedUrl": "https://ecepp.ebrd.com/delta/index.html",
       "result": "manual",
       "limitation": "Portal reached. Search forms, pagination, or agency navigation need a source-specific check.",
@@ -1431,7 +1435,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s59:KEN",
-      "lastAttempted": "2026-12-02T06:07:52+00:00",
+      "lastAttempted": "2026-12-02T06:17:24+00:00",
       "result": "blocked",
       "limitation": "HTTP 403. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -1449,7 +1453,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s60:ALL",
-      "lastAttempted": "2026-12-02T06:07:53+00:00",
+      "lastAttempted": "2026-12-02T06:17:24+00:00",
       "result": "failed",
       "limitation": "HTTP 404. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -1467,7 +1471,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s61:ALL",
-      "lastAttempted": "2026-12-02T06:07:53+00:00",
+      "lastAttempted": "2026-12-02T06:17:25+00:00",
       "result": "blocked",
       "limitation": "HTTP 403. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -1485,7 +1489,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s62:ALL",
-      "lastAttempted": "2026-12-02T06:07:53+00:00",
+      "lastAttempted": "2026-12-02T06:17:25+00:00",
       "resolvedUrl": "https://afd.dgmarket.com/",
       "result": "manual",
       "limitation": "Portal reached. Search forms, pagination, or agency navigation need a source-specific check.",
@@ -1504,8 +1508,8 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s63:ALL",
-      "lastAttempted": "2026-12-02T06:07:53+00:00",
-      "resolvedUrl": "https://validate.perfdrive.com/?ssa=757126c3-e73a-4249-8598-58394883e528&ssb=63538269739&ssc=https%3A%2F%2Fwww.gtai.de%2Fen%2Ftrade&ssi=82e35b6f-dgme-4059-8ac6-34e171307a37&ssk=botmanager_support@radware.com&ssm=74305974981738672132297208898254&ssn=807c36a58e4f7dc4642a22b5a26aa2113b70944fb7a6-d601-4857-90959c&sso=e2acc6d8-d761e51752e4be982ad8e791da7ae6100ebbf2d05a8e0fae&ssp=08588970791796136483179611180615800&ssq=97013479167401578065891674355919402744688&ssr=MTM1LjExOS4yMTAuMjQ1&sst=SoilTestOpportunityDesk/1.0%20public%20procurement%20monitor&ssu=&ssv=&ssw=&ssx=eyJyZCI6Imd0YWkuZGUiLCJfX3V6bWYiOiI3ZjkwMDA5NDRmYjdhNi1kNjAxLTQ4NTctOTZkOC1kNzYxZTUxNzUyZTQxLTE3OTYxOTE2NzQxOTMxMzYtMDA0ZTU4M2NjNzE5OWZiM2RiNjEzIiwidXpteCI6IjdmYzAwMDM1MWI0ODg4LWJlMWYtNDMyZC1hODA4LWJmOTMyNDEwYWQyYjEtMTc5NjE5MTY3NDE5MzEzNi0wMTAxMTk4NGNjOGRjMWY1N2ZkMTMifQ==",
+      "lastAttempted": "2026-12-02T06:17:25+00:00",
+      "resolvedUrl": "https://validate.perfdrive.com/?ssa=46381099-60dd-44d8-976e-2ea4bfcfe31c&ssb=43721238019&ssc=https%3A%2F%2Fwww.gtai.de%2Fen%2Ftrade&ssi=bbe108bd-dgme-4315-9b89-353298c7812e&ssk=botmanager_support@radware.com&ssm=01549438582677207137426401343413&ssn=c4361e079b5a21ccebc08b2326d95ab6814bd79784be-67e7-4918-9e0d56&sso=1960c108-9aca67128541ee457c44a8762075fe2731feaabe2393dae4&ssp=69854965761796199617179613829067517&ssq=39844809224651166494792246965668622171977&ssr=NTIuMTU0LjIwLjEwMA==&sst=SoilTestOpportunityDesk/1.0%20public%20procurement%20monitor&ssu=&ssv=&ssw=&ssx=eyJ1em14IjoiN2ZjMDAwYjQ1YWM1ODgtYjkyNC00OTljLWJkZjktZjMwYzBhZDY0Y2UyMS0xNzk2MTkyMjQ2NjMyMjQ0LTAxMDM0ZmQxNzlkYjEzMTZkYWExMyIsIl9fdXptZiI6IjdmOTAwMGQ3OTc4NGJlLTY3ZTctNDkxOC05MTA4LTlhY2E2NzEyODU0MTEtMTc5NjE5MjI0NjYzMjI0NC0wMDRlNTliODEwMzRhZThjOGJlMTMiLCJyZCI6Imd0YWkuZGUifQ==",
       "result": "discovery",
       "limitation": "Discovery entry point reached; leads require confirmation with the buyer or donor.",
       "matched": 0,
@@ -1523,7 +1527,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s64:ALL",
-      "lastAttempted": "2026-12-02T06:07:53+00:00",
+      "lastAttempted": "2026-12-02T06:17:26+00:00",
       "result": "failed",
       "limitation": "HTTP 404. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -1541,7 +1545,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s65:ALL",
-      "lastAttempted": "2026-12-02T06:07:53+00:00",
+      "lastAttempted": "2026-12-02T06:17:26+00:00",
       "resolvedUrl": "https://www.edcfkorea.go.kr/he/HPHYFE026M01",
       "result": "manual",
       "limitation": "Portal reached. Search forms, pagination, or agency navigation need a source-specific check.",
@@ -1560,7 +1564,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s66:ALL",
-      "lastAttempted": "2026-12-02T06:07:54+00:00",
+      "lastAttempted": "2026-12-02T06:17:27+00:00",
       "result": "failed",
       "limitation": "HTTP 404. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -1578,7 +1582,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s67:ALL",
-      "lastAttempted": "2026-12-02T06:07:54+00:00",
+      "lastAttempted": "2026-12-02T06:17:27+00:00",
       "resolvedUrl": "https://ted.europa.eu/en/",
       "result": "failed",
       "limitation": "No readable page content",
@@ -1597,7 +1601,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s68:ALL",
-      "lastAttempted": "2026-12-02T06:07:54+00:00",
+      "lastAttempted": "2026-12-02T06:17:27+00:00",
       "result": "failed",
       "limitation": "HTTP 404. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -1615,7 +1619,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s69:ALL",
-      "lastAttempted": "2026-12-02T06:07:55+00:00",
+      "lastAttempted": "2026-12-02T06:17:27+00:00",
       "resolvedUrl": "https://fcdo.bravosolution.co.uk/",
       "result": "manual",
       "limitation": "Page shell returned; procurement rows need browser access.",
@@ -1634,7 +1638,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s70:ALL",
-      "lastAttempted": "2026-12-02T06:07:55+00:00",
+      "lastAttempted": "2026-12-02T06:17:27+00:00",
       "result": "blocked",
       "limitation": "HTTP 403. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -1652,7 +1656,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s71:ALL",
-      "lastAttempted": "2026-12-02T06:07:55+00:00",
+      "lastAttempted": "2026-12-02T06:17:27+00:00",
       "resolvedUrl": "https://www.simap.ch/en",
       "result": "manual",
       "limitation": "Portal reached. Search forms, pagination, or agency navigation need a source-specific check.",
@@ -1671,7 +1675,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s72:ALL",
-      "lastAttempted": "2026-12-02T06:07:55+00:00",
+      "lastAttempted": "2026-12-02T06:17:28+00:00",
       "resolvedUrl": "https://www.ungm.org/Public/Notice",
       "result": "manual",
       "limitation": "Portal reached. Search forms, pagination, or agency navigation need a source-specific check.",
@@ -1690,7 +1694,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s73:ALL",
-      "lastAttempted": "2026-12-02T06:07:55+00:00",
+      "lastAttempted": "2026-12-02T06:17:28+00:00",
       "resolvedUrl": "https://fidic.org/membership/membership_associations",
       "result": "discovery",
       "limitation": "Discovery entry point reached; leads require confirmation with the buyer or donor.",
@@ -1709,7 +1713,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s74:ALL",
-      "lastAttempted": "2026-12-02T06:07:55+00:00",
+      "lastAttempted": "2026-12-02T06:17:28+00:00",
       "resolvedUrl": "https://www.developmentaid.org/tenders",
       "result": "discovery",
       "limitation": "Discovery entry point reached; leads require confirmation with the buyer or donor.",
@@ -1728,7 +1732,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s75:ALL",
-      "lastAttempted": "2026-12-02T06:07:56+00:00",
+      "lastAttempted": "2026-12-02T06:17:28+00:00",
       "result": "blocked",
       "limitation": "HTTP 403. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -1746,7 +1750,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s76:ALL",
-      "lastAttempted": "2026-12-02T06:07:56+00:00",
+      "lastAttempted": "2026-12-02T06:17:28+00:00",
       "resolvedUrl": "https://www.globaltenders.com/",
       "result": "discovery",
       "limitation": "Discovery entry point reached; leads require confirmation with the buyer or donor.",
@@ -1765,7 +1769,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s77:ALL",
-      "lastAttempted": "2026-12-02T06:07:56+00:00",
+      "lastAttempted": "2026-12-02T06:17:28+00:00",
       "result": "blocked",
       "limitation": "HTTP 403. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -1783,7 +1787,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s78:ALL",
-      "lastAttempted": "2026-12-02T06:07:56+00:00",
+      "lastAttempted": "2026-12-02T06:17:29+00:00",
       "result": "blocked",
       "limitation": "HTTP 403. Official indexed or manual review may be necessary.",
       "matched": 0,
@@ -1801,7 +1805,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s79:ALL",
-      "lastAttempted": "2026-12-02T06:07:56+00:00",
+      "lastAttempted": "2026-12-02T06:17:29+00:00",
       "resolvedUrl": "https://www.tenderdetail.com/",
       "result": "discovery",
       "limitation": "Discovery entry point reached; leads require confirmation with the buyer or donor.",
@@ -1820,7 +1824,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s80:ALL",
-      "lastAttempted": "2026-12-02T06:07:56+00:00",
+      "lastAttempted": "2026-12-02T06:17:29+00:00",
       "resolvedUrl": "https://www.biddetail.com/",
       "result": "discovery",
       "limitation": "Discovery entry point reached; leads require confirmation with the buyer or donor.",
@@ -1839,7 +1843,7 @@
       "attachments": "Verify documents in exact notice or procurement portal.",
       "amendments": "Look up package reference on the buyer's listing and designated donor portal.",
       "key": "s81:ALL",
-      "lastAttempted": "2026-12-02T06:07:56+00:00",
+      "lastAttempted": "2026-12-02T06:17:29+00:00",
       "resolvedUrl": "https://www.tendersinfo.com/",
       "result": "discovery",
       "limitation": "Discovery entry point reached; leads require confirmation with the buyer or donor.",
@@ -1885,7 +1889,7 @@
       "searchTerms": "KeNHA/3010/2026 PPIP 310402 iRAP shortlist award",
       "verifiedAt": "2026-12-01",
       "documentDigest": "f12a3694030b20a737f0e5813bc4696af562672aaa1f9d80d4f49b6a204990ce",
-      "torCheckedAt": "2026-12-02T06:07:34+00:00",
+      "torCheckedAt": "2026-12-02T06:17:05+00:00",
       "torReachable": true
     },
     {
@@ -1920,10 +1924,69 @@
       "manual": "Open the project page and select the 2 November 2026 REOI. Open the published REOI and Terms of Reference in the ZIP. Confirm any re-advertisement or extension against KKLRNP/QCBS/3.1.",
       "searchTerms": "KKLRNP/QCBS/3.1 P000871 GIS Avtoyulinvest addendum",
       "verifiedAt": "2026-12-01",
-      "noticeCheckedAt": "2026-12-02T06:07:34+00:00",
+      "projectProcurementDocuments": [
+        {
+          "label": "Procurement Plan (December 3, 2025)",
+          "url": "https://www.aiib.org/en/projects/details/2025/_download/Uzbekistan/P000871_Publication_of_Procurement_Plan.xlsx"
+        },
+        {
+          "label": "Request for Expressions of Interest (July 16, 2025)",
+          "url": "https://www.aiib.org/en/projects/details/2025/_download/Uzbekistan/Request_for_Expressions_of_Interest_REOI_KK_ROADS_finalrevision-6-2.pdf"
+        },
+        {
+          "label": "Specific Procurement Notice (August 20, 2025)",
+          "url": "https://www.aiib.org/en/projects/details/2025/_download/Uzbekistan/SPN-Karakalpakstan.pdf"
+        },
+        {
+          "label": "Specific Procurement Notice (July 9, 2025)",
+          "url": "https://www.aiib.org/en/projects/details/2025/_download/Uzbekistan/Specific-Procurement-Notice.pdf"
+        },
+        {
+          "label": "Contract Award Notice (October 8, 2026)",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Karakalpakstan-and-Khorezm-Local-Roads-Network-Reconstruction-ProjectKKLRNP-CW-01_Lot-2-retender_Contract_AwardGoods_Works_NCS.pdf"
+        },
+        {
+          "label": "Contract Award Notice (October 8, 2026)",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Karakalpakstan-and-Khorezm-Local-Roads-Network-Reconstruction-ProjectKKLRNP-CW-01_Lot-3-retender_Contract_AwardGoods_Works_NCS.pdf"
+        },
+        {
+          "label": "Contract Award Notice (September 15, 2026)",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Karakalpakstan-and-Khorezm-Local-Roads-Network-Rehabilitation-ProjectKKLRNP-CW-02-1_Contract_AwardGoods_Works_NCS.pdf"
+        },
+        {
+          "label": "Contract Award Notice (September 15, 2026)",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Karakalpakstan-and-Khorezm-Local-Roads-Network-Rehabilitation-ProjectKKLRNP-CW-02-2_Contract_AwardGoods_Works_NCS.pdf"
+        },
+        {
+          "label": "Contract Award Notice (September 15, 2026)",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Karakalpakstan-and-Khorezm-Local-Roads-Network-Rehabilitation-ProjectKKLRNP-CW-02-3_Contract_AwardGoods_Works_NCS.pdf"
+        },
+        {
+          "label": "Contract Award Notice (September 15, 2026)",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Karakalpakstan-and-Khorezm-Local-Roads-Network-Rehabilitation-ProjectKKLRNP-CW-02-4_Contract_AwardGoods_Works_NCS.pdf"
+        },
+        {
+          "label": "Contract Award Notice (September 30, 2026)",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Karakalpakstan-and-Khorezm-Local-Roads-Network-Rehabilitation-Project_Contract_AwardConsulting-Services.pdf"
+        },
+        {
+          "label": "Procurement Plan (January 14, 2026)",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/P000871_Publication_of_Procurement_Plan_.xlsx"
+        },
+        {
+          "label": "Request for Expressions of Interest (November 2, 2026)",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/REOI_KK_ROADS_GIS_PLATFORM.zip"
+        },
+        {
+          "label": "Specific Procurement Notice (January 20, 2026)",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Specific-Procurement-Notice-20012026.pdf"
+        }
+      ],
+      "projectProcurementCheckedAt": "2026-12-02T06:17:05+00:00",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
       "noticeDigest": "6ec985a3cf4cf32cc15e146a6e85408b1757c505abc773711c7f2f9790e3d6ff",
       "documentDigest": "6ec985a3cf4cf32cc15e146a6e85408b1757c505abc773711c7f2f9790e3d6ff",
-      "torCheckedAt": "2026-12-02T06:07:34+00:00",
+      "torCheckedAt": "2026-12-02T06:17:05+00:00",
       "torReachable": true
     },
     {
@@ -1961,14 +2024,14 @@
       "manual": "Open the KUSP REOI and check §§8–10. Match contract reference against the official TOR cover and check the State Department tenders list for extensions.",
       "searchTerms": "KE-MOTI-573511-CS-QCBS Dadaab Kakuma addendum",
       "verifiedAt": "2026-11-29",
-      "packageIndexAttemptedAt": "2026-12-02T06:07:34+00:00",
-      "packageIndexCheckedAt": "2026-12-02T06:07:34+00:00",
+      "packageIndexAttemptedAt": "2026-12-02T06:17:05+00:00",
+      "packageIndexCheckedAt": "2026-12-02T06:17:05+00:00",
       "packageIndexUrl": "https://search.worldbank.org/api/v2/procnotices?format=json&rows=50&bid_reference_no=KE-MOTI-573511-CS-QCBS",
       "packageIndexResult": "1 official notices match this country, project and reference.",
-      "noticeCheckedAt": "2026-12-02T06:07:34+00:00",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
       "noticeDigest": "109ab10a39657b5a0034ab98a0bff267b7080ab5eee56f251efcfec12ff7dcba",
       "documentDigest": "430862a213f9df1c5b8eed427109b4f360855f61ec75f96d417a91391cb6430b",
-      "torCheckedAt": "2026-12-02T06:07:34+00:00",
+      "torCheckedAt": "2026-12-02T06:17:05+00:00",
       "torReachable": true,
       "corroboratingDigest": "e6963552da5d7d2798c50c8a79c1aaba4cf8f554774ecb9ebf7ea8f22c16ee48"
     },
@@ -2041,14 +2104,14 @@
       "manual": "Open the AIIB REOI, check its deadline and submission address on page 3, and follow the TOR link on page 2. Open World Bank API notice OP00477175 and compare the extension in the opening paragraph, then check the exact-reference index for later notices.",
       "searchTerms": "RIDP-II-QCBS-01 P509427 OP00477175 extension Independent Verification Agent",
       "verifiedAt": "2026-12-01",
-      "packageIndexAttemptedAt": "2026-12-02T06:07:34+00:00",
-      "packageIndexCheckedAt": "2026-12-02T06:07:34+00:00",
+      "packageIndexAttemptedAt": "2026-12-02T06:17:05+00:00",
+      "packageIndexCheckedAt": "2026-12-02T06:17:05+00:00",
       "packageIndexUrl": "https://search.worldbank.org/api/v2/procnotices?format=json&rows=50&bid_reference_no=RIDP-II-QCBS-01",
       "packageIndexResult": "1 official notices match this country, project and reference.",
-      "noticeCheckedAt": "2026-12-02T06:07:34+00:00",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
       "noticeDigest": "fde9c55cb4d97fe699e1c14f37daa03663642b3e8546f6dab2d60d36211d0984",
       "documentDigest": "6aa6119579f81c7d6f46a43b1e7e596399570d800ecad41ad47e2399543a0bb2",
-      "torCheckedAt": "2026-12-02T06:07:34+00:00",
+      "torCheckedAt": "2026-12-02T06:17:05+00:00",
       "torReachable": true
     },
     {
@@ -2087,11 +2150,11 @@
       "manual": "Open notice OP00483617. If the detail page is empty, open the World Bank JSON source and search OP00483617 under notice_text. Check Uzsuvtaminot and the World Bank for the latest issue of WASIS-FS-QCBS/RB.",
       "searchTerms": "WASIS-FS-QCBS/RB Talimarjan Muborak addendum tender",
       "verifiedAt": "2026-11-29",
-      "packageIndexAttemptedAt": "2026-12-02T06:07:34+00:00",
-      "packageIndexCheckedAt": "2026-12-02T06:07:34+00:00",
+      "packageIndexAttemptedAt": "2026-12-02T06:17:05+00:00",
+      "packageIndexCheckedAt": "2026-12-02T06:17:05+00:00",
       "packageIndexUrl": "https://search.worldbank.org/api/v2/procnotices?format=json&rows=50&bid_reference_no=WASIS-FS-QCBS%2FRB",
       "packageIndexResult": "1 official notices match this country, project and reference.",
-      "noticeCheckedAt": "2026-12-02T06:07:34+00:00",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
       "noticeDigest": "e55f4d3d7b39f3d03f6713a571ace16f1ffd7e187ea19e4a4ec4dfb74fc429be"
     },
     {
@@ -2132,14 +2195,14 @@
       "verifiedAt": "2026-11-29",
       "searchTerms": "LK-REVIVE-PMU-573669-CS-QCBS REVIVE regional development plans addendum",
       "manual": "Match the package reference on the signed ministry REOI and revised TOR. Check the ministry Procurement listing for a newer document; confirm the closing time in REOI §10.",
-      "packageIndexAttemptedAt": "2026-12-02T06:07:34+00:00",
-      "packageIndexCheckedAt": "2026-12-02T06:07:34+00:00",
+      "packageIndexAttemptedAt": "2026-12-02T06:17:05+00:00",
+      "packageIndexCheckedAt": "2026-12-02T06:17:05+00:00",
       "packageIndexUrl": "https://search.worldbank.org/api/v2/procnotices?format=json&rows=50&bid_reference_no=LK-REVIVE-PMU-573669-CS-QCBS",
       "packageIndexResult": "1 official notices match this country, project and reference.",
-      "noticeCheckedAt": "2026-12-02T06:07:34+00:00",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
       "noticeDigest": "e8858d134b94c334f94500b8cec7eb5a8902d3ac543b11bcbbef1f26757f8cab",
       "documentDigest": "af35b97c738517f5ab9d303a11913edf9e8519e8baf7b64f8021c480d6424d71",
-      "torCheckedAt": "2026-12-02T06:07:34+00:00",
+      "torCheckedAt": "2026-12-02T06:17:05+00:00",
       "torReachable": true
     },
     {
@@ -2178,10 +2241,10 @@
       "marker": "on 22 December 2026",
       "verifiedAt": "2026-11-29",
       "tor": "https://drive.usercontent.google.com/download?id=1tM4XS6byeH7Jj-0kh5iIW2uLcDHTNTE4&export=download",
-      "noticeCheckedAt": "2026-12-02T06:07:34+00:00",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
       "noticeDigest": "9924614758f027927dde6101946ba0fe7ff2a2375a774450cce0bfc655a84ac2",
       "documentDigest": "c3b5eb3997a96450115ba24492b2c59f4502102873b9cda496355a87e0a909f8",
-      "torCheckedAt": "2026-12-02T06:07:34+00:00",
+      "torCheckedAt": "2026-12-02T06:17:05+00:00",
       "torReachable": true,
       "corroboratingDigest": "22a2506f03aa2b5c64d361fc9c33894be772089d7fea0fba0f8e7831841682f6"
     },
@@ -2221,10 +2284,10 @@
       "marker": "on 04 January 2027",
       "verifiedAt": "2026-11-29",
       "tor": "https://drive.usercontent.google.com/download?id=1txjMbVM7YXSOgKMX2HPrT0-nGYpafM69&export=download",
-      "noticeCheckedAt": "2026-12-02T06:07:34+00:00",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
       "noticeDigest": "3cdc19cca899c86b44af2c3e0e1533a1ddb2cd194eb55626ff71e85121f75494",
       "documentDigest": "1b28df24af084fe75264e2cbc5e79bbe4ad612782a70028c5cb988188cda3944",
-      "torCheckedAt": "2026-12-02T06:07:34+00:00",
+      "torCheckedAt": "2026-12-02T06:17:05+00:00",
       "torReachable": true,
       "corroboratingDigest": "acf30ecb9882dd2c9d9ddb46b025769f19f4b371efd5a06bd3514d1ae70b5cb8"
     },
@@ -2266,10 +2329,10 @@
       "manual": "Open the latest Pakistan Railways entry and download the AIIB ZIP. Compare Corrigendum 2 with the original REOI and confirm the current deadline in ADB CMS, searching PR/ML-1/Cons-1.",
       "searchTerms": "PR/ML-1/Cons-1 60009-001 PMCSC Corrigendum No. 2 PID(L) 1296/2026",
       "verifiedAt": "2026-12-01",
-      "noticeCheckedAt": "2026-12-02T06:07:34+00:00",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
       "noticeDigest": "fd64be77dc341a9a8cdf8e06010e404540740c34268cdaed4096c678b932ba5d",
       "documentDigest": "fd64be77dc341a9a8cdf8e06010e404540740c34268cdaed4096c678b932ba5d",
-      "torCheckedAt": "2026-12-02T06:07:34+00:00",
+      "torCheckedAt": "2026-12-02T06:17:05+00:00",
       "torReachable": true,
       "corroboratingDigest": "2624d84eb3ab442ebf9422fd8aec225aad8e1c8c90b68a4cbf373825ba375d29"
     },
@@ -2301,8 +2364,40 @@
       "priority": "Watch for the procurement plan and road-supervision package.",
       "searchTerms": "P001167 CORE-8 National Road 8 Cambodia construction supervision consultancy",
       "manual": "Open AIIB’s project page and search the procurement list and MPWT notices for P001167 or CORE-8. Verify the package reference and solicitation before treating it as open.",
-      "noticeCheckedAt": "2026-12-02T06:07:34+00:00",
+      "projectProcurementDocuments": [],
+      "projectProcurementCheckedAt": "2026-12-02T06:17:05+00:00",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
       "noticeDigest": "96287d820f18f34f3c9bf62e79a6d158b52f0668bf28b1045b4cca256d608b11"
+    },
+    {
+      "id": "id-road-connectivity-food-security",
+      "market": "IDN",
+      "title": "Indonesia Road Connectivity Improvement Program to Support Food Self Sufficiency",
+      "reference": "P001094",
+      "project": "Indonesia Road Connectivity Improvement Program to Support Food Self Sufficiency",
+      "projectId": "P001094",
+      "projectUrl": "https://www.aiib.org/en/projects/details/2026/proposed/indonesia-road-connectivity-improvement-program-to-support-food-self-sufficiency.html",
+      "buyer": "Ministry of Public Works, Indonesia",
+      "funding": "Proposed AIIB and World Bank results-based financing",
+      "sectors": [
+        "Roads"
+      ],
+      "status": "PROJECT PIPELINE",
+      "stage": "Proposed results-based program",
+      "publication": "2026-07-27",
+      "notice": "https://www.aiib.org/en/projects/details/2026/_download/Indonesia/PSI-P001094-Indonesia-IRCIP-20260722_clean-version2.pdf",
+      "scope": "The project summary identifies supervision of road improvements, road safety and quality assurance, and capacity building for road asset management. The stated milestones are for project appraisal and financing.",
+      "manual": "Open the July 27 project summary, PDF p. 2, for the road supervision component. Check the project page and Public Works listings for specific packages.",
+      "searchTerms": "P001094 IRCIP road supervision Indonesia pengawasan jalan pemeliharaan jalan",
+      "verifiedAt": "2026-12-02",
+      "projectProcurementDocuments": [],
+      "projectProcurementCheckedAt": "2026-12-02T06:17:05+00:00",
+      "packageIndexAttemptedAt": "2026-12-02T06:17:05+00:00",
+      "packageIndexCheckedAt": "2026-12-02T06:17:05+00:00",
+      "packageIndexUrl": "https://search.worldbank.org/api/v2/procnotices?format=json&rows=50&bid_reference_no=P001094",
+      "packageIndexResult": "0 official notices match this country, project and reference.",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
+      "noticeDigest": "73f6a6aeddba9c54ecdfc501f3861386205bdf76b9c0eaa7b9372af256157446"
     },
     {
       "id": "id-karian-serpong-stage-2",
@@ -2331,7 +2426,9 @@
       "priority": "Watch for water-conveyance design and supervision packages.",
       "searchTerms": "P001121 Karian Serpong jasa konsultansi pengawasan desain studi kelayakan",
       "manual": "Open the AIIB project page and check Project Documents and AIIB project procurement for P001121. Search the project name in SiRUP and SPSE for any buyer package reference.",
-      "noticeCheckedAt": "2026-12-02T06:07:34+00:00",
+      "projectProcurementDocuments": [],
+      "projectProcurementCheckedAt": "2026-12-02T06:17:05+00:00",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
       "noticeDigest": "df21ebbdfb01598a165be6e6d5ee1a0b6c106803dcffb56ab2e52a973c96b612"
     },
     {
@@ -2360,8 +2457,50 @@
       "searchTerms": "P000811 M37 procurement plan construction supervision AIIB",
       "verifiedAt": "2026-11-29",
       "routes": [],
-      "noticeCheckedAt": "2026-12-02T06:07:34+00:00",
+      "projectProcurementDocuments": [
+        {
+          "label": "General Procurement Notice (September 17, 2025)",
+          "url": "https://www.aiib.org/en/projects/details/2025/_download/Uzbekistan/GPN-37-ver1.0-as-published.pdf"
+        },
+        {
+          "label": "Contract Award Notice (September 15, 2026)",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Bukhara-Road-Network-Improvement-Project-Phase-2_Contract_AwardConsulting-Services.pdf"
+        },
+        {
+          "label": "Procurement Plan (June 5, 2026)",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/PP-for-P000811-Bukhara-M37-Corridor-Improvement-Project.xlsx"
+        }
+      ],
+      "projectProcurementCheckedAt": "2026-12-02T06:17:05+00:00",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
       "noticeDigest": "58a52ac729154aded6d3446af0aaecfd02f83456fb1b208a466fc34a99133244"
+    },
+    {
+      "id": "id-optimized-lowland-irrigation",
+      "market": "IDN",
+      "title": "Optimized Lowland Irrigation for Food Security Project",
+      "reference": "P001083",
+      "project": "Optimized Lowland Irrigation for Food Security Project",
+      "projectId": "P001083",
+      "projectUrl": "https://www.aiib.org/en/projects/details/2026/proposed/indonesia-optimized-lowland-irrigation-for-food-security-project.html",
+      "buyer": "Ministry of Public Works, Directorate General of Water Resources",
+      "funding": "Proposed AIIB financing",
+      "sectors": [
+        "Irrigation",
+        "Water resources"
+      ],
+      "status": "PROJECT PIPELINE",
+      "stage": "Proposed project",
+      "publication": "2026-10-23",
+      "notice": "https://www.aiib.org/en/projects/details/2026/_download/Indonesia/2026-10-21_PSI_P001083_ES_PSC1_cleared.pdf",
+      "scope": "The project summary's Component D identifies project management, design review and finalization, construction supervision, and monitoring for lowland irrigation rehabilitation.",
+      "manual": "Open the AIIB project page and check Procurement Documents. Search P001083 and the project title in AIIB procurement and the Ministry's tender listings.",
+      "searchTerms": "P001083 Optimized Lowland Irrigation design review construction supervision jasa konsultansi pengawasan irigasi",
+      "verifiedAt": "2026-12-02",
+      "projectProcurementDocuments": [],
+      "projectProcurementCheckedAt": "2026-12-02T06:17:05+00:00",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
+      "noticeDigest": "ac91a68c7fa6fda25f0d0c3a0e9bf06495ce2f2b725395a8c49cddaddfc9c32b"
     },
     {
       "id": "lead-5afafa40ab7705ec",
@@ -2378,7 +2517,7 @@
       "torStatus": "Not verified",
       "scope": "Matched text in an official listing. Review the notice, latest amendment and firm participation before relying on it.",
       "manual": "Open the exact link and check the buyer listing for a matching reference and subsequent amendments.",
-      "lastSeen": "2026-12-02T06:07:34+00:00"
+      "lastSeen": "2026-12-02T06:17:05+00:00"
     },
     {
       "id": "lead-f348532edc8448ee",
@@ -2407,7 +2546,7 @@
       "sourceAlert": null,
       "scope": "County consultancy scope identified in the original EOI, PDF pp. 3.",
       "manual": "Find CGK/EOI/KUSP/II/JJA/01/26/27 on the county table. Compare the date on the EOI cover with the listing, then check the eligibility table and any corrigendum.",
-      "lastSeen": "2026-12-02T06:07:34+00:00"
+      "lastSeen": "2026-12-02T06:17:05+00:00"
     },
     {
       "id": "lead-c865fb50c47195c3",
@@ -2436,7 +2575,7 @@
       "sourceAlert": null,
       "scope": "County consultancy scope identified in the original EOI, PDF pp. 3.",
       "manual": "Find CGK/EOI/KUSP/II/KAR/01/26/27 on the county table. Compare the date on the EOI cover with the listing, then check the eligibility table and any corrigendum.",
-      "lastSeen": "2026-12-02T06:07:34+00:00"
+      "lastSeen": "2026-12-02T06:17:05+00:00"
     },
     {
       "id": "lead-11198b48421909c1",
@@ -2465,7 +2604,7 @@
       "sourceAlert": null,
       "scope": "County consultancy scope identified in the original EOI, PDF pp. 3.",
       "manual": "Find CGK/EOI/KUSP/II/KIA/01/26/27 on the county table. Compare the date on the EOI cover with the listing, then check the eligibility table and any corrigendum.",
-      "lastSeen": "2026-12-02T06:07:34+00:00"
+      "lastSeen": "2026-12-02T06:17:05+00:00"
     },
     {
       "id": "lead-5a7a55caf72a8a9b",
@@ -2494,7 +2633,7 @@
       "sourceAlert": null,
       "scope": "County consultancy scope identified in the original EOI, PDF pp. 3.",
       "manual": "Find CGK/EOI/KUSP/II/KKU/01/26/27 on the county table. Compare the date on the EOI cover with the listing, then check the eligibility table and any corrigendum.",
-      "lastSeen": "2026-12-02T06:07:34+00:00"
+      "lastSeen": "2026-12-02T06:17:05+00:00"
     },
     {
       "id": "lead-38541504719724e1",
@@ -2523,7 +2662,7 @@
       "sourceAlert": null,
       "scope": "County consultancy scope identified in the original EOI, PDF pp. 3.",
       "manual": "Find CGK/EOI/KUSP/II/LIM/01/26/27 on the county table. Compare the date on the EOI cover with the listing, then check the eligibility table and any corrigendum.",
-      "lastSeen": "2026-12-02T06:07:34+00:00"
+      "lastSeen": "2026-12-02T06:17:05+00:00"
     },
     {
       "id": "lead-91db6c02dd70563d",
@@ -2552,7 +2691,7 @@
       "sourceAlert": null,
       "scope": "County consultancy scope identified in the original EOI, PDF pp. 3.",
       "manual": "Find CGK/EOI/KUSP/II/RUI/01/26/27 on the county table. Compare the date on the EOI cover with the listing, then check the eligibility table and any corrigendum.",
-      "lastSeen": "2026-12-02T06:07:34+00:00"
+      "lastSeen": "2026-12-02T06:17:05+00:00"
     },
     {
       "id": "lead-56daa46845b73965",
@@ -2581,7 +2720,7 @@
       "sourceAlert": null,
       "scope": "County consultancy scope identified in the original EOI, PDF pp. 3.",
       "manual": "Find CGK/EOI/KUSP/II/TKA/01/26/27 on the county table. Compare the date on the EOI cover with the listing, then check the eligibility table and any corrigendum.",
-      "lastSeen": "2026-12-02T06:07:34+00:00"
+      "lastSeen": "2026-12-02T06:17:05+00:00"
     },
     {
       "id": "bgd-edwsrp-cs3-ngo",
@@ -2641,7 +2780,7 @@
       "routes": [],
       "priority": "Review the official evidence if the package fits.",
       "localDeadline": "18 Dec 2026, 23:59 Manila time (buyer says midnight; ADB CMS lists 23:59)",
-      "noticeCheckedAt": "2026-12-02T06:07:34+00:00",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
       "noticeDigest": "7b80aba356f1e9b34463877baf8d1b964edebe97e90d63898e83839cba464196"
     },
     {
@@ -2673,6 +2812,59 @@
       "priority": "Watch for the international firm solicitation and confirm the water-utility scope.",
       "searchTerms": "M-CS-02-E-053389-001-LAO CS-02 Capacity building consultant Loan 4511 Lao",
       "manual": "Open the 26 November plan at section B and find M-CS-02-E-053389-001-LAO. Check the ADB project Tenders tab and CMS for the exact package code."
+    },
+    {
+      "id": "kz-a27-cs01",
+      "market": "KAZ",
+      "title": "Construction Supervision of Design, Build and Maintenance Works and Project Management Consulting Services",
+      "reference": "CS-01",
+      "project": "Reconstruction of A-27 Highway Atyrau–Dossor Section Project",
+      "projectId": "P001023",
+      "dedupeByProject": true,
+      "projectUrl": "https://www.aiib.org/en/projects/details/2026/approved/kazakhstan-reconstruction-of-a-27-highway-atyrau-dossor-section-project.html",
+      "buyer": "JSC NC QazAvtoJol",
+      "funding": "AIIB and Kazakhstan counterpart financing",
+      "sectors": [
+        "Roads",
+        "Bridges"
+      ],
+      "status": "UPCOMING PACKAGE",
+      "stage": "Planned international firm QCBS",
+      "publication": "2026-07-22",
+      "forecastDate": "2026-09-01",
+      "forecast": "Version 2 expected advertisement on 1 September 2026 and signing on 1 February 2027. The planned advertisement date has passed. Current solicitation status is unverified.",
+      "notice": "https://www.aiib.org/en/projects/details/2026/_download/Kazakhstan/Procurement_Plan-P001023-Reconstruction-of-A-27-Highway-Atyrau-Dossor-Section-Project.xlsx",
+      "scope": "Construction supervision and project management for design, build and maintenance of the A-27 Atyrau–Dossor section. The separate works notice identifies four bridges, several overpasses and culverts.",
+      "eligibility": "Unclear",
+      "eligibilityEvidence": "The July 2026 procurement plan, row 10, lists International Open Competitive Selection and QCBS. The consultancy notice should establish licensing, JV and subconsulting conditions.",
+      "manual": "Open AIIB project P001023, select the July 22 procurement plan and read row 10. Check the parent project and use CS-01 together with P001023 or Atyrau–Dossor in the buyer's search. IOCT-01 is a separate works package.",
+      "searchTerms": "P001023 Atyrau Dossor CS-01 QazAvtoJol construction supervision Атырау Доссор технадзор",
+      "verifiedAt": "2026-12-02",
+      "projectProcurementDocuments": [
+        {
+          "label": "General Procurement Notice (October 22, 2025)",
+          "url": "https://www.aiib.org/en/projects/details/2025/_download/Kazakhstan/Atyrau-Dossor-GPN.pdf"
+        },
+        {
+          "label": "Specific Procurement Notice (November 17, 2025)",
+          "url": "https://www.aiib.org/en/projects/details/2025/_download/Kazakhstan/Atyrau-Dossor-SPN.pdf"
+        },
+        {
+          "label": "Procurement Plan (October 22, 2025)",
+          "url": "https://www.aiib.org/en/projects/details/2025/_download/Kazakhstan/Publication-of-Procurement-Plan-P001023_Oct.-22-2025.xlsx"
+        },
+        {
+          "label": "Specific Procurement Notice (August 6, 2026)",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/Kazakhstan/Atyrau-Dossor-IFB-05-08-26.pdf"
+        },
+        {
+          "label": "Procurement Plan (July 22, 2026)",
+          "url": "https://www.aiib.org/en/projects/details/2026/_download/Kazakhstan/Procurement_Plan-P001023-Reconstruction-of-A-27-Highway-Atyrau-Dossor-Section-Project.xlsx"
+        }
+      ],
+      "projectProcurementCheckedAt": "2026-12-02T06:17:05+00:00",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
+      "noticeDigest": "9d5c5f0b5a734d38a27cf3e07421d1e91fcab2ae8834a65680ff0ea2f860dc53"
     },
     {
       "market": "BGD",
@@ -2759,11 +2951,11 @@
       "searchTerms": "P181278 ACCESS/DOST/CS-2 Tareythang Panbang REOI",
       "verifiedAt": "2026-11-29",
       "routes": [],
-      "packageIndexAttemptedAt": "2026-12-02T06:07:34+00:00",
-      "packageIndexCheckedAt": "2026-12-02T06:07:34+00:00",
+      "packageIndexAttemptedAt": "2026-12-02T06:17:05+00:00",
+      "packageIndexCheckedAt": "2026-12-02T06:17:05+00:00",
       "packageIndexUrl": "https://search.worldbank.org/api/v2/procnotices?format=json&rows=50&bid_reference_no=ACCESS%2FDOST%2FCS-2",
       "packageIndexResult": "0 official notices match this country, project and reference.",
-      "noticeCheckedAt": "2026-12-02T06:07:34+00:00",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
       "noticeDigest": "2e4c49e3ee775569a5115d6e3cbae68c7693d27fd537bbd2865726fa3e48bebe"
     },
     {
@@ -2794,15 +2986,152 @@
       "searchTerms": "P181278 ACCESS/DOST/CS-4 Gelephu Tareythang REOI",
       "verifiedAt": "2026-11-29",
       "routes": [],
-      "packageIndexAttemptedAt": "2026-12-02T06:07:34+00:00",
-      "packageIndexCheckedAt": "2026-12-02T06:07:34+00:00",
+      "packageIndexAttemptedAt": "2026-12-02T06:17:05+00:00",
+      "packageIndexCheckedAt": "2026-12-02T06:17:05+00:00",
       "packageIndexUrl": "https://search.worldbank.org/api/v2/procnotices?format=json&rows=50&bid_reference_no=ACCESS%2FDOST%2FCS-4",
       "packageIndexResult": "0 official notices match this country, project and reference.",
-      "noticeCheckedAt": "2026-12-02T06:07:34+00:00",
+      "noticeCheckedAt": "2026-12-02T06:17:05+00:00",
       "noticeDigest": "2e4c49e3ee775569a5115d6e3cbae68c7693d27fd537bbd2865726fa3e48bebe"
     }
   ],
-  "changes": [],
+  "changes": [
+    {
+      "id": "uz-kk-roads-gis",
+      "title": "Consultancy Services to Provide Geospatial Information System (GIS) Platform to Support Project Management For the Karakalpakstan and Khorezm local roads project",
+      "kind": "Updated",
+      "fields": [
+        {
+          "field": "projectProcurementDocuments",
+          "before": null,
+          "after": [
+            {
+              "label": "Procurement Plan (December 3, 2025)",
+              "url": "https://www.aiib.org/en/projects/details/2025/_download/Uzbekistan/P000871_Publication_of_Procurement_Plan.xlsx"
+            },
+            {
+              "label": "Request for Expressions of Interest (July 16, 2025)",
+              "url": "https://www.aiib.org/en/projects/details/2025/_download/Uzbekistan/Request_for_Expressions_of_Interest_REOI_KK_ROADS_finalrevision-6-2.pdf"
+            },
+            {
+              "label": "Specific Procurement Notice (August 20, 2025)",
+              "url": "https://www.aiib.org/en/projects/details/2025/_download/Uzbekistan/SPN-Karakalpakstan.pdf"
+            },
+            {
+              "label": "Specific Procurement Notice (July 9, 2025)",
+              "url": "https://www.aiib.org/en/projects/details/2025/_download/Uzbekistan/Specific-Procurement-Notice.pdf"
+            },
+            {
+              "label": "Contract Award Notice (October 8, 2026)",
+              "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Karakalpakstan-and-Khorezm-Local-Roads-Network-Reconstruction-ProjectKKLRNP-CW-01_Lot-2-retender_Contract_AwardGoods_Works_NCS.pdf"
+            },
+            {
+              "label": "Contract Award Notice (October 8, 2026)",
+              "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Karakalpakstan-and-Khorezm-Local-Roads-Network-Reconstruction-ProjectKKLRNP-CW-01_Lot-3-retender_Contract_AwardGoods_Works_NCS.pdf"
+            },
+            {
+              "label": "Contract Award Notice (September 15, 2026)",
+              "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Karakalpakstan-and-Khorezm-Local-Roads-Network-Rehabilitation-ProjectKKLRNP-CW-02-1_Contract_AwardGoods_Works_NCS.pdf"
+            },
+            {
+              "label": "Contract Award Notice (September 15, 2026)",
+              "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Karakalpakstan-and-Khorezm-Local-Roads-Network-Rehabilitation-ProjectKKLRNP-CW-02-2_Contract_AwardGoods_Works_NCS.pdf"
+            },
+            {
+              "label": "Contract Award Notice (September 15, 2026)",
+              "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Karakalpakstan-and-Khorezm-Local-Roads-Network-Rehabilitation-ProjectKKLRNP-CW-02-3_Contract_AwardGoods_Works_NCS.pdf"
+            },
+            {
+              "label": "Contract Award Notice (September 15, 2026)",
+              "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Karakalpakstan-and-Khorezm-Local-Roads-Network-Rehabilitation-ProjectKKLRNP-CW-02-4_Contract_AwardGoods_Works_NCS.pdf"
+            },
+            {
+              "label": "Contract Award Notice (September 30, 2026)",
+              "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Karakalpakstan-and-Khorezm-Local-Roads-Network-Rehabilitation-Project_Contract_AwardConsulting-Services.pdf"
+            },
+            {
+              "label": "Procurement Plan (January 14, 2026)",
+              "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/P000871_Publication_of_Procurement_Plan_.xlsx"
+            },
+            {
+              "label": "Request for Expressions of Interest (November 2, 2026)",
+              "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/REOI_KK_ROADS_GIS_PLATFORM.zip"
+            },
+            {
+              "label": "Specific Procurement Notice (January 20, 2026)",
+              "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Specific-Procurement-Notice-20012026.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kh-core8",
+      "title": "Connectivity and Resilience Enhancement for National Road 8 Project (CORE-8)",
+      "kind": "Updated",
+      "fields": [
+        {
+          "field": "projectProcurementDocuments",
+          "before": null,
+          "after": []
+        }
+      ]
+    },
+    {
+      "id": "id-road-connectivity-food-security",
+      "title": "Indonesia Road Connectivity Improvement Program to Support Food Self Sufficiency",
+      "kind": "Added",
+      "fields": []
+    },
+    {
+      "id": "id-karian-serpong-stage-2",
+      "title": "Karian Dam – Serpong Water Conveyance System Stage II Project",
+      "kind": "Updated",
+      "fields": [
+        {
+          "field": "projectProcurementDocuments",
+          "before": null,
+          "after": []
+        }
+      ]
+    },
+    {
+      "id": "uz-m37",
+      "title": "M37 Corridor Improvement Project (Bukhara–Navoiy)",
+      "kind": "Updated",
+      "fields": [
+        {
+          "field": "projectProcurementDocuments",
+          "before": null,
+          "after": [
+            {
+              "label": "General Procurement Notice (September 17, 2025)",
+              "url": "https://www.aiib.org/en/projects/details/2025/_download/Uzbekistan/GPN-37-ver1.0-as-published.pdf"
+            },
+            {
+              "label": "Contract Award Notice (September 15, 2026)",
+              "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/Bukhara-Road-Network-Improvement-Project-Phase-2_Contract_AwardConsulting-Services.pdf"
+            },
+            {
+              "label": "Procurement Plan (June 5, 2026)",
+              "url": "https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/PP-for-P000811-Bukhara-M37-Corridor-Improvement-Project.xlsx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "id-optimized-lowland-irrigation",
+      "title": "Optimized Lowland Irrigation for Food Security Project",
+      "kind": "Added",
+      "fields": []
+    },
+    {
+      "id": "kz-a27-cs01",
+      "title": "Construction Supervision of Design, Build and Maintenance Works and Project Management Consulting Services",
+      "kind": "Added",
+      "fields": []
+    }
+  ],
   "exclusions": [
     {
       "market": "PAK",
@@ -2852,6 +3181,21 @@
     }
   ],
   "history": [
+    {
+      "started": "2026-12-02T06:17:05+00:00",
+      "finished": "2026-12-02T06:20:48+00:00",
+      "counts": {
+        "domains": 84,
+        "registered": 87,
+        "attempted": 98,
+        "checked": 15,
+        "checkedRuns": 26,
+        "failures": 42,
+        "manual": 30
+      },
+      "changes": 7,
+      "records": 31
+    },
     {
       "started": "2026-12-02T06:07:34+00:00",
       "finished": "2026-12-02T06:08:21+00:00",

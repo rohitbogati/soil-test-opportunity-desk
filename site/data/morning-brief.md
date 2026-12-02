@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 02 Dec 2026 at 11:53 Nepal time.
+Latest collection completed 02 Dec 2026 at 12:05 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 43 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 42 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -107,6 +107,14 @@ Proposed upgrades to National Roads 8 and 88 include drainage and bridge strengt
 
 [Official notice](<https://www.aiib.org/en/projects/details/2026/_download/Cambodia/PSI_P001167_Cambodia_CORE-8_v4.pdf>) · [Parent project](<https://www.aiib.org/en/projects/details/2026/proposed/cambodia-connectivity-and-resilience-enhancement-for-national-road-8-project-core-8-project.html>)
 
+### Indonesia · Indonesia Road Connectivity Improvement Program to Support Food Self Sufficiency
+
+**PROJECT PIPELINE** · Date not verified
+
+The project summary identifies supervision of road improvements, road safety and quality assurance, and capacity building for road asset management. The stated milestones are for project appraisal and financing.
+
+[Official notice](<https://www.aiib.org/en/projects/details/2026/_download/Indonesia/PSI-P001094-Indonesia-IRCIP-20260722_clean-version2.pdf>) · [Parent project](<https://www.aiib.org/en/projects/details/2026/proposed/indonesia-road-connectivity-improvement-program-to-support-food-self-sufficiency.html>)
+
 ### Indonesia · Karian Dam – Serpong Water Conveyance System Stage II Project
 
 **PROJECT PIPELINE** · Date not verified
@@ -123,6 +131,14 @@ The GPN identifies design and/or construction supervision, safeguards, and techn
 
 [Official notice](<https://www.aiib.org/en/projects/details/2025/_download/Uzbekistan/GPN-37-ver1.0-as-published.pdf>) · [Parent project](<https://www.aiib.org/en/projects/details/2025/proposed/uzbekistan-m37-corridor-improvement-project-bukhara-navoiy.html>)
 
+### Indonesia · Optimized Lowland Irrigation for Food Security Project
+
+**PROJECT PIPELINE** · Date not verified
+
+The project summary's Component D identifies project management, design review and finalization, construction supervision, and monitoring for lowland irrigation rehabilitation.
+
+[Official notice](<https://www.aiib.org/en/projects/details/2026/_download/Indonesia/2026-10-21_PSI_P001083_ES_PSC1_cleared.pdf>) · [Parent project](<https://www.aiib.org/en/projects/details/2026/proposed/indonesia-optimized-lowland-irrigation-for-food-security-project.html>)
+
 ### Laos · Capacity building consultant
 
 **UPCOMING PACKAGE** · Q4 2026 indicative advertisement in the plan
@@ -130,6 +146,14 @@ The GPN identifies design and/or construction supervision, safeguards, and techn
 Firm capacity-building assignment under the provincial water supply and sanitation project. The plan gives the package name and method. Check the TOR for the technical scope and fit.
 
 [Official notice](<https://www.adb.org/sites/default/files/project-documents/53389/53389-001-pp-en.pdf>) · [Parent project](<https://www.adb.org/projects/53389-001/main>)
+
+### Kazakhstan · Construction Supervision of Design, Build and Maintenance Works and Project Management Consulting Services
+
+**UPCOMING PACKAGE** · Version 2 expected advertisement on 1 September 2026 and signing on 1 February 2027. The planned advertisement date has passed. Current solicitation status is unverified.
+
+Construction supervision and project management for design, build and maintenance of the A-27 Atyrau–Dossor section. The separate works notice identifies four bridges, several overpasses and culverts.
+
+[Official notice](<https://www.aiib.org/en/projects/details/2026/_download/Kazakhstan/Procurement_Plan-P001023-Reconstruction-of-A-27-Highway-Atyrau-Dossor-Section-Project.xlsx>) · [Parent project](<https://www.aiib.org/en/projects/details/2026/approved/kazakhstan-reconstruction-of-a-27-highway-atyrau-dossor-section-project.html>)
 
 ### Bangladesh · Formulation of Climate Change Adaptive Bridge Design Guidelines
 
@@ -267,4 +291,10 @@ Engineering, project monitoring, supervision, and contract management for a wate
 
 ## Changes since the previous collection
 
-No changes recorded.
+- Updated · Consultancy Services to Provide Geospatial Information System (GIS) Platform to Support Project Management For the Karakalpakstan and Khorezm local roads project · projectProcurementDocuments [CLOSED]
+- Updated · Connectivity and Resilience Enhancement for National Road 8 Project (CORE-8) · projectProcurementDocuments [PROJECT PIPELINE]
+- Added · Indonesia Road Connectivity Improvement Program to Support Food Self Sufficiency [PROJECT PIPELINE]
+- Updated · Karian Dam – Serpong Water Conveyance System Stage II Project · projectProcurementDocuments [PROJECT PIPELINE]
+- Updated · M37 Corridor Improvement Project (Bukhara–Navoiy) · projectProcurementDocuments [PROJECT PIPELINE]
+- Added · Optimized Lowland Irrigation for Food Security Project [PROJECT PIPELINE]
+- Added · Construction Supervision of Design, Build and Maintenance Works and Project Management Consulting Services [UPCOMING PACKAGE]
