@@ -154,6 +154,8 @@ function detail(record) {
     ["Eligibility evidence", record.eligibilityEvidence], ["TOR access", record.torStatus],
     ["Shortlisted teams led by", record.shortlistedFirms?.join(", ")],
     ["Verification method", record.verificationMethod],
+    ["AIIB project document check", record.projectProcurementCheckedAt ? date(record.projectProcurementCheckedAt) : null],
+    ["AIIB project document access", record.projectProcurementError],
     ["Official outcome published", record.officialOutcome?.publication],
     ["Exact package index check", record.packageIndexResult],
     ["Last successful package index check", record.packageIndexCheckedAt ? date(record.packageIndexCheckedAt) : null],
@@ -174,6 +176,8 @@ function detail(record) {
     link("Review TOR link from notice", record.torCandidate, "button") +
     link("Additional official evidence", record.additional, "button") +
     link("Official shortlist and contacts", record.shortlistUrl, "button") +
+    (record.projectProcurementDocuments ?? []).filter(document => document.url !== record.notice)
+      .map(document => link(document.label, document.url, "button")).join("") +
     link("Open exact-reference index", record.packageIndexUrl, "button") +
     link("Open award or cancellation notice", record.officialOutcome?.evidence, "button") +
     link("Review linked EOI", record.linkedNotice, "button") +
@@ -220,13 +224,13 @@ function coverage(mode) {
 
 function changes() {
   const fieldNames = {status: "Status", deadline: "Deadline", reportedDeadline: "Reported deadline", notice: "Notice link",
-    amendmentSummary: "Deadline amendment", tor: "TOR link", documentDigest: "TOR contents", noticeDigest: "Notice contents", evidenceDigest: "Indexed notice text", sourceAlert: "Source alert", linkedNotice: "Linked EOI", corroboratingDigest: "Second official publication", officialOutcome: "Official award or cancellation notice"};
+    amendmentSummary: "Deadline amendment", tor: "TOR link", documentDigest: "TOR contents", noticeDigest: "Notice contents", evidenceDigest: "Indexed notice text", sourceAlert: "Source alert", linkedNotice: "Linked EOI", corroboratingDigest: "Second official publication", officialOutcome: "Official award or cancellation notice", projectProcurementDocuments: "AIIB project procurement documents"};
   main.innerHTML = hero("Monitoring log", "Changes since the previous check", "Changes are based on saved runs and official documents where accessible.") +
     '<section class="panel coverage"><h2>Latest changes</h2>' +
     (data.changes.length ? '<ul class="history">' + data.changes.map(change =>
       '<li><a href="#record/' + e(change.id) + '">' + e(change.title) + '</a> · ' + e(change.kind) +
       (change.fields.length ? '<ul>' + change.fields.map(field => '<li>' + e(fieldNames[field.field] ?? field.field) +
-        (field.field.endsWith("Digest") ? " updated" : field.field === "officialOutcome" ?
+        (field.field.endsWith("Digest") || field.field === "projectProcurementDocuments" ? " updated" : field.field === "officialOutcome" ?
           " · " + e(field.after?.event ?? "No longer recorded") + " " + link("Open official evidence", field.after?.evidence) :
           " · " + e(field.before ?? "Not recorded") + " → " + e(field.after ?? "Not recorded")) + '</li>').join("") + '</ul>' : '') + '</li>').join("") + '</ul>' : '<p>No recorded changes since the previous run.</p>') +
     '</section><section class="panel"><h2>Run history</h2><ol class="history">' + data.history.map(run =>

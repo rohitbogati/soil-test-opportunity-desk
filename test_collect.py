@@ -10,6 +10,24 @@ import collect
 
 
 class MonitoringRegressionTests(unittest.TestCase):
+    def test_aiib_project_watch_detects_new_procurement_document(self):
+        url = "https://www.aiib.org/en/projects/details/2026/approved/a27.html"
+        record = {"id": "a27", "title": "A27", "projectUrl": url}
+        plan = b'<h2>Project Documents</h2><a href="/plan.xlsx">Procurement Plan (July 22, 2026)</a>'
+        update = plan + (b'<a href="/reoi.pdf">Request for Expressions of Interest (December 2, 2026)</a>'
+                         b'<a href="https://other.example/file.pdf">Contract Award Notice</a>')
+        with patch("collect.get", side_effect=[(plan, url), (update, url), (b"Access refused", url)]):
+            before = collect.watch_aiib_project(record)
+            after = collect.watch_aiib_project(record)
+            failure = collect.watch_aiib_project(record)
+        self.assertEqual(len(before["documents"]), 1)
+        self.assertEqual(len(after["documents"]), 2)
+        self.assertIn("error", failure)
+        old = {**record, "projectProcurementDocuments": before["documents"]}
+        new = {**record, "projectProcurementDocuments": after["documents"]}
+        [change] = collect.compare([old], [new])
+        self.assertEqual(change["fields"][0]["field"], "projectProcurementDocuments")
+
     def test_kiambu_finds_specialist_scope_inside_county_eoi_pdf(self):
         page = b'''<section class="row"><section>OPEN</section><section>CGK/EOI/01</section>
         <section>Civil and structural consultancy services</section><section>09/12/2026 12:00 pm</section>

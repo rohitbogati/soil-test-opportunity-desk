@@ -333,9 +333,10 @@
       "id": "s34",
       "market": "LAO",
       "agency": "Ministry of Public Works and Transport",
-      "url": "https://www.mpwt.gov.la/",
-      "method": "agency",
-      "language": "lo,en"
+      "url": "https://mpwt.gov.la/en/ongoing-procurement",
+      "method": "listing",
+      "language": "lo,en",
+      "manualPath": "Open the English procurement listing and select Consultant, Survey or the project tab. Open the exact detail and the official download to confirm scope and closing time."
     },
     {
       "id": "s35",
@@ -343,7 +344,9 @@
       "agency": "National public procurement advertisements",
       "url": "https://www.goszakup.gov.kz/ru/search/announce",
       "method": "portal",
-      "language": "kk,ru"
+      "language": "kk,ru",
+      "sourceGuide": "https://procurement.gov.kz/ru/developer/ows_v2",
+      "manualPath": "Search the public register by buyer and package. The developer API is a separate channel and requires an authorized token from the Electronic Finance Center."
     },
     {
       "id": "s36",

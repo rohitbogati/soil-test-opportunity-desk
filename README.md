@@ -31,6 +31,7 @@ Use a public repository in a GitHub organization with no organization-wide Pages
 - AIIB coverage reads the public catalogue behind the listing and screens the last 120 days of REOIs in the configured countries. The coverage log links to the data file and reports missing or inconsistent closing dates and entries without a sector match. Catalogue matches go to the review queue for document and eligibility checks.
 - Pakistan Railways checks the first four buyer listing pages and compares the newest listing dates for tracked package references. Use the official REOI and its latest corrigendum to establish the buyer's closing time, eligibility and TOR access.
 - Kiambu County coverage opens public EOI PDFs, matches them by package reference and reports specialist scope and registration conditions. The review queue retains packages whose foreign participation route needs confirmation.
+- For tracked AIIB projects, each run records the procurement documents linked on the parent page. Changes in those links appear in the change log. A document link still needs a package-level review before changing an opportunity status.
 - Use the linked private GitHub issue tracker for watch items. Search the reference first. Assign a reviewer in GitHub and put the next review date and internal notes in the private issue. Parent-project links list all matching package IDs from subsequent runs.
 
 The data file includes public procurement facts and source links. Team notes and membership are managed in the private repository.

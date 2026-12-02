@@ -1070,7 +1070,8 @@ def compare(previous, records):
     old = {record["id"]: record for record in previous}
     changes = []
     fields = ("status", "deadline", "reportedDeadline", "amendmentSummary", "notice", "tor", "documentDigest",
-              "noticeDigest", "evidenceDigest", "sourceAlert", "linkedNotice", "corroboratingDigest", "officialOutcome")
+              "noticeDigest", "evidenceDigest", "sourceAlert", "linkedNotice", "corroboratingDigest", "officialOutcome",
+              "projectProcurementDocuments")
     for record in records:
         before = old.get(record["id"])
         if before is None:
@@ -1091,6 +1092,30 @@ def check_document(url):
     except (requests.RequestException, ValueError):
         return None
     return None
+
+
+def watch_aiib_project(record):
+    project_url = record.get("projectUrl", "")
+    parsed = urlsplit(project_url)
+    if parsed.hostname != "www.aiib.org" or not parsed.path.startswith("/en/projects/details/"):
+        return None
+    try:
+        payload, resolved = get(project_url)
+    except (requests.RequestException, ValueError):
+        return {"error": "The AIIB project page could not be reached."}
+    soup = BeautifulSoup(payload, "html.parser")
+    if not re.search(r"PROJECT DOCUMENTS", soup.get_text(" ", strip=True), re.I):
+        return {"error": "The AIIB project page did not return its document index."}
+    documents = {}
+    for link in soup.select("a[href]"):
+        label = clean(link.get_text(" ", strip=True))
+        if not re.match(r"procurement plans?|general procurement notice|specific procurement notice|"
+                        r"request for expressions? of interest|contract award notice|procurement addendum", label, re.I):
+            continue
+        url = urljoin(resolved, link["href"])
+        if urlsplit(url).scheme == "https" and urlsplit(url).hostname == parsed.hostname and url != resolved:
+            documents[url] = label
+    return {"documents": [{"label": label, "url": url} for url, label in sorted(documents.items())]}
 
 
 def check_notice(record):
@@ -1313,7 +1338,9 @@ def main():
     curated = research.get("records", [])
     exclusions = research.get("exclusions", [])
     suppress = curated + exclusions
-    candidate_matches = {(item["market"], normalized(item.get("reference", ""))) for item in suppress if item.get("reference")}
+    candidate_matches = {(item["market"], normalized(item["reference"])) for item in suppress
+                         if item.get("reference") and not item.get("dedupeByProject")}
+    project_matches = {package_key(item) for item in suppress if item.get("reference") and item.get("dedupeByProject")}
     candidate_urls = {slug_url(url) for item in suppress
                       for url in (item.get("notice") or item.get("url"), item.get("additional")) if url}
     old_records = {record["id"]: record for record in previous.get("records", [])}
@@ -1322,6 +1349,7 @@ def main():
     if worldbank_url:
         unreviewed = [item for item in candidates.values()
                       if "_wbDeadline" in item and (item["market"], normalized(item["reference"])) not in candidate_matches
+                      and package_key(item) not in project_matches
                       and slug_url(item["notice"]) not in candidate_urls]
         with ThreadPoolExecutor(max_workers=4) as executor:
             confirmed = executor.map(lambda item: verify_worldbank_candidate(
@@ -1332,9 +1360,18 @@ def main():
         checks = executor.map(lambda record: (check_notice(record),
                                              check_document(record["tor"]) if record.get("tor") else None,
                                              watch_worldbank(record, worldbank_url, countries.get(record["market"], ""), today)
-                                             if worldbank_url else None), curated)
-        for item, ((notice_digest, alert), digest, index) in zip(curated, checks, strict=True):
+                                             if worldbank_url else None, watch_aiib_project(record)), curated)
+        for item, ((notice_digest, alert), digest, index, project_check) in zip(curated, checks, strict=True):
             old = old_records.get(item["id"], {})
+            if project_check:
+                if "documents" in project_check:
+                    item["projectProcurementDocuments"] = project_check["documents"]
+                    item["projectProcurementCheckedAt"] = started.isoformat(timespec="seconds")
+                else:
+                    item["projectProcurementError"] = project_check["error"]
+                    for field in ("projectProcurementDocuments", "projectProcurementCheckedAt"):
+                        if field in old:
+                            item[field] = old[field]
             if index:
                 item["packageIndexAttemptedAt"] = started.isoformat(timespec="seconds")
                 if index.get("error"):
@@ -1392,6 +1429,7 @@ def main():
             if item["status"] in {"UPCOMING PACKAGE", "PROJECT PIPELINE"} and item.get("reference"):
                 related = next((record for record in candidates.values()
                                 if record["market"] == item["market"] and record.get("reference")
+                                and (not item.get("dedupeByProject") or package_key(record) == package_key(item))
                                 and normalized(record["reference"]) == normalized(item["reference"])
                                 and "expression of interest" in record.get("stage", "").casefold()), None)
                 if related:
@@ -1414,6 +1452,7 @@ def main():
     records = curated + [item for item in candidates.values()
                          if not item.pop("_corroborationOnly", False)
                          and (item["market"], normalized(item.get("reference", ""))) not in candidate_matches
+                         and package_key(item) not in project_matches
                          and slug_url(item["notice"]) not in candidate_urls
                          and (item.get("officialOutcome") or item["status"] == "CLOSED" or package_key(item) in outcomes
                               or not item.get("reportedDeadline") or item["reportedDeadline"] >= today)]
