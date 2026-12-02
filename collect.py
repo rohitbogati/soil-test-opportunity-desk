@@ -1280,7 +1280,8 @@ def main():
     old_coverage = {row["key"]: row for row in previous.get("coverage", [])}
     coverage, candidates, outcomes = [], {}, {}
     with ThreadPoolExecutor(max_workers=12) as executor:
-        jobs = executor.map(lambda task: check(task, countries, started + timedelta(hours=5, minutes=45)), tasks)
+        nepal_now = started.astimezone(timezone(timedelta(hours=5, minutes=45)))
+        jobs = executor.map(lambda task: check(task, countries, nepal_now), tasks)
         for row, matches in jobs:
             prior = old_coverage.get(row["key"], {})
             row["lastSuccessful"] = row["lastAttempted"] if row["result"] == "checked" else prior.get("lastSuccessful")
