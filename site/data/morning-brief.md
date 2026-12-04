@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 03 Dec 2026 at 03:50 Nepal time.
+Latest collection completed 04 Dec 2026 at 07:18 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 14 distinct sources yielded searchable material, and 44 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 14 distinct sources yielded searchable material, and 42 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -281,4 +281,4 @@ Engineering, project monitoring, supervision, and contract management for a wate
 
 ## Changes since the previous collection
 
-- Updated · Consulting Services for Municipality-Wide Road and Storm Water Infrastructure Master Planning and Identification of Two (2) Priority Road Corridors and Associated Storm Water Drainage &amp; NMT Systems for Dadaab-Hagadera and Kakuma Municipalities in Kenya · status [CLOSED]
+No changes recorded.
