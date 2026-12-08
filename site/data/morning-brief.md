@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 07 Dec 2026 at 14:43 Nepal time.
+Latest collection completed 08 Dec 2026 at 17:05 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 14 distinct sources yielded searchable material, and 43 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 43 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -64,8 +64,6 @@ Independent design verification and civil works supervision of three bridges ove
 
 **Participation** · IsDB REOI, shortlisting criteria and association paragraphs. International shortlist. Comparable long-span steel tied arch bridges and MDB design-build contract experience. Lead and JV partner experience is scored. Subconsultants may participate, with experience excluded from scoring.
 
-**Check before acting** · The second official publication changed. Check its corrigendum section.
-
 [Official notice](<https://www.isdb.org/project-procurement/tenders/2026/eoi/consulting-services-proof-checking-and-civil-works-supervision-consultancy-nitai>) · [TOR](<https://drive.usercontent.google.com/download?id=1tM4XS6byeH7Jj-0kh5iIW2uLcDHTNTE4&export=download>) · [Parent project](<https://www.isdb.org/project-procurement/node/4269>)
 
 ### Bangladesh · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1
@@ -75,8 +73,6 @@ Independent design verification and civil works supervision of three bridges ove
 Independent design review, civil works supervision and contract management for two long-span bridges over 48 months.
 
 **Participation** · IsDB REOI, shortlisting criteria and association paragraphs. International shortlist. Comparable extradosed or cable-stayed bridges, FIDIC Yellow Book or equivalent and MDB experience, technical and financial capacity. The lead and JV firms' experience is scored. Subconsultants may participate, with experience excluded from scoring.
-
-**Check before acting** · The second official publication changed. Check its corrigendum section.
 
 [Official notice](<https://www.isdb.org/project-procurement/node/4347>) · [TOR](<https://drive.usercontent.google.com/download?id=1txjMbVM7YXSOgKMX2HPrT0-nGYpafM69&export=download>) · [Parent project](<https://www.isdb.org/project-procurement/node/4269>)
 
@@ -264,6 +260,22 @@ County consultancy scope identified in the original EOI, PDF pp. 3.
 
 [Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/THIKA-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/THIKA-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>)
 
+### Bangladesh · Consulting Service by Financial Management Firm for Fiduciary and Contract Compliance Review of Commercial Driver Training Activities by BRTC under Bangladesh Road Safety Project
+
+**UNVERIFIED LEAD** · Reported date 2026-12-22
+
+Official BPPA firm listing. Confirm the consulting scope, participation terms, local closing time and corrigenda in the published notice.
+
+[Official notice](<https://www.bppa.gov.bd/advertisement-services/details-10749.html>)
+
+### Bangladesh · Consulting Service by Financial Management Firm for Fiduciary and Contract Compliance Review of Commercial Driver Training Activities by BRTC under Bangladesh Road Safety Project
+
+**UNVERIFIED LEAD** · Reported date 2026-12-22
+
+Candidate from the official World Bank index. Review scope and participation against the published notice.
+
+[Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485849>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P173019>)
+
 ### Bangladesh · NGO Services for Social Safeguards, Community Mobilization, and Resettlement Management under the Expanded Dhaka Water Supply Resilience Project (EDWSRP)
 
 **UNVERIFIED LEAD** · 28 Dec 2026, 15:00 as shown in BPPA
@@ -295,6 +307,8 @@ Federal PPRA consultancy notice. Review the exact scope and participation terms 
 
 ## Changes since the previous collection
 
-- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Nitai Bridge, Ganeshwari Bridge and Mahadev Bridge, Package-C2 · sourceAlert, corroboratingDigest [OPEN]
-- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1 · sourceAlert, corroboratingDigest [OPEN]
-- Added · Stitching of uniform pairs for the officers / officials of NHMP, Motorway North Zone [UNVERIFIED LEAD]
+- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Nitai Bridge, Ganeshwari Bridge and Mahadev Bridge, Package-C2 · sourceAlert [OPEN]
+- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1 · sourceAlert [OPEN]
+- Added · Consulting Service by Financial Management Firm for Fiduciary and Contract Compliance Review of Commercial Driver Training Activities by BRTC under Bangladesh Road Safety Project [UNVERIFIED LEAD]
+- Added · Consulting Service by Financial Management Firm for Fiduciary and Contract Compliance Review of Commercial Driver Training Activities by BRTC under Bangladesh Road Safety Project [UNVERIFIED LEAD]
+- Updated · Stitching of uniform pairs for the officers / officials of NHMP, Motorway North Zone · evidenceDigest [UNVERIFIED LEAD]
