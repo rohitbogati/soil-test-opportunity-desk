@@ -1,38 +1,12 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 08 Dec 2026 at 17:05 Nepal time.
+Latest collection completed 09 Dec 2026 at 17:47 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 43 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 44 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
 ## Open assignments
-
-### Cambodia · Project Implementation Supervision Consultant
-
-**OPEN** · 8 Dec 2026, 23:59 Manila time (08 Dec 2026, 21:44 Nepal time)
-
-Project implementation supervision for the climate-resilient road network improvement project.
-
-**Participation** · ADB Consulting Services Recruitment Notice, Selection Profile, lists Firm and International. Check the live CMS for current TOR and eligibility requirements. No assignment-specific association clause was verified.
-
-**TOR access** · ADB CMS attachment could not be verified
-
-[Official notice](<https://www.adb.org/node/1189466>) · [Parent project](<https://www.adb.org/projects/59254-001/main>)
-
-### Uzbekistan · Independent Verification Agent (IVA) and Technical Quality Assurance (TQA) for the Uzbekistan Rural Infrastructure Development Program – Phase 2
-
-**OPEN** · 9 Dec 2026, 16:00 Tashkent time (09 Dec 2026, 16:45 Nepal time)
-
-Independent verification of disbursement-linked results and technical quality audits of infrastructure designs and completed works. The World Bank appraisal describes rural roads, water and sanitation among eligible infrastructure under the program. TOR §§3.3.1–3.3.3 assign laboratory testing to the existing certification chain.
-
-**Deadline amendment** · World Bank notice OP00477175 records an extension from 23 Nov to 9 Dec 2026, both at 16:00 Tashkent time. The AIIB publication confirms the revised date and zone.
-
-**Participation** · REOI pp. 2–3 screens for comparable results verification, infrastructure quality assurance and financial capacity. TOR §8, pp. 21–22, requires an international firm or association with Uzbekistan field and survey capacity, which may come from a national partner. The international infrastructure QA lead needs a relevant master's degree and 15 years of experience. The TOR reserves several other positions for national experts. A standalone subconsulting route is unverified.
-
-**Check before acting** · The linked TOR changed. Compare versions before use.
-
-[Official notice](<https://www.aiib.org/en/opportunities/business/project-procurement/_download/Uzbekistan/REQUEST-FOR-EXPRESSIONS-OF-INTEREST-RIDP-II-QCBS-01.pdf>) · [TOR](<https://docs.google.com/document/d/1z0gx5WBQwMp2Z6sL_r4a0x390oMLh5Pn/export?format=pdf>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P509427>)
 
 ### Uzbekistan · Project Appraisal Document for the Reconstruction and Modernization of the Talimarjan-Muborak Drinking Water Supply System Project
 
@@ -182,6 +156,14 @@ Cumulative impact assessment for the Gelephu–Tareythang road.
 
 ## Review queue
 
+### Bangladesh · Assignment Title: Selection of Consultant for feasibility study, environmental and social impact assessment, Topographical Survey, Geotechnical Investigations, Master Plan Preparation, and detailed Architectural &amp; Structural design and preparation of Tender documents etc. of University Teachers Training Academy (UTTA)
+
+**UNVERIFIED LEAD** · Reported date 2026-12-28
+
+Official BPPA firm listing. Confirm the consulting scope, participation terms, local closing time and corrigenda in the published notice.
+
+[Official notice](<https://www.bppa.gov.bd/advertisement-services/details-10751.html>)
+
 ### Sri Lanka · Consultancy Service for Design and Resident Supervision of the Road Improvements of Support to Colombo Urban Regeneration Project (SCURP)
 
 **UNVERIFIED LEAD** · Date not verified
@@ -189,16 +171,6 @@ Cumulative impact assessment for the Gelephu–Tareythang road.
 Matched text in an official listing. Review the notice, latest amendment and firm participation before relying on it.
 
 [Official notice](<https://www.transport.gov.lk/web/images/pdf/Consultancy_Service_for_Design_and_Resident_Supervision_of_the_Road_Improvements_of_Support_to_Colombo_Urban_Regeneration_Project_SCURP_R1_5.pdf>)
-
-### Kenya · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR JUJA MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II)
-
-**UNVERIFIED LEAD** · 08 Dec 2026, 12:00 Kenya time, as listed
-
-County consultancy scope identified in the original EOI, PDF pp. 3.
-
-**Participation** · EOI p. 7 lists Kenyan company search records for the lead and partners. Confirm acceptable documentation and whether a foreign firm can act in a specialist role.
-
-[Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/JUJA-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/JUJA-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>)
 
 ### Kenya · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR KARURI MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II)
 
@@ -209,16 +181,6 @@ County consultancy scope identified in the original EOI, PDF pp. 3.
 **Participation** · EOI p. 7 lists Kenyan company search records for the lead and partners. Confirm acceptable documentation and whether a foreign firm can act in a specialist role.
 
 [Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/karuri-MUNICPALITY-EOI-TENDER-DOC-27th-November-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/karuri-MUNICPALITY-EOI-TENDER-DOC-27th-November-2026.pdf>)
-
-### Kenya · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR KIAMBU MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II)
-
-**UNVERIFIED LEAD** · 08 Dec 2026, 16:00 Kenya time, as listed
-
-County consultancy scope identified in the original EOI, PDF pp. 3.
-
-**Participation** · EOI p. 7 lists Kenyan company search records for the lead and partners. Confirm acceptable documentation and whether a foreign firm can act in a specialist role.
-
-[Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/KIAMBU-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/KIAMBU-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>)
 
 ### Kenya · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR KIKUYU MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II)
 
@@ -240,26 +202,6 @@ County consultancy scope identified in the original EOI, PDF pp. 3.
 
 [Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/limuru-MUNICPALITY-EOI-TENDER-DOC-27th-November-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/limuru-MUNICPALITY-EOI-TENDER-DOC-27th-November-2026.pdf>)
 
-### Kenya · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR RUIRU MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II)
-
-**UNVERIFIED LEAD** · 08 Dec 2026, 14:00 Kenya time, as listed
-
-County consultancy scope identified in the original EOI, PDF pp. 3.
-
-**Participation** · EOI p. 7 lists Kenyan company search records for the lead and partners. Confirm acceptable documentation and whether a foreign firm can act in a specialist role.
-
-[Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/RUIRU-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/RUIRU-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>)
-
-### Kenya · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR THIKA MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II)
-
-**UNVERIFIED LEAD** · 08 Dec 2026, 10:00 Kenya time, as listed
-
-County consultancy scope identified in the original EOI, PDF pp. 3.
-
-**Participation** · EOI p. 7 lists Kenyan company search records for the lead and partners. Confirm acceptable documentation and whether a foreign firm can act in a specialist role.
-
-[Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/THIKA-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/THIKA-MUNICPALITY-EOI-TENDER-DOC-27th-november-2026.pdf>)
-
 ### Bangladesh · Consulting Service by Financial Management Firm for Fiduciary and Contract Compliance Review of Commercial Driver Training Activities by BRTC under Bangladesh Road Safety Project
 
 **UNVERIFIED LEAD** · Reported date 2026-12-22
@@ -275,6 +217,38 @@ Official BPPA firm listing. Confirm the consulting scope, participation terms, l
 Candidate from the official World Bank index. Review scope and participation against the published notice.
 
 [Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485849>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P173019>)
+
+### Sri Lanka · Designing, Development and Installation of a Web-based Accounting Information System for Integrated Rurban Development and Climate Resilience Project.
+
+**UNVERIFIED LEAD** · Reported date 2026-12-10
+
+Candidate from the official World Bank index. Review scope and participation against the published notice.
+
+[Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485940>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P505241>)
+
+### Pakistan · Hiring of Consultancy Services for Renovation of Facade, External Development and Revamping of Water Supply and Sewer System of the Main Building
+
+**UNVERIFIED LEAD** · 22 Dec 2026, 11:00 as published by EPADS
+
+The federal portal classifies this as consultancy services. Confirm scope and firm eligibility in the bidding document.
+
+[Official notice](<https://www.epads.gov.pk/opportunities/federal/procurements/234549>)
+
+### Pakistan · Hiring of Consultancy Services for Renovation/refurbishment of Wash Rooms, Kitchens, Wooden Partitions for officers, Renovation of Conference Hall and Floor Tiles of the Main Building
+
+**UNVERIFIED LEAD** · 22 Dec 2026, 11:00 as published by EPADS
+
+The federal portal classifies this as consultancy services. Confirm scope and firm eligibility in the bidding document.
+
+[Official notice](<https://www.epads.gov.pk/opportunities/federal/procurements/234579>)
+
+### Pakistan · Hiring of Consultancy Services for Revamping of the Water Supply and Sewer System of the Residential Colony
+
+**UNVERIFIED LEAD** · 22 Dec 2026, 11:00 as published by EPADS
+
+The federal portal classifies this as consultancy services. Confirm scope and firm eligibility in the bidding document.
+
+[Official notice](<https://www.epads.gov.pk/opportunities/federal/procurements/234468>)
 
 ### Bangladesh · NGO Services for Social Safeguards, Community Mobilization, and Resettlement Management under the Expanded Dhaka Water Supply Resilience Project (EDWSRP)
 
@@ -307,8 +281,11 @@ Federal PPRA consultancy notice. Review the exact scope and participation terms 
 
 ## Changes since the previous collection
 
-- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Nitai Bridge, Ganeshwari Bridge and Mahadev Bridge, Package-C2 · sourceAlert [OPEN]
-- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1 · sourceAlert [OPEN]
-- Added · Consulting Service by Financial Management Firm for Fiduciary and Contract Compliance Review of Commercial Driver Training Activities by BRTC under Bangladesh Road Safety Project [UNVERIFIED LEAD]
-- Added · Consulting Service by Financial Management Firm for Fiduciary and Contract Compliance Review of Commercial Driver Training Activities by BRTC under Bangladesh Road Safety Project [UNVERIFIED LEAD]
+- Updated · Project Implementation Supervision Consultant · status [CLOSED]
+- Updated · Independent Verification Agent (IVA) and Technical Quality Assurance (TQA) for the Uzbekistan Rural Infrastructure Development Program – Phase 2 · status [CLOSED]
+- Added · Assignment Title: Selection of Consultant for feasibility study, environmental and social impact assessment, Topographical Survey, Geotechnical Investigations, Master Plan Preparation, and detailed Architectural &amp; Structural design and preparation of Tender documents etc. of University Teachers Training Academy (UTTA) [UNVERIFIED LEAD]
+- Added · Designing, Development and Installation of a Web-based Accounting Information System for Integrated Rurban Development and Climate Resilience Project. [UNVERIFIED LEAD]
+- Added · Hiring of Consultancy Services for Renovation of Facade, External Development and Revamping of Water Supply and Sewer System of the Main Building [UNVERIFIED LEAD]
+- Added · Hiring of Consultancy Services for Renovation/refurbishment of Wash Rooms, Kitchens, Wooden Partitions for officers, Renovation of Conference Hall and Floor Tiles of the Main Building [UNVERIFIED LEAD]
+- Added · Hiring of Consultancy Services for Revamping of the Water Supply and Sewer System of the Residential Colony [UNVERIFIED LEAD]
 - Updated · Stitching of uniform pairs for the officers / officials of NHMP, Motorway North Zone · evidenceDigest [UNVERIFIED LEAD]
