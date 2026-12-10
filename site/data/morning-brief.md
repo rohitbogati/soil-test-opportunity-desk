@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 10 Dec 2026 at 20:42 Nepal time.
+Latest collection completed 11 Dec 2026 at 00:28 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 45 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 43 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -188,14 +188,6 @@ Candidate from the official World Bank index. Review scope and participation aga
 
 [Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485849>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P173019>)
 
-### Sri Lanka · Designing, Development and Installation of a Web-based Accounting Information System for Integrated Rurban Development and Climate Resilience Project.
-
-**UNVERIFIED LEAD** · Reported date 2026-12-10
-
-Candidate from the official World Bank index. Review scope and participation against the published notice.
-
-[Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485940>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P505241>)
-
 ### Pakistan · Hiring of Consultancy Services for Renovation of Facade, External Development and Revamping of Water Supply and Sewer System of the Main Building
 
 **UNVERIFIED LEAD** · 22 Dec 2026, 11:00 as published by EPADS
@@ -251,10 +243,4 @@ Federal PPRA consultancy notice. Review the exact scope and participation terms 
 
 ## Changes since the previous collection
 
-- Updated · Project Appraisal Document for the Reconstruction and Modernization of the Talimarjan-Muborak Drinking Water Supply System Project · status [CLOSED]
-- Updated · Consultancy Services for Preparation of Comprehensive Regional Development Plans for the Northern and Eastern Provinces · status, sourceAlert, linkedNotice [UNVERIFIED LEAD]
-- Added · Consulting firm for preparation RBMPs (River Basin Management Plans for the Prek Te and Sre Pok sub-basins and one other basin to be selected in conjunction with MOWRAM) and establishing RBCs. [UNVERIFIED LEAD]
-- Updated · Hiring of Consultancy Services for Renovation of Facade, External Development and Revamping of Water Supply and Sewer System of the Main Building · evidenceDigest [UNVERIFIED LEAD]
-- Updated · Hiring of Consultancy Services for Renovation/refurbishment of Wash Rooms, Kitchens, Wooden Partitions for officers, Renovation of Conference Hall and Floor Tiles of the Main Building · evidenceDigest [UNVERIFIED LEAD]
-- Updated · Hiring of Consultancy Services for Revamping of the Water Supply and Sewer System of the Residential Colony · evidenceDigest [UNVERIFIED LEAD]
-- Updated · Stitching of uniform pairs for the officers / officials of NHMP, Motorway North Zone · evidenceDigest [UNVERIFIED LEAD]
+No changes recorded.
