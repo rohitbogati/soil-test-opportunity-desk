@@ -1,34 +1,12 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 09 Dec 2026 at 17:47 Nepal time.
+Latest collection completed 10 Dec 2026 at 20:42 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 44 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 45 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
 ## Open assignments
-
-### Uzbekistan · Project Appraisal Document for the Reconstruction and Modernization of the Talimarjan-Muborak Drinking Water Supply System Project
-
-**OPEN** · 10 Dec 2026, 16:00 Tashkent time (10 Dec 2026, 16:45 Nepal time)
-
-Project appraisal, water supply and sanitation master plan, cost and financial analysis, preliminary FIDIC Yellow Book design, and feasibility study update.
-
-**Participation** · World Bank published REOI, association rules and Shortlisting Criteria. JV members assessed jointly. Subconsultant experience excluded from shortlisting. Lead IFI-financed feasibility experience plus two water treatment plant design assignments of at least 100,000 m³/day in the past seven years. Comparable geographic and climatic experience required.
-
-**TOR access** · The official REOI says the TOR is available on request from the project unit at wasis@uzsuv.uz.
-
-[Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483617>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P162263>)
-
-### Sri Lanka · Consultancy Services for Preparation of Comprehensive Regional Development Plans for the Northern and Eastern Provinces
-
-**OPEN** · 11 Dec 2026, 14:00 Sri Lanka time (11 Dec 2026, 14:15 Nepal time)
-
-Prepare separate development plans for the Northern and Eastern Provinces. TOR §§4.2.4–4.2.6 cover road and connectivity assessments, water supply, drainage, groundwater and irrigation, within a wider regional planning assignment.
-
-**Participation** · REOI §§5–6. Lead capabilities include 15 years of legal operation, 10 years in integrated planning, and three comparable assignments including one with investment identification and programming. JV and subconsultancy are expressly allowed. Several TOR specialists need Sri Lanka experience.
-
-[Official notice](<https://www.transport.gov.lk/web/images/2026/REOI_-_RDP.pdf>) · [TOR](<https://www.transport.gov.lk/web/images/2026/RDP_revised_TOR_Final.pdf>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P511605>)
 
 ### Bangladesh · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Nitai Bridge, Ganeshwari Bridge and Mahadev Bridge, Package-C2
 
@@ -156,6 +134,18 @@ Cumulative impact assessment for the Gelephu–Tareythang road.
 
 ## Review queue
 
+### Sri Lanka · Consultancy Services for Preparation of Comprehensive Regional Development Plans for the Northern and Eastern Provinces
+
+**UNVERIFIED LEAD** · 11 Dec 2026, 14:00 Sri Lanka time (11 Dec 2026, 14:15 Nepal time)
+
+Prepare separate development plans for the Northern and Eastern Provinces. TOR §§4.2.4–4.2.6 cover road and connectivity assessments, water supply, drainage, groundwater and irrigation, within a wider regional planning assignment.
+
+**Participation** · REOI §§5–6. Lead capabilities include 15 years of legal operation, 10 years in integrated planning, and three comparable assignments including one with investment identification and programming. JV and subconsultancy are expressly allowed. Several TOR specialists need Sri Lanka experience.
+
+**Check before acting** · A newer official EOI was indexed for this package. Recheck the current deadline.
+
+[Official notice](<https://www.transport.gov.lk/web/images/2026/REOI_-_RDP.pdf>) · [TOR](<https://www.transport.gov.lk/web/images/2026/RDP_revised_TOR_Final.pdf>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P511605>)
+
 ### Bangladesh · Assignment Title: Selection of Consultant for feasibility study, environmental and social impact assessment, Topographical Survey, Geotechnical Investigations, Master Plan Preparation, and detailed Architectural &amp; Structural design and preparation of Tender documents etc. of University Teachers Training Academy (UTTA)
 
 **UNVERIFIED LEAD** · Reported date 2026-12-28
@@ -172,35 +162,15 @@ Matched text in an official listing. Review the notice, latest amendment and fir
 
 [Official notice](<https://www.transport.gov.lk/web/images/pdf/Consultancy_Service_for_Design_and_Resident_Supervision_of_the_Road_Improvements_of_Support_to_Colombo_Urban_Regeneration_Project_SCURP_R1_5.pdf>)
 
-### Kenya · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR KARURI MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II)
+### Cambodia · Consulting firm for preparation RBMPs (River Basin Management Plans for the Prek Te and Sre Pok sub-basins and one other basin to be selected in conjunction with MOWRAM) and establishing RBCs.
 
-**UNVERIFIED LEAD** · 09 Dec 2026, 15:00 Kenya time, as listed
+**UNVERIFIED LEAD** · Reported date 2026-12-31
 
-County consultancy scope identified in the original EOI, PDF pp. 3.
+Candidate from the official World Bank index. Review scope and participation against the published notice.
 
-**Participation** · EOI p. 7 lists Kenyan company search records for the lead and partners. Confirm acceptable documentation and whether a foreign firm can act in a specialist role.
+**Participation** · Consultants may associate with other firms to enhance their qualifications but should indicate clearly whether the association is in the form of a joint venture. In the case of a joint venture, all the partners in the joint venture shall be jointly and severally liable for the entire contract, if selected.
 
-[Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/karuri-MUNICPALITY-EOI-TENDER-DOC-27th-November-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/karuri-MUNICPALITY-EOI-TENDER-DOC-27th-November-2026.pdf>)
-
-### Kenya · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR KIKUYU MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II)
-
-**UNVERIFIED LEAD** · 09 Dec 2026, 12:00 Kenya time, as listed
-
-County consultancy scope identified in the original EOI, PDF pp. 3.
-
-**Participation** · EOI p. 7 lists Kenyan company search records for the lead and partners. Confirm acceptable documentation and whether a foreign firm can act in a specialist role.
-
-[Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/KIKUYU-MUNICPALITY-EOI-TENDER-DOC-27th-November-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/KIKUYU-MUNICPALITY-EOI-TENDER-DOC-27th-November-2026.pdf>)
-
-### Kenya · CONSULTANCY SERVICES FOR THE PREPARATION OF PROJECT FEASIBILITY STUDIES, ENVIRONMNETAL IMPACT ASSESSEMENT REPORT, PROVISION OF CIVIL/STRUCTURAL ENGINEERING SERVICES, ELECTRICAL ENGINEERING SERVICES, ARCHITECTURAL SERVICES, QUANTITY SURVEYING SERVICES AND MECHANICAL ENGINEERING (BUILDING SERVICES) FOR LIMURU MUNICIPALITY UNDER KENYA URBAN SUPPORT PROGRAM (KUSP II)
-
-**UNVERIFIED LEAD** · 09 Dec 2026, 10:00 Kenya time, as listed
-
-County consultancy scope identified in the original EOI, PDF pp. 3.
-
-**Participation** · EOI p. 7 lists Kenyan company search records for the lead and partners. Confirm acceptable documentation and whether a foreign firm can act in a specialist role.
-
-[Official notice](<https://kiambu.go.ke/wp-content/uploads/2026/11/limuru-MUNICPALITY-EOI-TENDER-DOC-27th-November-2026.pdf>) · [TOR](<https://kiambu.go.ke/wp-content/uploads/2026/11/limuru-MUNICPALITY-EOI-TENDER-DOC-27th-November-2026.pdf>)
+[Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486496>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P176615>)
 
 ### Bangladesh · Consulting Service by Financial Management Firm for Fiduciary and Contract Compliance Review of Commercial Driver Training Activities by BRTC under Bangladesh Road Safety Project
 
@@ -281,11 +251,10 @@ Federal PPRA consultancy notice. Review the exact scope and participation terms 
 
 ## Changes since the previous collection
 
-- Updated · Project Implementation Supervision Consultant · status [CLOSED]
-- Updated · Independent Verification Agent (IVA) and Technical Quality Assurance (TQA) for the Uzbekistan Rural Infrastructure Development Program – Phase 2 · status [CLOSED]
-- Added · Assignment Title: Selection of Consultant for feasibility study, environmental and social impact assessment, Topographical Survey, Geotechnical Investigations, Master Plan Preparation, and detailed Architectural &amp; Structural design and preparation of Tender documents etc. of University Teachers Training Academy (UTTA) [UNVERIFIED LEAD]
-- Added · Designing, Development and Installation of a Web-based Accounting Information System for Integrated Rurban Development and Climate Resilience Project. [UNVERIFIED LEAD]
-- Added · Hiring of Consultancy Services for Renovation of Facade, External Development and Revamping of Water Supply and Sewer System of the Main Building [UNVERIFIED LEAD]
-- Added · Hiring of Consultancy Services for Renovation/refurbishment of Wash Rooms, Kitchens, Wooden Partitions for officers, Renovation of Conference Hall and Floor Tiles of the Main Building [UNVERIFIED LEAD]
-- Added · Hiring of Consultancy Services for Revamping of the Water Supply and Sewer System of the Residential Colony [UNVERIFIED LEAD]
+- Updated · Project Appraisal Document for the Reconstruction and Modernization of the Talimarjan-Muborak Drinking Water Supply System Project · status [CLOSED]
+- Updated · Consultancy Services for Preparation of Comprehensive Regional Development Plans for the Northern and Eastern Provinces · status, sourceAlert, linkedNotice [UNVERIFIED LEAD]
+- Added · Consulting firm for preparation RBMPs (River Basin Management Plans for the Prek Te and Sre Pok sub-basins and one other basin to be selected in conjunction with MOWRAM) and establishing RBCs. [UNVERIFIED LEAD]
+- Updated · Hiring of Consultancy Services for Renovation of Facade, External Development and Revamping of Water Supply and Sewer System of the Main Building · evidenceDigest [UNVERIFIED LEAD]
+- Updated · Hiring of Consultancy Services for Renovation/refurbishment of Wash Rooms, Kitchens, Wooden Partitions for officers, Renovation of Conference Hall and Floor Tiles of the Main Building · evidenceDigest [UNVERIFIED LEAD]
+- Updated · Hiring of Consultancy Services for Revamping of the Water Supply and Sewer System of the Residential Colony · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Stitching of uniform pairs for the officers / officials of NHMP, Motorway North Zone · evidenceDigest [UNVERIFIED LEAD]
