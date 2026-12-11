@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 11 Dec 2026 at 00:28 Nepal time.
+Latest collection completed 12 Dec 2026 at 01:48 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 43 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 14 distinct sources yielded searchable material, and 44 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -134,18 +134,6 @@ Cumulative impact assessment for the Gelephu–Tareythang road.
 
 ## Review queue
 
-### Sri Lanka · Consultancy Services for Preparation of Comprehensive Regional Development Plans for the Northern and Eastern Provinces
-
-**UNVERIFIED LEAD** · 11 Dec 2026, 14:00 Sri Lanka time (11 Dec 2026, 14:15 Nepal time)
-
-Prepare separate development plans for the Northern and Eastern Provinces. TOR §§4.2.4–4.2.6 cover road and connectivity assessments, water supply, drainage, groundwater and irrigation, within a wider regional planning assignment.
-
-**Participation** · REOI §§5–6. Lead capabilities include 15 years of legal operation, 10 years in integrated planning, and three comparable assignments including one with investment identification and programming. JV and subconsultancy are expressly allowed. Several TOR specialists need Sri Lanka experience.
-
-**Check before acting** · A newer official EOI was indexed for this package. Recheck the current deadline.
-
-[Official notice](<https://www.transport.gov.lk/web/images/2026/REOI_-_RDP.pdf>) · [TOR](<https://www.transport.gov.lk/web/images/2026/RDP_revised_TOR_Final.pdf>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P511605>)
-
 ### Bangladesh · Assignment Title: Selection of Consultant for feasibility study, environmental and social impact assessment, Topographical Survey, Geotechnical Investigations, Master Plan Preparation, and detailed Architectural &amp; Structural design and preparation of Tender documents etc. of University Teachers Training Academy (UTTA)
 
 **UNVERIFIED LEAD** · Reported date 2026-12-28
@@ -172,6 +160,16 @@ Candidate from the official World Bank index. Review scope and participation aga
 
 [Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486496>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P176615>)
 
+### Cambodia · Consulting firm for the establishment and management of databases and updating and calibrating of existing hydraulic/hydrological models using the new database structure within MOWRAM, including early warning system.
+
+**UNVERIFIED LEAD** · Reported date 2026-12-31
+
+Candidate from the official World Bank index. Review scope and participation against the published notice.
+
+**Participation** · Consultants may associate with other firms to enhance their qualifications but should indicate clearly whether the association is in the form of a joint venture. In the case of a joint venture, all the partners in the joint venture shall be jointly and severally liable for the entire contract, if selected.
+
+[Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486493>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P176615>)
+
 ### Bangladesh · Consulting Service by Financial Management Firm for Fiduciary and Contract Compliance Review of Commercial Driver Training Activities by BRTC under Bangladesh Road Safety Project
 
 **UNVERIFIED LEAD** · Reported date 2026-12-22
@@ -187,6 +185,14 @@ Official BPPA firm listing. Confirm the consulting scope, participation terms, l
 Candidate from the official World Bank index. Review scope and participation against the published notice.
 
 [Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485849>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P173019>)
+
+### Pakistan · Hiring of Consultancy Services for Physical Verification, Counting, Weightment, Assessment, Classification &amp; Valuation of unserviceable Power Transformer of various capacity under SS&amp;T Division GSO SEPCO Sukkur, Larkana &amp; Dadu and unwanted/obsolete Serviceable, Unserviceable / Scrap Material lying at Warehouse SEPCO Arain Road Sukkur
+
+**UNVERIFIED LEAD** · 28 Dec 2026 10:30 AM as published by PPRA
+
+Federal PPRA consultancy notice. Review the exact scope and participation terms in the bidding document. PPRA labels the procurement Local.
+
+[Official notice](<https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000082347E>)
 
 ### Pakistan · Hiring of Consultancy Services for Renovation of Facade, External Development and Revamping of Water Supply and Sewer System of the Main Building
 
@@ -243,4 +249,10 @@ Federal PPRA consultancy notice. Review the exact scope and participation terms 
 
 ## Changes since the previous collection
 
-No changes recorded.
+- Updated · Consultancy Services for Preparation of Comprehensive Regional Development Plans for the Northern and Eastern Provinces · status, sourceAlert, linkedNotice [CLOSED]
+- Added · Consulting firm for the establishment and management of databases and updating and calibrating of existing hydraulic/hydrological models using the new database structure within MOWRAM, including early warning system. [UNVERIFIED LEAD]
+- Added · Hiring of Consultancy Services for Physical Verification, Counting, Weightment, Assessment, Classification &amp; Valuation of unserviceable Power Transformer of various capacity under SS&amp;T Division GSO SEPCO Sukkur, Larkana &amp; Dadu and unwanted/obsolete Serviceable, Unserviceable / Scrap Material lying at Warehouse SEPCO Arain Road Sukkur [UNVERIFIED LEAD]
+- Updated · Hiring of Consultancy Services for Renovation of Facade, External Development and Revamping of Water Supply and Sewer System of the Main Building · evidenceDigest [UNVERIFIED LEAD]
+- Updated · Hiring of Consultancy Services for Renovation/refurbishment of Wash Rooms, Kitchens, Wooden Partitions for officers, Renovation of Conference Hall and Floor Tiles of the Main Building · evidenceDigest [UNVERIFIED LEAD]
+- Updated · Hiring of Consultancy Services for Revamping of the Water Supply and Sewer System of the Residential Colony · evidenceDigest [UNVERIFIED LEAD]
+- Updated · Stitching of uniform pairs for the officers / officials of NHMP, Motorway North Zone · evidenceDigest [UNVERIFIED LEAD]
