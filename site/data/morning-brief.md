@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 12 Dec 2026 at 01:48 Nepal time.
+Latest collection completed 13 Dec 2026 at 00:27 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 14 distinct sources yielded searchable material, and 44 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 43 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -150,6 +150,16 @@ Matched text in an official listing. Review the notice, latest amendment and fir
 
 [Official notice](<https://www.transport.gov.lk/web/images/pdf/Consultancy_Service_for_Design_and_Resident_Supervision_of_the_Road_Improvements_of_Support_to_Colombo_Urban_Regeneration_Project_SCURP_R1_5.pdf>)
 
+### Pakistan · Consultancy Services for Conducting Customer Satisfaction Surveys for KW&amp;SC
+
+**UNVERIFIED LEAD** · Reported date 2026-12-28
+
+Candidate from the official World Bank index. Review scope and participation against the published notice.
+
+**Participation** · 6. Consultants may associate with other firms to enhance their qualifications but should indicate clearly whether the association is in the form of a joint venture and/or a sub-consultancy. In the case of a joint venture, the lead partner in the joint venture shall be fully responsible for the entire contract, if selected.
+
+[Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487000>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P171422>)
+
 ### Cambodia · Consulting firm for preparation RBMPs (River Basin Management Plans for the Prek Te and Sre Pok sub-basins and one other basin to be selected in conjunction with MOWRAM) and establishing RBCs.
 
 **UNVERIFIED LEAD** · Reported date 2026-12-31
@@ -218,6 +228,14 @@ The federal portal classifies this as consultancy services. Confirm scope and fi
 
 [Official notice](<https://www.epads.gov.pk/opportunities/federal/procurements/234468>)
 
+### Pakistan · Hiring of Consultant Firm to Develop Early Childhood Care (ECE) Policy
+
+**UNVERIFIED LEAD** · Reported date 2026-12-28
+
+Candidate from the official World Bank index. Review scope and participation against the published notice.
+
+[Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486928>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P508940>)
+
 ### Bangladesh · NGO Services for Social Safeguards, Community Mobilization, and Resettlement Management under the Expanded Dhaka Water Supply Resilience Project (EDWSRP)
 
 **UNVERIFIED LEAD** · 28 Dec 2026, 15:00 as shown in BPPA
@@ -249,10 +267,9 @@ Federal PPRA consultancy notice. Review the exact scope and participation terms 
 
 ## Changes since the previous collection
 
-- Updated · Consultancy Services for Preparation of Comprehensive Regional Development Plans for the Northern and Eastern Provinces · status, sourceAlert, linkedNotice [CLOSED]
-- Added · Consulting firm for the establishment and management of databases and updating and calibrating of existing hydraulic/hydrological models using the new database structure within MOWRAM, including early warning system. [UNVERIFIED LEAD]
-- Added · Hiring of Consultancy Services for Physical Verification, Counting, Weightment, Assessment, Classification &amp; Valuation of unserviceable Power Transformer of various capacity under SS&amp;T Division GSO SEPCO Sukkur, Larkana &amp; Dadu and unwanted/obsolete Serviceable, Unserviceable / Scrap Material lying at Warehouse SEPCO Arain Road Sukkur [UNVERIFIED LEAD]
-- Updated · Hiring of Consultancy Services for Renovation of Facade, External Development and Revamping of Water Supply and Sewer System of the Main Building · evidenceDigest [UNVERIFIED LEAD]
+- Added · Consultancy Services for Conducting Customer Satisfaction Surveys for KW&amp;SC [UNVERIFIED LEAD]
+- Updated · Hiring of Consultancy Services for Physical Verification, Counting, Weightment, Assessment, Classification &amp; Valuation of unserviceable Power Transformer of various capacity under SS&amp;T Division GSO SEPCO Sukkur, Larkana &amp; Dadu and unwanted/obsolete Serviceable, Unserviceable / Scrap Material lying at Warehouse SEPCO Arain Road Sukkur · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Renovation/refurbishment of Wash Rooms, Kitchens, Wooden Partitions for officers, Renovation of Conference Hall and Floor Tiles of the Main Building · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Revamping of the Water Supply and Sewer System of the Residential Colony · evidenceDigest [UNVERIFIED LEAD]
+- Added · Hiring of Consultant Firm to Develop Early Childhood Care (ECE) Policy [UNVERIFIED LEAD]
 - Updated · Stitching of uniform pairs for the officers / officials of NHMP, Motorway North Zone · evidenceDigest [UNVERIFIED LEAD]
