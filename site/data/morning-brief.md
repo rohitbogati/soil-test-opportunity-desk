@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 13 Dec 2026 at 00:27 Nepal time.
+Latest collection completed 14 Dec 2026 at 20:42 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 43 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 44 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -160,6 +160,14 @@ Candidate from the official World Bank index. Review scope and participation aga
 
 [Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487000>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P171422>)
 
+### Pakistan · CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI
+
+**UNVERIFIED LEAD** · 05 Jan 2027, 11:00 as published by EPADS
+
+The federal portal classifies this as consultancy services. Confirm scope and firm eligibility in the bidding document.
+
+[Official notice](<https://www.epads.gov.pk/opportunities/federal/procurements/241248>)
+
 ### Cambodia · Consulting firm for preparation RBMPs (River Basin Management Plans for the Prek Te and Sre Pok sub-basins and one other basin to be selected in conjunction with MOWRAM) and establishing RBCs.
 
 **UNVERIFIED LEAD** · Reported date 2026-12-31
@@ -236,6 +244,14 @@ Candidate from the official World Bank index. Review scope and participation aga
 
 [Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486928>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P508940>)
 
+### Pakistan · Maritime Business District Mt Khan Road Karachi
+
+**UNVERIFIED LEAD** · 24 Dec 2026 10:30 AM as published by PPRA
+
+Federal PPRA consultancy notice. Review the exact scope and participation terms in the bidding document. PPRA labels the procurement Local.
+
+[Official notice](<https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000082639E>)
+
 ### Bangladesh · NGO Services for Social Safeguards, Community Mobilization, and Resettlement Management under the Expanded Dhaka Water Supply Resilience Project (EDWSRP)
 
 **UNVERIFIED LEAD** · 28 Dec 2026, 15:00 as shown in BPPA
@@ -267,9 +283,10 @@ Federal PPRA consultancy notice. Review the exact scope and participation terms 
 
 ## Changes since the previous collection
 
-- Added · Consultancy Services for Conducting Customer Satisfaction Surveys for KW&amp;SC [UNVERIFIED LEAD]
+- Added · CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Physical Verification, Counting, Weightment, Assessment, Classification &amp; Valuation of unserviceable Power Transformer of various capacity under SS&amp;T Division GSO SEPCO Sukkur, Larkana &amp; Dadu and unwanted/obsolete Serviceable, Unserviceable / Scrap Material lying at Warehouse SEPCO Arain Road Sukkur · evidenceDigest [UNVERIFIED LEAD]
+- Updated · Hiring of Consultancy Services for Renovation of Facade, External Development and Revamping of Water Supply and Sewer System of the Main Building · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Renovation/refurbishment of Wash Rooms, Kitchens, Wooden Partitions for officers, Renovation of Conference Hall and Floor Tiles of the Main Building · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Revamping of the Water Supply and Sewer System of the Residential Colony · evidenceDigest [UNVERIFIED LEAD]
-- Added · Hiring of Consultant Firm to Develop Early Childhood Care (ECE) Policy [UNVERIFIED LEAD]
+- Added · Maritime Business District Mt Khan Road Karachi [UNVERIFIED LEAD]
 - Updated · Stitching of uniform pairs for the officers / officials of NHMP, Motorway North Zone · evidenceDigest [UNVERIFIED LEAD]
