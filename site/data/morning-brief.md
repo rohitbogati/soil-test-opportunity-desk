@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 14 Dec 2026 at 20:42 Nepal time.
+Latest collection completed 15 Dec 2026 at 01:34 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 44 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 43 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -283,10 +283,7 @@ Federal PPRA consultancy notice. Review the exact scope and participation terms 
 
 ## Changes since the previous collection
 
-- Added · CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI [UNVERIFIED LEAD]
-- Updated · Hiring of Consultancy Services for Physical Verification, Counting, Weightment, Assessment, Classification &amp; Valuation of unserviceable Power Transformer of various capacity under SS&amp;T Division GSO SEPCO Sukkur, Larkana &amp; Dadu and unwanted/obsolete Serviceable, Unserviceable / Scrap Material lying at Warehouse SEPCO Arain Road Sukkur · evidenceDigest [UNVERIFIED LEAD]
+- Updated · CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Renovation of Facade, External Development and Revamping of Water Supply and Sewer System of the Main Building · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Renovation/refurbishment of Wash Rooms, Kitchens, Wooden Partitions for officers, Renovation of Conference Hall and Floor Tiles of the Main Building · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Revamping of the Water Supply and Sewer System of the Residential Colony · evidenceDigest [UNVERIFIED LEAD]
-- Added · Maritime Business District Mt Khan Road Karachi [UNVERIFIED LEAD]
-- Updated · Stitching of uniform pairs for the officers / officials of NHMP, Motorway North Zone · evidenceDigest [UNVERIFIED LEAD]
