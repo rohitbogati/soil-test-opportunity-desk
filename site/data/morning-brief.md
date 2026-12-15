@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 15 Dec 2026 at 01:34 Nepal time.
+Latest collection completed 16 Dec 2026 at 01:41 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 43 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 14 distinct sources yielded searchable material, and 45 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -152,7 +152,7 @@ Matched text in an official listing. Review the notice, latest amendment and fir
 
 ### Pakistan · Consultancy Services for Conducting Customer Satisfaction Surveys for KW&amp;SC
 
-**UNVERIFIED LEAD** · Reported date 2026-12-28
+**UNVERIFIED LEAD** · Reported date 2026-12-30
 
 Candidate from the official World Bank index. Review scope and participation against the published notice.
 
@@ -203,6 +203,16 @@ Official BPPA firm listing. Confirm the consulting scope, participation terms, l
 Candidate from the official World Bank index. Review scope and participation against the published notice.
 
 [Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485849>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P173019>)
+
+### Bangladesh · Consulting services for feasibility, detailed design and financing options for integrated multimodal transport and trade logistics hub with supporting facilities at the National Special Economic Zone
+
+**UNVERIFIED LEAD** · Reported date 2027-01-12
+
+Candidate from the official World Bank index. Review scope and participation against the published notice.
+
+**Participation** · Consultants may associate with other firms in the form of a Joint Venture (JV) or a sub-consultancy to enhance their qualifications. In the case of a JV, all partners shall be jointly and severally liable for the entire Contract.
+
+[Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487038>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P176549>)
 
 ### Pakistan · Hiring of Consultancy Services for Physical Verification, Counting, Weightment, Assessment, Classification &amp; Valuation of unserviceable Power Transformer of various capacity under SS&amp;T Division GSO SEPCO Sukkur, Larkana &amp; Dadu and unwanted/obsolete Serviceable, Unserviceable / Scrap Material lying at Warehouse SEPCO Arain Road Sukkur
 
@@ -283,7 +293,12 @@ Federal PPRA consultancy notice. Review the exact scope and participation terms 
 
 ## Changes since the previous collection
 
+- Updated · Consultancy Services for Conducting Customer Satisfaction Surveys for KW&amp;SC · reportedDeadline, evidenceDigest [UNVERIFIED LEAD]
 - Updated · CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI · evidenceDigest [UNVERIFIED LEAD]
+- Added · Consulting services for feasibility, detailed design and financing options for integrated multimodal transport and trade logistics hub with supporting facilities at the National Special Economic Zone [UNVERIFIED LEAD]
+- Updated · Hiring of Consultancy Services for Physical Verification, Counting, Weightment, Assessment, Classification &amp; Valuation of unserviceable Power Transformer of various capacity under SS&amp;T Division GSO SEPCO Sukkur, Larkana &amp; Dadu and unwanted/obsolete Serviceable, Unserviceable / Scrap Material lying at Warehouse SEPCO Arain Road Sukkur · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Renovation of Facade, External Development and Revamping of Water Supply and Sewer System of the Main Building · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Renovation/refurbishment of Wash Rooms, Kitchens, Wooden Partitions for officers, Renovation of Conference Hall and Floor Tiles of the Main Building · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Revamping of the Water Supply and Sewer System of the Residential Colony · evidenceDigest [UNVERIFIED LEAD]
+- Updated · Maritime Business District Mt Khan Road Karachi · evidenceDigest [UNVERIFIED LEAD]
+- Updated · Stitching of uniform pairs for the officers / officials of NHMP, Motorway North Zone · evidenceDigest [UNVERIFIED LEAD]
