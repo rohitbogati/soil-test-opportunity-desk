@@ -1,6 +1,6 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 18 Dec 2026 at 11:42 Nepal time.
+Latest collection completed 19 Dec 2026 at 11:32 Nepal time.
 
 **Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 42 checks failed or were blocked.
 
@@ -224,6 +224,14 @@ Candidate from the official World Bank index. Review scope and participation aga
 
 [Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487038>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P176549>)
 
+### Pakistan · ENGAGEMENT OF M/S NESPAK FOR REVIEW OF GEOTECHNICAL INVESTIGATION, DETAILED STRUCTURAL DESIGN AND RESIDENT SUPERVISION OF THE GREY STRUCTURE OF THE NEW BUILDING AT JINNAH CONVENTION CENTRE (JCC) UNDER RULE 32(F) OF PPRA 2026.
+
+**UNVERIFIED LEAD** · 22 Dec 2026, 11:00 as published by EPADS
+
+The federal portal classifies this as consultancy services. Confirm scope and firm eligibility in the bidding document.
+
+[Official notice](<https://www.epads.gov.pk/opportunities/federal/procurements/250047>)
+
 ### Pakistan · Hiring of Consultancy Services for Physical Verification, Counting, Weightment, Assessment, Classification &amp; Valuation of unserviceable Power Transformer of various capacity under SS&amp;T Division GSO SEPCO Sukkur, Larkana &amp; Dadu and unwanted/obsolete Serviceable, Unserviceable / Scrap Material lying at Warehouse SEPCO Arain Road Sukkur
 
 **UNVERIFIED LEAD** · 28 Dec 2026 10:30 AM as published by PPRA
@@ -304,7 +312,7 @@ Engineering, project monitoring, supervision, and contract management for a wate
 ## Changes since the previous collection
 
 - Updated · CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI · evidenceDigest [UNVERIFIED LEAD]
-- Added · Consulting Services for Corridor-based Multimodal Transport and Trade Logistics Masterplan, Policy reform and Financing options [UNVERIFIED LEAD]
+- Added · ENGAGEMENT OF M/S NESPAK FOR REVIEW OF GEOTECHNICAL INVESTIGATION, DETAILED STRUCTURAL DESIGN AND RESIDENT SUPERVISION OF THE GREY STRUCTURE OF THE NEW BUILDING AT JINNAH CONVENTION CENTRE (JCC) UNDER RULE 32(F) OF PPRA 2026. [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Physical Verification, Counting, Weightment, Assessment, Classification &amp; Valuation of unserviceable Power Transformer of various capacity under SS&amp;T Division GSO SEPCO Sukkur, Larkana &amp; Dadu and unwanted/obsolete Serviceable, Unserviceable / Scrap Material lying at Warehouse SEPCO Arain Road Sukkur · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Renovation of Facade, External Development and Revamping of Water Supply and Sewer System of the Main Building · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Renovation/refurbishment of Wash Rooms, Kitchens, Wooden Partitions for officers, Renovation of Conference Hall and Floor Tiles of the Main Building · evidenceDigest [UNVERIFIED LEAD]
