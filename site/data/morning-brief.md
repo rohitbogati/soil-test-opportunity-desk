@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 21 Dec 2026 at 12:01 Nepal time.
+Latest collection completed 22 Dec 2026 at 12:52 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 42 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 14 distinct sources yielded searchable material, and 46 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -16,8 +16,6 @@ Independent design verification and civil works supervision of three bridges ove
 
 **Participation** · IsDB REOI, shortlisting criteria and association paragraphs. International shortlist. Comparable long-span steel tied arch bridges and MDB design-build contract experience. Lead and JV partner experience is scored. Subconsultants may participate, with experience excluded from scoring.
 
-**Check before acting** · The second official publication changed. Check its corrigendum section.
-
 [Official notice](<https://www.isdb.org/project-procurement/tenders/2026/eoi/consulting-services-proof-checking-and-civil-works-supervision-consultancy-nitai>) · [TOR](<https://drive.usercontent.google.com/download?id=1tM4XS6byeH7Jj-0kh5iIW2uLcDHTNTE4&export=download>) · [Parent project](<https://www.isdb.org/project-procurement/node/4269>)
 
 ### Bangladesh · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1
@@ -27,8 +25,6 @@ Independent design verification and civil works supervision of three bridges ove
 Independent design review, civil works supervision and contract management for two long-span bridges over 48 months.
 
 **Participation** · IsDB REOI, shortlisting criteria and association paragraphs. International shortlist. Comparable extradosed or cable-stayed bridges, FIDIC Yellow Book or equivalent and MDB experience, technical and financial capacity. The lead and JV firms' experience is scored. Subconsultants may participate, with experience excluded from scoring.
-
-**Check before acting** · The second official publication changed. Check its corrigendum section.
 
 [Official notice](<https://www.isdb.org/project-procurement/node/4347>) · [TOR](<https://drive.usercontent.google.com/download?id=1txjMbVM7YXSOgKMX2HPrT0-nGYpafM69&export=download>) · [Parent project](<https://www.isdb.org/project-procurement/node/4269>)
 
@@ -315,12 +311,9 @@ Engineering, project monitoring, supervision, and contract management for a wate
 
 ## Changes since the previous collection
 
-- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Nitai Bridge, Ganeshwari Bridge and Mahadev Bridge, Package-C2 · corroboratingDigest [OPEN]
-- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1 · corroboratingDigest [OPEN]
-- Updated · Assignment Title: Selection of Consultant for feasibility study, environmental and social impact assessment, Topographical Survey, Geotechnical Investigations, Master Plan Preparation, and detailed Architectural &amp; Structural design and preparation of Tender documents etc. of University Teachers Training Academy (UTTA) · evidenceDigest [UNVERIFIED LEAD]
+- Updated · Independent Verification Agent (IVA) and Technical Quality Assurance (TQA) for the Uzbekistan Rural Infrastructure Development Program – Phase 2 · documentDigest [CLOSED]
+- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Nitai Bridge, Ganeshwari Bridge and Mahadev Bridge, Package-C2 · sourceAlert [OPEN]
+- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1 · sourceAlert [OPEN]
 - Updated · CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI · evidenceDigest [UNVERIFIED LEAD]
-- Updated · Consulting Service by Financial Management Firm for Fiduciary and Contract Compliance Review of Commercial Driver Training Activities by BRTC under Bangladesh Road Safety Project · evidenceDigest [UNVERIFIED LEAD]
-- Updated · ENGAGEMENT OF M/S NESPAK FOR REVIEW OF GEOTECHNICAL INVESTIGATION, DETAILED STRUCTURAL DESIGN AND RESIDENT SUPERVISION OF THE GREY STRUCTURE OF THE NEW BUILDING AT JINNAH CONVENTION CENTRE (JCC) UNDER RULE 32(F) OF PPRA 2026. · reportedDeadline, evidenceDigest [UNVERIFIED LEAD]
-- Updated · Hiring of Consultancy Services for Renovation of Facade, External Development and Revamping of Water Supply and Sewer System of the Main Building · reportedDeadline, evidenceDigest [UNVERIFIED LEAD]
-- Updated · Hiring of Consultancy Services for Renovation/refurbishment of Wash Rooms, Kitchens, Wooden Partitions for officers, Renovation of Conference Hall and Floor Tiles of the Main Building · reportedDeadline, evidenceDigest [UNVERIFIED LEAD]
-- Updated · Hiring of Consultancy Services for Revamping of the Water Supply and Sewer System of the Residential Colony · reportedDeadline, evidenceDigest [UNVERIFIED LEAD]
+- Updated · Hiring of Consultancy Services for Physical Verification, Counting, Weightment, Assessment, Classification &amp; Valuation of unserviceable Power Transformer of various capacity under SS&amp;T Division GSO SEPCO Sukkur, Larkana &amp; Dadu and unwanted/obsolete Serviceable, Unserviceable / Scrap Material lying at Warehouse SEPCO Arain Road Sukkur · evidenceDigest [UNVERIFIED LEAD]
+- Updated · Maritime Business District Mt Khan Road Karachi · evidenceDigest [UNVERIFIED LEAD]
