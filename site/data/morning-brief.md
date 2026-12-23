@@ -1,22 +1,12 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 22 Dec 2026 at 12:52 Nepal time.
+Latest collection completed 23 Dec 2026 at 12:20 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 14 distinct sources yielded searchable material, and 46 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 42 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
 ## Open assignments
-
-### Bangladesh · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Nitai Bridge, Ganeshwari Bridge and Mahadev Bridge, Package-C2
-
-**OPEN** · 22 Dec 2026, 14:00 Bangladesh Standard Time (22 Dec 2026, 13:45 Nepal time)
-
-Independent design verification and civil works supervision of three bridges over 48 months. Experience with long-span steel tied arch bridges is central.
-
-**Participation** · IsDB REOI, shortlisting criteria and association paragraphs. International shortlist. Comparable long-span steel tied arch bridges and MDB design-build contract experience. Lead and JV partner experience is scored. Subconsultants may participate, with experience excluded from scoring.
-
-[Official notice](<https://www.isdb.org/project-procurement/tenders/2026/eoi/consulting-services-proof-checking-and-civil-works-supervision-consultancy-nitai>) · [TOR](<https://drive.usercontent.google.com/download?id=1tM4XS6byeH7Jj-0kh5iIW2uLcDHTNTE4&export=download>) · [Parent project](<https://www.isdb.org/project-procurement/node/4269>)
 
 ### Bangladesh · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1
 
@@ -134,6 +124,14 @@ Cumulative impact assessment for the Gelephu–Tareythang road.
 
 ## Review queue
 
+### Pakistan · 3D CAD Model for Karachi Bunder station KBX on I.I Chundigarh Road.
+
+**UNVERIFIED LEAD** · Date not verified
+
+The federal portal classifies this as consultancy services. Confirm scope and firm eligibility in the bidding document.
+
+[Official notice](<https://www.epads.gov.pk/opportunities/federal/procurements/254733>)
+
 ### Bangladesh · Assignment Title: Selection of Consultant for feasibility study, environmental and social impact assessment, Topographical Survey, Geotechnical Investigations, Master Plan Preparation, and detailed Architectural &amp; Structural design and preparation of Tender documents etc. of University Teachers Training Academy (UTTA)
 
 **UNVERIFIED LEAD** · Reported date 2026-12-28
@@ -187,22 +185,6 @@ Candidate from the official World Bank index. Review scope and participation aga
 **Participation** · Consultants may associate with other firms to enhance their qualifications but should indicate clearly whether the association is in the form of a joint venture. In the case of a joint venture, all the partners in the joint venture shall be jointly and severally liable for the entire contract, if selected.
 
 [Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486493>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P176615>)
-
-### Bangladesh · Consulting Service by Financial Management Firm for Fiduciary and Contract Compliance Review of Commercial Driver Training Activities by BRTC under Bangladesh Road Safety Project
-
-**UNVERIFIED LEAD** · Reported date 2026-12-22
-
-Official BPPA firm listing. Confirm the consulting scope, participation terms, local closing time and corrigenda in the published notice.
-
-[Official notice](<https://www.bppa.gov.bd/advertisement-services/details-10749.html>)
-
-### Bangladesh · Consulting Service by Financial Management Firm for Fiduciary and Contract Compliance Review of Commercial Driver Training Activities by BRTC under Bangladesh Road Safety Project
-
-**UNVERIFIED LEAD** · Reported date 2026-12-22
-
-Candidate from the official World Bank index. Review scope and participation against the published notice.
-
-[Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485849>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P173019>)
 
 ### Bangladesh · Consulting Services for Corridor-based Multimodal Transport and Trade Logistics Masterplan, Policy reform and Financing options
 
@@ -288,6 +270,26 @@ Federal PPRA consultancy notice. Review the exact scope and participation terms 
 
 [Official notice](<https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000082639E>)
 
+### Bhutan · MoH/ZORIG/2026-2027/3817 Consultancy services for Geotechnical Investigation for Expansion of Phuentsholing Hospital
+
+**UNVERIFIED LEAD** · 05 Jan 2027, 13:30 as published by Bhutan e-GP
+
+CONSULTANCY SERVICES FOR GEOTECHNICAL INVESTIGATION FOR EXPANSION OF PHUENTSHOLING HOSPITAL
+
+**Participation** · The firm with the following documents: 1. Valid Trade License 2. Valid BCTA certificate 3. Valid Tax Clearance certificate 4. Anyother as listed in the tender docuement
+
+[Official notice](<https://www.egp.gov.bt/resources/common/ViewNotice.jsp?id=29824&h=t>)
+
+### Bhutan · MoH/ZORIG/2026-2027/38177 Consultancy Services for Geotechnical Investigation for Expansion of Trashigang Hospital
+
+**UNVERIFIED LEAD** · 05 Jan 2027, 15:00 as published by Bhutan e-GP
+
+CONSULTANCY SERVICE FOR GEOTECHNICAL INVESTIGATION FOR EXPANSION OF TRASHIGANG HOSPITAL
+
+**Participation** · The firm with the following documents- 1. Valid Trade License 2. Valide BCTA certificate 3. Valide Tax Clearance Certificate
+
+[Official notice](<https://www.egp.gov.bt/resources/common/ViewNotice.jsp?id=29833&h=t>)
+
 ### Bangladesh · NGO Services for Social Safeguards, Community Mobilization, and Resettlement Management under the Expanded Dhaka Water Supply Resilience Project (EDWSRP)
 
 **UNVERIFIED LEAD** · 28 Dec 2026, 15:00 as shown in BPPA
@@ -308,12 +310,22 @@ Engineering, project monitoring, supervision, and contract management for a wate
 
 [Official notice](<https://drive.usercontent.google.com/download?id=13AXOlviPBotf6AeLMnWLCuBVRVaDrzFK&export=download>) · [Parent project](<https://www.adb.org/projects/52246-001/main>)
 
+### Pakistan · REPLACEMENT OF FIRE HYDERANT PIPELINE AT SLIC BUILDING 2 LIAQAT ROAD FAISALABAD
+
+**UNVERIFIED LEAD** · Date not verified
+
+The federal portal classifies this as consultancy services. Confirm scope and firm eligibility in the bidding document.
+
+[Official notice](<https://www.epads.gov.pk/opportunities/federal/procurements/255075>)
+
 
 ## Changes since the previous collection
 
-- Updated · Independent Verification Agent (IVA) and Technical Quality Assurance (TQA) for the Uzbekistan Rural Infrastructure Development Program – Phase 2 · documentDigest [CLOSED]
-- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Nitai Bridge, Ganeshwari Bridge and Mahadev Bridge, Package-C2 · sourceAlert [OPEN]
-- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1 · sourceAlert [OPEN]
+- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Nitai Bridge, Ganeshwari Bridge and Mahadev Bridge, Package-C2 · status, noticeDigest, sourceAlert [CLOSED]
+- Added · 3D CAD Model for Karachi Bunder station KBX on I.I Chundigarh Road. [UNVERIFIED LEAD]
 - Updated · CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Physical Verification, Counting, Weightment, Assessment, Classification &amp; Valuation of unserviceable Power Transformer of various capacity under SS&amp;T Division GSO SEPCO Sukkur, Larkana &amp; Dadu and unwanted/obsolete Serviceable, Unserviceable / Scrap Material lying at Warehouse SEPCO Arain Road Sukkur · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Maritime Business District Mt Khan Road Karachi · evidenceDigest [UNVERIFIED LEAD]
+- Added · MoH/ZORIG/2026-2027/3817 Consultancy services for Geotechnical Investigation for Expansion of Phuentsholing Hospital [UNVERIFIED LEAD]
+- Added · MoH/ZORIG/2026-2027/38177 Consultancy Services for Geotechnical Investigation for Expansion of Trashigang Hospital [UNVERIFIED LEAD]
+- Added · REPLACEMENT OF FIRE HYDERANT PIPELINE AT SLIC BUILDING 2 LIAQAT ROAD FAISALABAD [UNVERIFIED LEAD]
