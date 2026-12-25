@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 24 Dec 2026 at 12:28 Nepal time.
+Latest collection completed 25 Dec 2026 at 12:45 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 14 distinct sources yielded searchable material, and 44 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 14 distinct sources yielded searchable material, and 45 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -264,14 +264,6 @@ The AIIB catalogue matches this project or assignment to the sector. Check the b
 
 [Official notice](<https://www.aiib.org/en/projects/details/2026/_download/Uzbekistan/REOI_Firm1_Concise_Eng-1412.pdf>)
 
-### Pakistan · Maritime Business District Mt Khan Road Karachi
-
-**UNVERIFIED LEAD** · 24 Dec 2026 10:30 AM as published by PPRA
-
-Federal PPRA consultancy notice. Review the exact scope and participation terms in the bidding document. PPRA labels the procurement Local.
-
-[Official notice](<https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000082639E>)
-
 ### Bhutan · MoH/ZORIG/2026-2027/3817 Consultancy services for Geotechnical Investigation for Expansion of Phuentsholing Hospital
 
 **UNVERIFIED LEAD** · 05 Jan 2027, 13:30 as published by Bhutan e-GP
@@ -323,8 +315,6 @@ The federal portal classifies this as consultancy services. Confirm scope and fi
 
 ## Changes since the previous collection
 
-- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1 · sourceAlert, corroboratingDigest [OPEN]
+- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1 · corroboratingDigest [OPEN]
 - Updated · Assignment Title: Selection of Consultant for feasibility study, environmental and social impact assessment, Topographical Survey, Geotechnical Investigations, Master Plan Preparation, and detailed Architectural &amp; Structural design and preparation of Tender documents etc. of University Teachers Training Academy (UTTA) · evidenceDigest [UNVERIFIED LEAD]
-- Updated · CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Physical Verification, Counting, Weightment, Assessment, Classification &amp; Valuation of unserviceable Power Transformer of various capacity under SS&amp;T Division GSO SEPCO Sukkur, Larkana &amp; Dadu and unwanted/obsolete Serviceable, Unserviceable / Scrap Material lying at Warehouse SEPCO Arain Road Sukkur · evidenceDigest [UNVERIFIED LEAD]
-- Updated · Maritime Business District Mt Khan Road Karachi · evidenceDigest [UNVERIFIED LEAD]
