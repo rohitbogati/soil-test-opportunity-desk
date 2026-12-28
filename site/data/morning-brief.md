@@ -1,6 +1,6 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 27 Dec 2026 at 12:16 Nepal time.
+Latest collection completed 28 Dec 2026 at 13:11 Nepal time.
 
 **Coverage** · 98 checks attempted across 87 registered listings and entry points. 14 distinct sources yielded searchable material, and 46 checks failed or were blocked.
 
@@ -15,6 +15,8 @@ Latest collection completed 27 Dec 2026 at 12:16 Nepal time.
 Independent design review, civil works supervision and contract management for two long-span bridges over 48 months.
 
 **Participation** · IsDB REOI, shortlisting criteria and association paragraphs. International shortlist. Comparable extradosed or cable-stayed bridges, FIDIC Yellow Book or equivalent and MDB experience, technical and financial capacity. The lead and JV firms' experience is scored. Subconsultants may participate, with experience excluded from scoring.
+
+**Check before acting** · The second official publication changed. Check its corrigendum section.
 
 [Official notice](<https://www.isdb.org/project-procurement/node/4347>) · [TOR](<https://drive.usercontent.google.com/download?id=1txjMbVM7YXSOgKMX2HPrT0-nGYpafM69&export=download>) · [Parent project](<https://www.isdb.org/project-procurement/node/4269>)
 
@@ -139,6 +141,22 @@ The federal portal classifies this as consultancy services. Confirm scope and fi
 Official BPPA firm listing. Confirm the consulting scope, participation terms, local closing time and corrigenda in the published notice.
 
 [Official notice](<https://www.bppa.gov.bd/advertisement-services/details-10751.html>)
+
+### Cambodia · Climate Adaptive Irrigation and Sustainable Agriculture for Resilience Project (CAISAR) — request for expressions of interest
+
+**UNVERIFIED LEAD** · Reported date 2027-01-15
+
+The AIIB catalogue matches this project or assignment to the sector. Check the buyer's actual scope, eligibility and closing time in the notice.
+
+[Official notice](<https://www.aiib.org/en/projects/details/2026/_download/Cambodia/REOI-PMICpc-offline_Final.pdf>)
+
+### Cambodia · Climate Adaptive Irrigation and Sustainable Agriculture for Resilience Project (CAISAR) — request for expressions of interest
+
+**UNVERIFIED LEAD** · Reported date 2027-01-15
+
+The AIIB catalogue matches this project or assignment to the sector. Check the buyer's actual scope, eligibility and closing time in the notice.
+
+[Official notice](<https://www.aiib.org/en/projects/details/2026/_download/Cambodia/REOI-DED3pc-offline_Final.pdf>)
 
 ### Sri Lanka · Consultancy Service for Design and Resident Supervision of the Road Improvements of Support to Colombo Urban Regeneration Project (SCURP)
 
@@ -321,5 +339,10 @@ The federal portal classifies this as consultancy services. Confirm scope and fi
 
 ## Changes since the previous collection
 
+- Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1 · sourceAlert, corroboratingDigest [OPEN]
+- Updated · Assignment Title: Selection of Consultant for feasibility study, environmental and social impact assessment, Topographical Survey, Geotechnical Investigations, Master Plan Preparation, and detailed Architectural &amp; Structural design and preparation of Tender documents etc. of University Teachers Training Academy (UTTA) · evidenceDigest [UNVERIFIED LEAD]
+- Added · Climate Adaptive Irrigation and Sustainable Agriculture for Resilience Project (CAISAR) — request for expressions of interest [UNVERIFIED LEAD]
+- Added · Climate Adaptive Irrigation and Sustainable Agriculture for Resilience Project (CAISAR) — request for expressions of interest [UNVERIFIED LEAD]
+- Updated · CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI · evidenceDigest [UNVERIFIED LEAD]
 - Updated · EXPRESSION OF INTEREST PROCUREMENT OF CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Hiring of Consultancy Services for Physical Verification, Counting, Weightment, Assessment, Classification &amp; Valuation of unserviceable Power Transformer of various capacity under SS&amp;T Division GSO SEPCO Sukkur, Larkana &amp; Dadu and unwanted/obsolete Serviceable, Unserviceable / Scrap Material lying at Warehouse SEPCO Arain Road Sukkur · evidenceDigest [UNVERIFIED LEAD]
