@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 29 Dec 2026 at 13:30 Nepal time.
+Latest collection completed 30 Dec 2026 at 12:58 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 45 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 46 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -240,6 +240,14 @@ Federal PPRA consultancy notice. Review the exact scope and participation terms 
 
 [Official notice](<https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000082925E>)
 
+### Pakistan · Hiring a PEC-Registered Geotechnical Investigation Firm for the Fire &amp; Life Safety Systems Project at ZTBL Head Officde, Islamabad
+
+**UNVERIFIED LEAD** · Date not verified
+
+The federal portal classifies this as consultancy services. Confirm scope and firm eligibility in the bidding document.
+
+[Official notice](<https://www.epads.gov.pk/opportunities/federal/procurements/254409>)
+
 ### Pakistan · Hiring of Consultancy Services for Renovation of Facade, External Development and Revamping of Water Supply and Sewer System of the Main Building
 
 **UNVERIFIED LEAD** · Date not verified
@@ -323,8 +331,8 @@ The federal portal classifies this as consultancy services. Confirm scope and fi
 
 ## Changes since the previous collection
 
-- Updated · Consultancy Services to Provide Geospatial Information System (GIS) Platform to Support Project Management For the Karakalpakstan and Khorezm local roads project · projectProcurementDocuments [CLOSED]
 - Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1 · corroboratingDigest [OPEN]
 - Updated · CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI · evidenceDigest [UNVERIFIED LEAD]
-- Added · Corrigendum Commercial advice TPX Approximately140 Acre of prime KPT Land MT Khan Road [UNVERIFIED LEAD]
+- Updated · Corrigendum Commercial advice TPX Approximately140 Acre of prime KPT Land MT Khan Road · evidenceDigest [UNVERIFIED LEAD]
 - Updated · EXPRESSION OF INTEREST PROCUREMENT OF CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI · evidenceDigest [UNVERIFIED LEAD]
+- Added · Hiring a PEC-Registered Geotechnical Investigation Firm for the Fire &amp; Life Safety Systems Project at ZTBL Head Officde, Islamabad [UNVERIFIED LEAD]
