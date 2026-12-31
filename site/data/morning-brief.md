@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 30 Dec 2026 at 12:58 Nepal time.
+Latest collection completed 31 Dec 2026 at 13:02 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 46 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 14 distinct sources yielded searchable material, and 45 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -157,16 +157,6 @@ The AIIB catalogue matches this project or assignment to the sector. Check the b
 Matched text in an official listing. Review the notice, latest amendment and firm participation before relying on it.
 
 [Official notice](<https://www.transport.gov.lk/web/images/pdf/Consultancy_Service_for_Design_and_Resident_Supervision_of_the_Road_Improvements_of_Support_to_Colombo_Urban_Regeneration_Project_SCURP_R1_5.pdf>)
-
-### Pakistan · Consultancy Services for Conducting Customer Satisfaction Surveys for KW&amp;SC
-
-**UNVERIFIED LEAD** · Reported date 2026-12-30
-
-Candidate from the official World Bank index. Review scope and participation against the published notice.
-
-**Participation** · 6. Consultants may associate with other firms to enhance their qualifications but should indicate clearly whether the association is in the form of a joint venture and/or a sub-consultancy. In the case of a joint venture, the lead partner in the joint venture shall be fully responsible for the entire contract, if selected.
-
-[Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487000>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P171422>)
 
 ### Pakistan · CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI
 
@@ -335,4 +325,3 @@ The federal portal classifies this as consultancy services. Confirm scope and fi
 - Updated · CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI · evidenceDigest [UNVERIFIED LEAD]
 - Updated · Corrigendum Commercial advice TPX Approximately140 Acre of prime KPT Land MT Khan Road · evidenceDigest [UNVERIFIED LEAD]
 - Updated · EXPRESSION OF INTEREST PROCUREMENT OF CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI · evidenceDigest [UNVERIFIED LEAD]
-- Added · Hiring a PEC-Registered Geotechnical Investigation Firm for the Fire &amp; Life Safety Systems Project at ZTBL Head Officde, Islamabad [UNVERIFIED LEAD]
