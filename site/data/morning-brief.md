@@ -1,8 +1,8 @@
 # Soil Test Opportunity Desk
 
-Latest collection completed 31 Dec 2026 at 13:02 Nepal time.
+Latest collection completed 01 Jan 2027 at 13:24 Nepal time.
 
-**Coverage** · 98 checks attempted across 87 registered listings and entry points. 14 distinct sources yielded searchable material, and 45 checks failed or were blocked.
+**Coverage** · 98 checks attempted across 87 registered listings and entry points. 15 distinct sources yielded searchable material, and 44 checks failed or were blocked.
 
 [Source coverage log](coverage.csv) · [Full opportunity register](opportunities.csv) · [GitHub Actions runs](https://github.com/rohitbogati/soil-test-opportunity-desk/actions/workflows/monitor.yml)
 
@@ -160,31 +160,11 @@ Matched text in an official listing. Review the notice, latest amendment and fir
 
 ### Pakistan · CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI
 
-**UNVERIFIED LEAD** · 05 Jan 2027, 11:00 as published by EPADS
+**UNVERIFIED LEAD** · 13 Jan 2027, 11:00 as published by EPADS
 
 The federal portal classifies this as consultancy services. Confirm scope and firm eligibility in the bidding document.
 
 [Official notice](<https://www.epads.gov.pk/opportunities/federal/procurements/241248>)
-
-### Cambodia · Consulting firm for preparation RBMPs (River Basin Management Plans for the Prek Te and Sre Pok sub-basins and one other basin to be selected in conjunction with MOWRAM) and establishing RBCs.
-
-**UNVERIFIED LEAD** · Reported date 2026-12-31
-
-Candidate from the official World Bank index. Review scope and participation against the published notice.
-
-**Participation** · Consultants may associate with other firms to enhance their qualifications but should indicate clearly whether the association is in the form of a joint venture. In the case of a joint venture, all the partners in the joint venture shall be jointly and severally liable for the entire contract, if selected.
-
-[Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486496>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P176615>)
-
-### Cambodia · Consulting firm for the establishment and management of databases and updating and calibrating of existing hydraulic/hydrological models using the new database structure within MOWRAM, including early warning system.
-
-**UNVERIFIED LEAD** · Reported date 2026-12-31
-
-Candidate from the official World Bank index. Review scope and participation against the published notice.
-
-**Participation** · Consultants may associate with other firms to enhance their qualifications but should indicate clearly whether the association is in the form of a joint venture. In the case of a joint venture, all the partners in the joint venture shall be jointly and severally liable for the entire contract, if selected.
-
-[Official notice](<https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486493>) · [Parent project](<https://projects.worldbank.org/en/projects-operations/project-detail/P176615>)
 
 ### Bangladesh · Consulting Services for Corridor-based Multimodal Transport and Trade Logistics Masterplan, Policy reform and Financing options
 
@@ -322,6 +302,5 @@ The federal portal classifies this as consultancy services. Confirm scope and fi
 ## Changes since the previous collection
 
 - Updated · Consulting Services for Proof Checking and Civil Works Supervision Consultancy for Someshwari-2 Bridge and Someshwari-3 Bridge, Package-C1 · corroboratingDigest [OPEN]
-- Updated · CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI · evidenceDigest [UNVERIFIED LEAD]
+- Updated · CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI · reportedDeadline, evidenceDigest [UNVERIFIED LEAD]
 - Updated · Corrigendum Commercial advice TPX Approximately140 Acre of prime KPT Land MT Khan Road · evidenceDigest [UNVERIFIED LEAD]
-- Updated · EXPRESSION OF INTEREST PROCUREMENT OF CONSULTANCY SERVICES FOR UPGRADATION OF ROADS NETWORK AT JINNAH INTERNATIONAL AIRPORT (JIAP) KARACHI · evidenceDigest [UNVERIFIED LEAD]
